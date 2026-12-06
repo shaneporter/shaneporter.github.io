@@ -145,6 +145,7 @@ export const apps: {
 		image: '/images/clausy.svg',
 		alt: 'Clausy: a Secret Santa group with six people and a Draw names button',
 		summary: 'Secret Santa web app. Status: live',
+		url: 'https://clausy.co.uk',
 	},
 	{
 		name: 'Sunturn',

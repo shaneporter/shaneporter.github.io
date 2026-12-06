@@ -151,8 +151,8 @@ export const apps: {
 		name: 'Sunturn',
 		tagline: 'Sunlight through the day and the year, anywhere.',
 		status: 'Coming soon',
-		image: '/images/sunturn.svg',
-		alt: 'Sunturn: daylight through the year in London and Lisbon',
+		image: '/images/sunturn.webp',
+		alt: 'Sunturn comparing hours of daylight through the year in New York and London',
 		summary: 'sunlight through the day and year, compared across places. Status: due before end of 2026',
 	},
 	{

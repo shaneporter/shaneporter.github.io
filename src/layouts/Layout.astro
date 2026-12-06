@@ -12,8 +12,8 @@ interface Props {
 
 const { 
 	title, 
-	description = 'Principal Engineer specialising in Google Cloud Platform, full-stack JavaScript development, and AI-powered solutions. 20+ years of experience building enterprise applications.',
-	keywords = 'JavaScript Developer, Google Cloud Platform, GCP, Principal Engineer, Full Stack Developer, TypeScript, React, Node.js, Cloud Architecture, AI Platform, Vertex AI, NestJS, Next.js, React Native, Wiltshire Developer, Remote Developer UK',
+	description = 'Principal Engineer at Beyond. I lead engineering teams building web, mobile and AI applications, and make small, calm apps on the side.',
+	keywords = 'Principal Engineer, Engineering Lead, TypeScript, JavaScript, React, React Native, Next.js, NestJS, Node.js, Gemini, Vertex AI, AI agents, Wiltshire Developer, Remote Developer UK',
 	ogImage = '/favicon.svg',
 	ogType = 'website'
 } = Astro.props;
@@ -27,14 +27,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="keywords" content={keywords} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content="Shane Porter" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#b01830" />
+		<meta name="theme-color" content="#F4F1EB" />
+		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
 		
@@ -58,6 +62,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="googlebot" content="index, follow" />
 		
 		<title>{title}</title>
+		<slot name="head" />
 		
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify({
@@ -75,12 +80,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			"knowsAbout": [
 				"JavaScript",
 				"TypeScript",
-				"Google Cloud Platform",
 				"React",
+				"React Native",
 				"Node.js",
-				"Cloud Architecture",
-				"AI/ML",
-				"Full Stack Development"
+				"Generative AI",
+				"Engineering leadership"
 			],
 			"workLocation": {
 				"@type": "Place",
@@ -100,7 +104,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			gtag('config', 'G-TLHVYKJJ32');
 		</script>
 	</head>
-	<body class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-serif antialiased">
+	<body class="antialiased">
 		<Snow />
 		<slot />
 	</body>

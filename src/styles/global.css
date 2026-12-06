@@ -3,81 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  /* Portfolio typography */
+  :root {
+    --paper: #F4F1EB;
+    --ink: #161514;
+    --ochre: #C8963E;
+    --line: #DDD7CC;
+    --muted: #5A5650;
+    --body: #3F3B36;
+    --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    background: var(--paper);
+  }
+
   body {
-    @apply font-serif;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-normal;
-  }
-  
-  /* Subtle fade-in animation */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    transition: background 400ms ease;
   }
 
-  .fade-in {
-    opacity: 0;
-    animation: fadeInUp 0.6s ease-out forwards;
+  a {
+    color: inherit;
   }
 
-  .fade-in-delay-1 {
-    animation-delay: 0.1s;
-  }
-
-  .fade-in-delay-2 {
-    animation-delay: 0.2s;
-  }
-
-  .fade-in-delay-3 {
-    animation-delay: 0.3s;
-  }
-
-  /* Accessible focus styles for interactive elements */
-  button:focus-visible,
-  a:focus-visible {
-    @apply outline-2 outline-portfolio-orange outline-offset-2;
-  }
-
-  /* Ensure buttons have visible focus ring */
-  button {
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-portfolio-orange focus-visible:outline-offset-2;
-  }
-
-  /* Timeline pulse animation */
-  @keyframes pulse-dot {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.5;
-      transform: scale(1.2);
-    }
-  }
-
-  .pulse-dot {
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  /* Respect user's motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  :focus-visible {
+    outline: 2px solid var(--ochre);
+    outline-offset: 3px;
   }
 }
-
-

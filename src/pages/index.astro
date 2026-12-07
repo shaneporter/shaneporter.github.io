@@ -179,7 +179,7 @@ const headlineParts = person.headline.split(
 								const Tag = href ? 'a' : 'div';
 								return (
 									<Tag class="app" href={href}>
-										<img src={a.image} alt={a.alt} loading="lazy" />
+										<img src={a.image} alt={a.alt} loading="lazy" class:list={{ 'dark-screens': a.darkScreens }} />
 										<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
 										<span class="tagline">{a.tagline}</span>
 										{a.tags && <ul class="app-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>}

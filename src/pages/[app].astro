@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
 				</>
 			)
 		}
-		<img id="screens" src={app.image} alt={app.alt} width="960" height="600" />
+		<img id="screens" src={app.image} alt={app.alt} width="960" height="600" class:list={{ 'dark-screens': app.darkScreens }} />
 		{app.about && <p class="about">{app.about}</p>}
 		{
 			app.tags && (

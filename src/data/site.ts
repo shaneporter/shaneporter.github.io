@@ -147,6 +147,8 @@ export const apps: {
 	about?: string;
 	/** Wide artwork for the top of that page, with room on the left for the title. Pass the image's base path; -1000.webp and -2000.webp are served. */
 	hero?: string;
+	/** The screenshots show a dark interface, so they aren't dimmed in the site's dark mode. */
+	darkScreens?: boolean;
 	/** The small line above the title on the artwork, App Store style. */
 	heroEyebrow?: string;
 	/** Two colours from the artwork for the frosted panel the title sits in; white text must keep 4.5:1 on both. */
@@ -167,6 +169,7 @@ export const apps: {
 		tagline: 'Sunlight through the day and the year, anywhere.',
 		status: 'Coming soon',
 		image: '/images/sunturn.webp',
+		darkScreens: true,
 		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
 		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
 		summary: 'sunlight through the day and year, compared across places. Status: in development',

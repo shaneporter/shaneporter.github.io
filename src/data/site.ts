@@ -13,7 +13,7 @@ export const person = {
 		'Principal Engineer at Beyond, the Google Cloud consultancy, since 2020. C++, then C#, then JavaScript and TypeScript since 2015. Now, agents too.',
 	summary:
 		'Principal Engineer at Beyond, a Google Cloud consultancy. Leads engineering teams building web, mobile and AI applications. Makes small, calm apps on the side.',
-	portrait: '/images/portrait.svg',
+	portrait: '/images/portrait.webp',
 };
 
 export const links = {

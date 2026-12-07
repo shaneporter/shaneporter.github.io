@@ -144,6 +144,8 @@ export const apps: {
 	slug?: string;
 	/** A short paragraph for that page. */
 	about?: string;
+	/** Wide artwork for the top of that page, with room on the left for the title. Pass the image's base path; -1000.webp and -2000.webp are served. */
+	hero?: string;
 }[] = [
 	{
 		name: 'Clausy',
@@ -176,6 +178,7 @@ export const apps: {
 		alt: 'Three Hushpip screens in dark mode: a board of animal and mountain tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
 		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
 		slug: 'hushpip',
+		hero: '/images/hushpip-hero',
 		about:
 			'Hushpip is a calm tile-sorting game. No ads, no lives and no timers: sort the tiles at your own pace, and take a breather with a guided breathing exercise whenever you like.',
 	},

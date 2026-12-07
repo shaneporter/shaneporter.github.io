@@ -281,3 +281,15 @@ html.view-agent .theme-toggle { visibility: hidden; }
 .app-page .about { margin: 0 0 32px; font-size: 18px; line-height: 1.65; color: var(--body); }
 .app-page h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
 .app-page .app-tags { padding: 0; margin: 0; }
+
+/* App page banner: the title sits on the artwork's quiet left side on wide screens, and below it on phones.
+   The artwork is always light, so the text on it stays ink in both themes. */
+.app-page > .hero { max-width: none; position: relative; margin: 0 0 40px; }
+.app-page .hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; margin: 0; }
+.app-page .hero-text { margin-top: 24px; }
+@media (min-width: 760px) {
+	/* Sits on the plain fabric below the leaves; checked at 4.5:1 or better against the photo. */
+	.app-page .hero-text { position: absolute; top: 64%; left: clamp(28px, 5%, 56px); transform: translateY(-50%); width: 36%; margin: 0; }
+	.app-page .hero-text .state, .app-page .hero-text h1, .app-page .hero-text .lede { color: var(--ink); }
+	.app-page .hero-text .lede { margin: 0; }
+}

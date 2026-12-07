@@ -1,6 +1,8 @@
 // Everything the home page says lives here. The human page, /llms.txt and the
 // structured data are all built from this file, so they never drift apart.
 
+import type { PixelIconName } from './pixel-icons';
+
 export const person = {
 	name: 'Shane Porter',
 	role: 'Principal Engineer',
@@ -200,47 +202,47 @@ export const apps: {
 ];
 
 // In order of when each era started. `end: 'now'` runs to the present.
-export const eras: { start: number; end: number | 'now'; title: string; text: string; now?: boolean }[] = [
+export const eras: { start: number; end: number | 'now'; title: string; icon: PixelIconName; text: string; now?: boolean }[] = [
 	{
 		start: 1999,
 		end: 2004,
-		title: 'Desktop applications',
+		title: 'Desktop applications', icon: 'monitor',
 		text: 'Desktop software in C++, including an AutoCAD extension for wiring harness design.',
 	},
 	{
 		start: 2001,
 		end: 2004,
-		title: 'Mobile content',
+		title: 'Mobile content', icon: 'candybar',
 		text: 'A device-aware delivery system for J2ME apps, wallpapers and ringtones, plus WAP games.',
 	},
-	{ start: 2004, end: 2015, title: 'Client–server', text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
-	{ start: 2004, end: 'now', title: 'Web apps', text: 'ASP.NET, then JavaScript only from 2015.' },
+	{ start: 2004, end: 2015, title: 'Client–server', icon: 'server', text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
+	{ start: 2004, end: 'now', title: 'Web apps', icon: 'browser', text: 'ASP.NET, then JavaScript only from 2015.' },
 	{
 		start: 2015,
 		end: 'now',
-		title: 'Data visualisation',
+		title: 'Data visualisation', icon: 'chart',
 		text: 'Never planned, but it kept finding me: RCloud dashboards for AT&T, then D3 dashboards for a global electronics maker.',
 	},
-	{ start: 2019, end: 'now', title: 'Cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },
-	{ start: 2020, end: 'now', title: 'Mobile apps', text: 'Apps for brands people carry in their pockets.' },
-	{ start: 2025, end: 'now', title: 'Agentic delivery', text: 'Building with AI agents, and helping teams do the same.', now: true },
+	{ start: 2019, end: 'now', title: 'Cloud', icon: 'cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },
+	{ start: 2020, end: 'now', title: 'Mobile apps', icon: 'smartphone', text: 'Apps for brands people carry in their pockets.' },
+	{ start: 2025, end: 'now', title: 'Agentic delivery', icon: 'robot', text: 'Building with AI agents, and helping teams do the same.', now: true },
 ];
 
 // Before the career, for comic effect.
-export const prehistory: { when: string; title: string; text: string }[] = [
+export const prehistory: { when: string; title: string; icon: PixelIconName; text: string }[] = [
 	{
 		when: '66 million years BC',
-		title: 'Dinosaurs',
+		title: 'Dinosaurs', icon: 'dinosaur',
 		text: 'Roughly when I started, if you ask the junior devs.',
 	},
 	{
 		when: 'c. 3500 BC',
-		title: 'The wheel',
+		title: 'The wheel', icon: 'wheel',
 		text: 'Since reinvented by every JavaScript framework.',
 	},
 	{
 		when: '1947',
-		title: 'The first bug',
+		title: 'The first bug', icon: 'moth',
 		text: "An actual moth, taped into a logbook. Still the best bug report I've seen.",
 	},
 ];
@@ -249,6 +251,7 @@ export const prehistory: { when: string; title: string; text: string }[] = [
 export const future = {
 	when: '1997, rescheduled',
 	title: 'Judgment Day',
+	icon: 'skull' as PixelIconName,
 	text: 'Skynet was due in 1997. Still waiting. Agents, please behave.',
 	url: 'https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day',
 };

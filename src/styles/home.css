@@ -126,6 +126,8 @@ h2.section-title:focus { outline: none; }
 .timeline ol { list-style: none; margin: 0; padding: 0; }
 .timeline h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .timeline h3 a { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.timeline h3 .pixel-icon { display: inline-block; vertical-align: -4px; margin-right: 7px; fill: currentColor; }
+.timeline h3 .pixel-icon .accent { fill: var(--ochre); }
 .timeline .period { margin: 2px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .timeline .text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--body); }
 .timeline .dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); box-sizing: border-box; }

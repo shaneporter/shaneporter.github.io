@@ -176,6 +176,12 @@ export function initHome() {
 		}),
 	);
 
+	// On touch screens there's no hover, so a tap on the portrait toggles the wig instead.
+	const portrait = document.querySelector<HTMLElement>('.portrait');
+	if (portrait && window.matchMedia('(hover: none)').matches) {
+		portrait.addEventListener('click', () => portrait.classList.toggle('is-wig'));
+	}
+
 	// Contact dialog
 	const dialog = document.getElementById('contact-dialog') as HTMLDialogElement | null;
 	document.getElementById('open-contact')?.addEventListener('click', () => dialog?.showModal());

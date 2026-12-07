@@ -40,6 +40,14 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 /* Intro */
 .intro { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; padding: 8px 0 56px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
 .intro img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+/* A small surprise: hovering the portrait swaps in the rainbow wig. Both images line up eye to eye. */
+/* --swap sets the cross-fade speed: 150ms reads as a quick blink; 0ms is a hard cut. */
+.portrait { --swap: 150ms; position: relative; display: block; flex: 0 0 112px; width: 112px; height: 112px; }
+.intro .portrait-alt { position: absolute; inset: 0; opacity: 0; transition: opacity var(--swap) ease; }
+/* Hover on a mouse; on touch screens a tap toggles it (see home.ts). */
+.portrait:hover .portrait-alt, .portrait.is-wig .portrait-alt { opacity: 1; }
+@media (hover: none) { .portrait:hover .portrait-alt { opacity: 0; } .portrait.is-wig .portrait-alt { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .intro .portrait-alt { transition: none; } }
 .intro div { flex: 1 1 420px; }
 .intro h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 .intro p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--body); }

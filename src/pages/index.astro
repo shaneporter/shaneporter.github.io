@@ -123,7 +123,10 @@ const headlineParts = person.headline.split(
 				<div class="section" data-key="intro" style={`order: ${order('intro')}`}>
 					<div class="skel" style={`--h: ${skeletonHeight.intro}px`} hidden></div>
 					<section class="intro content">
-						<img src={person.portrait} alt="" width="112" height="112" />
+						<span class="portrait">
+							<img src={person.portrait} alt="" width="112" height="112" />
+							<img class="portrait-alt" src="/images/portrait-wig.webp" alt="" width="112" height="112" />
+						</span>
 						<div>
 							<h1>{headlineParts.map((part) => (headlineLinks[part] ? <a href={headlineLinks[part]}>{part}</a> : part))}</h1>
 							<p>

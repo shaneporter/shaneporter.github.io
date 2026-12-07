@@ -49,7 +49,7 @@ export function initHome() {
 
 	function finish(v: number, took: number | null) {
 		stop();
-		root.classList.remove('is-typing', 'is-building');
+		root.classList.remove('is-typing', 'is-building', 'is-replay');
 		caret.hidden = true;
 		promptText.textContent = config.variants[v].prompt;
 		layout(config.variants[v].order);
@@ -58,12 +58,15 @@ export function initHome() {
 		chips.forEach((c) => (c.hidden = Number(c.dataset.variant) === v));
 	}
 
-	function run(v: number) {
+	// A replay keeps the prompt where it is and rebuilds the page below it; only the first
+	// visit starts with the prompt centred on an empty screen.
+	function run(v: number, replay = true) {
 		stop();
 		current = v;
 		const { prompt, order } = config.variants[v];
 		const started = performance.now();
 		root.classList.add('is-typing');
+		root.classList.toggle('is-replay', replay);
 		root.classList.remove('is-building');
 		window.scrollTo({ top: 0 });
 		layout(order);
@@ -102,7 +105,7 @@ export function initHome() {
 		} catch {
 			/* private mode: it simply plays again next time */
 		}
-		run(0);
+		run(0, false);
 	}
 
 	const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

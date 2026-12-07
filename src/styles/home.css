@@ -22,6 +22,7 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 .stage { display: flex; flex-direction: column; justify-content: center; padding-top: 16px; box-sizing: border-box; transition: min-height 800ms cubic-bezier(.6, 0, .2, 1); min-height: 0; }
 /* No transition while typing, so the stage starts full height; it still animates when it collapses. */
 .is-typing .stage { min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); transition: none; }
+.is-replay .stage { min-height: 0; }
 .prompt { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px 18px 24px; display: flex; align-items: center; gap: 16px; }
 .prompt svg.spark { flex: 0 0 22px; }
 .prompt p { flex: 1; margin: 0; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.45; min-height: 30px; }

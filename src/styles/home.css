@@ -111,7 +111,7 @@ h2.section-title:focus { outline: none; }
 .app .state.live { color: var(--live); }
 .app .tagline { padding: 0 8px; font-size: 15px; color: var(--body); }
 .app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.app-tags li { font-size: 12px; padding: 5px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
+.app-tags li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
 
 /* Eras timeline */
 .timeline-scroll { overflow-x: auto; padding-bottom: 8px; }
@@ -133,7 +133,7 @@ h2.section-title:focus { outline: none; }
 .job .summary { margin: 0; font-size: 15px; line-height: 1.6; }
 .job .points { margin: 0; padding: 0 0 0 18px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--body); }
 .job .tech { list-style: none; margin: auto 0 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.job .tech li { font-size: 12px; padding: 5px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
+.job .tech li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
 
 /* Certifications */
 .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }

@@ -16,6 +16,7 @@
     --surface: #fff;
     --tag-bg: #EFEAE1;
     --tag-fg: #33302B;
+    --tag-border: transparent;
     --line-strong: #CFC8BC;
     --skel: #E4DED3;
     --solid: var(--ink);
@@ -43,6 +44,7 @@
       --surface: light-dark(#fff, #262320);
       --tag-bg: light-dark(#EFEAE1, #35312C);
       --tag-fg: light-dark(#33302B, #E2DCD0);
+      --tag-border: light-dark(transparent, #CFC8BC);
       --line: light-dark(#DDD7CC, #36322E);
       --line-strong: light-dark(#CFC8BC, #4C4741);
       --skel: light-dark(#E4DED3, #2B2825);

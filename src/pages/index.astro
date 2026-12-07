@@ -11,6 +11,8 @@ import {
 	certifications,
 	clients,
 	eras,
+	prehistory,
+	future,
 	experience,
 	formspreeId,
 	links,
@@ -57,10 +59,18 @@ const config = { variants, labels: buildLabels };
 const [sublineBefore, ...sublineRest] = person.subline.split('Beyond');
 const sublineAfter = sublineRest.join('Beyond');
 
-// The eras timeline's scale: 1999 to the end of this year. Each era's dot sits at the year it began.
+// The eras timeline, in pixels on a canvas that scrolls sideways. Prehistory sits on the left, squeezed
+// before a break in the line; the career is to scale from 1999 to the end of this year; the future is after.
 const scaleFrom = 1999;
 const scaleTo = new Date().getFullYear() + 1;
-const at = (year: number | 'now') => (((year === 'now' ? scaleTo : year) - scaleFrom) / (scaleTo - scaleFrom)) * 100;
+const perYear = 52;
+const preStep = 180; // between the prehistory dots
+const careerX = prehistory.length * preStep + 120; // where 1999 sits, after the break
+const at = (year: number | 'now') => careerX + ((year === 'now' ? scaleTo : year) - scaleFrom) * perYear;
+const nowX = at('now');
+const futureX = nowX + 200;
+const breakX = careerX - 70;
+const canvasW = futureX + 240;
 
 // Phrases in the headline that link down to the section they describe.
 const headlineLinks: Record<string, string> = {
@@ -200,24 +210,45 @@ const headlineParts = person.headline.split(
 					<section class="eras content" aria-labelledby="eras-title">
 						<h2 class="section-title has-lede" id="eras-title">How the work has changed</h2>
 						<p class="lede">Every era of software I've worked through, more or less.</p>
-						<div class="timeline">
-							<span class="line-end finish" aria-hidden="true">Now</span>
-							<ol>
-								{eras.map((e) => (
-									<li
-										class:list={[e.place.side, e.place.tier, e.place.align, { now: e.now }]}
-										style={`--x: ${at(e.start)}%`}
-									>
+						<p class="timeline-hint" aria-hidden="true">Scroll sideways for the full story →</p>
+						<div class="timeline-scroll" tabindex="0" role="region" aria-label="Timeline, from the dinosaurs to Judgment Day. Scrolls sideways.">
+							<div class="timeline" style={`--w: ${canvasW}px; --career: ${careerX}px; --break: ${breakX}px; --now: ${nowX}px; --future: ${futureX}px`}>
+								<span class="line-break" aria-hidden="true"></span>
+								<span class="line-end finish" aria-hidden="true">Now</span>
+								<ol>
+									{prehistory.map((e, i) => (
+										<li class:list={['joke', e.place.side, e.place.tier, e.place.align]} style={`--x: ${i * preStep}px`}>
+											<span class="dot" aria-hidden="true"></span>
+											<span class="stem" aria-hidden="true"></span>
+											<div class="label">
+												<h3>{e.title}</h3>
+												<p class="period">{e.when}</p>
+												<p class="text">{e.text}</p>
+											</div>
+										</li>
+									))}
+									{eras.map((e) => (
+										<li class:list={[e.place.side, e.place.tier, e.place.align, { now: e.now }]} style={`--x: ${at(e.start)}px`}>
+											<span class="dot" aria-hidden="true"></span>
+											<span class="stem" aria-hidden="true"></span>
+											<div class="label">
+												<h3>{e.title}</h3>
+												<p class="period">{e.start} – {e.end === 'now' ? 'now' : e.end}</p>
+												<p class="text">{e.text}</p>
+											</div>
+										</li>
+									))}
+									<li class:list={['future', future.place.side, future.place.tier, future.place.align]} style={`--x: ${futureX}px`}>
 										<span class="dot" aria-hidden="true"></span>
 										<span class="stem" aria-hidden="true"></span>
 										<div class="label">
-											<h3>{e.title}</h3>
-											<p class="period">{e.start} – {e.end === 'now' ? 'now' : e.end}</p>
-											<p class="text">{e.text}</p>
+											<h3><a href={future.url} target="_blank" rel="noopener">{future.title}</a></h3>
+											<p class="period">{future.when}</p>
+											<p class="text">{future.text}</p>
 										</div>
 									</li>
-								))}
-							</ol>
+								</ol>
+							</div>
 						</div>
 					</section>
 				</div>

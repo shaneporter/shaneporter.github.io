@@ -113,34 +113,46 @@ h2.section-title:focus { outline: none; }
 .app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .app-tags li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
 
-/* Eras timeline. Wide screens: one line from 1999 to now, a dot where each era began (to scale), and labels
-   hanging above and below on short or tall stems. Narrower screens: the same list as a vertical timeline. */
-.timeline { position: relative; }
+/* Eras timeline. Wider screens: a canvas that scrolls sideways, from prehistory (squeezed, before a break in
+   the line) through the career (dots to scale where each era began) to the future (a dashed line after Now).
+   Labels hang above and below on short or tall stems. Phones: the same list as a vertical timeline. */
+.timeline-hint { display: none; }
 .timeline ol { list-style: none; margin: 0; padding: 0; }
 .timeline h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.timeline h3 a { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .timeline .period { margin: 2px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .timeline .text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--body); }
 .timeline .dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); box-sizing: border-box; }
 .timeline .now .dot { background: var(--ochre); border-color: var(--ochre); }
-.timeline .line-end { display: none; }
+/* The jokes are off the career's scale, so their dots are quieter. */
+.timeline .joke .dot, .timeline .future .dot { border-color: var(--muted); }
+.timeline .line-end, .timeline .line-break { display: none; }
 
-/* Vertical (default) */
+/* Vertical (phones) */
 .timeline ol { border-left: 2px solid var(--fg); margin-left: 5px; padding-left: 22px; display: flex; flex-direction: column; gap: 22px; }
 .timeline li { position: relative; }
 .timeline .dot { position: absolute; left: -29px; top: 4px; }
 .timeline .stem { display: none; }
 
-@media (min-width: 1080px) {
-	.timeline { --near: 22px; --far: 196px; container-type: inline-size; height: 680px; }
-	/* The line itself, through the middle. */
-	.timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--fg); }
-	.timeline .line-end { display: block; position: absolute; top: calc(50% + 10px); font-size: 12px; font-weight: 600; color: var(--muted); }
-	.timeline .line-end.finish { right: 0; color: var(--fg); }
+@media (min-width: 760px) {
+	.timeline-hint { display: block; margin: -12px 0 8px; font-size: 13px; color: var(--muted); }
+	.timeline-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 8px; }
+	.timeline-scroll:focus-visible { outline-offset: 4px; }
+	.timeline { --near: 22px; --far: 170px; position: relative; width: var(--w); height: 620px; }
+	/* The line: solid through prehistory and the career, a gap for the break, dashed into the future. */
+	.timeline::before { content: ''; position: absolute; top: 50%; height: 2px; margin-top: -1px; left: 0; width: calc(var(--now) + 0px);
+		background: linear-gradient(to right, var(--fg) 0 calc(var(--break) - 14px), transparent calc(var(--break) - 14px) calc(var(--break) + 14px), var(--fg) calc(var(--break) + 14px)); }
+	.timeline::after { content: ''; position: absolute; top: 50%; height: 2px; margin-top: -1px; left: var(--now); width: calc(var(--future) - var(--now));
+		background: repeating-linear-gradient(to right, var(--fg) 0 6px, transparent 6px 12px); }
+	/* Two slanted strokes mark the break in scale. */
+	.timeline .line-break { display: block; position: absolute; top: 50%; left: var(--break); width: 22px; height: 20px; margin: -10px 0 0 -11px;
+		background: linear-gradient(105deg, transparent 0 30%, var(--fg) 30% 38%, transparent 38% 62%, var(--fg) 62% 70%, transparent 70%); }
+	.timeline .line-end { display: block; position: absolute; top: calc(50% + 10px); left: var(--now); transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--fg); }
 	.timeline ol { border: none; margin: 0; padding: 0; display: block; }
-	.timeline li { position: absolute; left: var(--x); top: 50%; width: 0; height: 0; }
+	.timeline li { position: absolute; left: calc(var(--x) + 8px); top: 50%; width: 0; height: 0; }
 	.timeline .dot { left: -6px; top: -6px; }
 	.timeline .stem { display: block; position: absolute; left: -0.5px; width: 1px; background: var(--line-strong); }
-	.timeline .label { position: absolute; width: 16cqi; }
+	.timeline .label { position: absolute; width: 210px; }
 	.timeline .start .label { left: 10px; }
 	.timeline .end .label { right: 10px; text-align: right; }
 	.timeline .above .label { bottom: var(--near); }

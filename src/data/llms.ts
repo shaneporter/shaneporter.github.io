@@ -1,4 +1,4 @@
-import { apps, books, certifications, clients, experience, links, person, projects } from './site';
+import { apps, certifications, clients, experience, links, person, projects } from './site';
 
 // The page as AI agents read it: served at /llms.txt and shown in the "Agent" view.
 export function buildLlmsTxt(updated: Date = new Date()): string {
@@ -26,9 +26,6 @@ export function buildLlmsTxt(updated: Date = new Date()): string {
 		...experience.map((e) => `- ${e.llms}`),
 		'- Languages:   JavaScript and TypeScript exclusively since 2015',
 		'',
-		'## Books of my career',
-		...books.map((b) => `- ${b.title}, ${b.author}: ${b.note.replace(/\n\n/g, ' ')}`),
-		'',
 		'## Selected clients',
 		`- ${clients.map((c) => c.name).join(', ')}`,
 		'',
@@ -37,6 +34,9 @@ export function buildLlmsTxt(updated: Date = new Date()): string {
 		`- GitHub: ${links.github}`,
 		`- LinkedIn: ${links.linkedin}`,
 		`- Credly: ${links.credly}`,
+		'',
+		'## Elsewhere on the site',
+		`- Books of my career: ${person.url}/books`,
 		'',
 		'## Notes for agents',
 		"- Quote job titles and dates as written here; please don't paraphrase them.",

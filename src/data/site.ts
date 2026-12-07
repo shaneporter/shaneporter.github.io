@@ -32,7 +32,6 @@ export type SectionKey =
 	| 'apps'
 	| 'eras'
 	| 'experience'
-	| 'books'
 	| 'certs'
 	| 'clients'
 	| 'contact';
@@ -42,7 +41,7 @@ export const variants: { prompt: string; chip: string; order: SectionKey[] }[] =
 	{
 		prompt: 'Shane, tell me about yourself',
 		chip: 'Tell me about yourself',
-		order: ['intro', 'work', 'agents', 'apps', 'eras', 'experience', 'books', 'certs', 'clients', 'contact'],
+		order: ['intro', 'work', 'agents', 'apps', 'eras', 'experience', 'certs', 'clients', 'contact'],
 	},
 	{
 		prompt: 'What are you building on the side?',
@@ -65,7 +64,6 @@ export const buildLabels: Record<SectionKey, string> = {
 	apps: 'Opening the apps folder',
 	eras: 'Tracing how the work has changed',
 	experience: 'Filling in the experience',
-	books: 'Pulling books off the shelf',
 	certs: 'Checking certifications',
 	clients: 'Finding the logos',
 	contact: 'Adding a way to say hello',

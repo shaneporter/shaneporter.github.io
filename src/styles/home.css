@@ -74,7 +74,7 @@ h2.section-title:focus { outline: none; }
 .agents strong { color: var(--paper); }
 
 /* Apps */
-.apps, .eras, .experience, .books, .certs, .clients { margin-bottom: 72px; }
+.apps, .eras, .experience, .certs, .clients { margin-bottom: 72px; }
 
 /* Books of my career */
 /* A reading list: one book per row, the cover beside its story, the text kept to a comfortable measure. */
@@ -322,3 +322,9 @@ html.view-agent .theme-toggle { visibility: hidden; }
 	.app-page .hero img { aspect-ratio: 4 / 5; object-position: 66% 50%; }
 	.hero-panel { padding: 18px 20px 20px; }
 }
+
+/* Books of my career */
+.books-page { padding-top: 24px; }
+.books-page:focus { outline: none; }
+.books-page h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.5px; }
+.books-page .lede { margin: 0 0 32px; font-size: 19px; line-height: 1.55; color: var(--body); }

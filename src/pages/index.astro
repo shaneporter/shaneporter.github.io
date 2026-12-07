@@ -1,14 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProjectHeader from '../components/ProjectHeader.astro';
-import BookCover from '../components/BookCover.astro';
 import Mark from '../components/Mark.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import {
 	agents,
 	apps,
-	books,
 	buildLabels,
 	certifications,
 	clients,
@@ -34,7 +32,6 @@ const skeletonHeight: Record<SectionKey, number> = {
 	apps: 280,
 	eras: 220,
 	experience: 360,
-	books: 1280,
 	certs: 150,
 	clients: 260,
 	contact: 160,
@@ -229,29 +226,6 @@ const headlineParts = person.headline.split(
 					</section>
 				</div>
 
-				<div class="section" data-key="books" style={`order: ${order('books')}`}>
-					<div class="skel" style={`--h: ${skeletonHeight.books}px`} hidden></div>
-					<section class="books content" aria-labelledby="books-title">
-						<h2 class="section-title has-lede" id="books-title">Books of my career</h2>
-						<p class="lede">Five books that shaped how I work.</p>
-						<ol class="shelf">
-							{books.map((b) => (
-								<li>
-									<BookCover name={b.cover} />
-									<div class="book-text">
-										<h3 class="sr-only">{b.title}, by {b.author}</h3>
-										{b.note.split('\n\n').map((para) => (
-											<p class="note">
-												{para.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em>{part}</em> : part))}
-											</p>
-										))}
-									</div>
-								</li>
-							))}
-						</ol>
-					</section>
-				</div>
-
 				<div class="section" data-key="certs" style={`order: ${order('certs')}`}>
 					<div class="skel" style={`--h: ${skeletonHeight.certs}px`} hidden></div>
 					<section class="certs content" aria-labelledby="certs-title">
@@ -322,6 +296,7 @@ const headlineParts = person.headline.split(
 				<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
 				<a href={links.credly} target="_blank" rel="noopener">Credly</a>
 				<a href="/llms.txt">llms.txt</a>
+				<a href="/books">Books</a>
 				<a href="/accessibility">Accessibility</a>
 			</nav>
 		</div>

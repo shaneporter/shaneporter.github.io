@@ -281,6 +281,13 @@ export const books: { title: string; author: string; cover: BookCoverName; era: 
 		note: 'The language my career started in, from the person who made it.',
 	},
 	{
+		title: 'The Mythical Man-Month',
+		author: 'Fred Brooks',
+		cover: 'mythical-man-month',
+		era: 'Leading teams',
+		note: 'Adding people to a late project makes it later. Still true, agents or not.',
+	},
+	{
 		title: 'Programming Windows',
 		author: 'Charles Petzold',
 		cover: 'programming-windows',
@@ -300,13 +307,6 @@ export const books: { title: string; author: string; cover: BookCoverName; era: 
 		cover: 'good-parts',
 		era: 'JavaScript',
 		note: 'A small book that made a case for taking the language seriously.',
-	},
-	{
-		title: 'The Mythical Man-Month',
-		author: 'Fred Brooks',
-		cover: 'mythical-man-month',
-		era: 'Leading teams',
-		note: 'Adding people to a late project makes it later. Still true, agents or not.',
 	},
 ];
 

@@ -146,6 +146,10 @@ export const apps: {
 	about?: string;
 	/** Wide artwork for the top of that page, with room on the left for the title. Pass the image's base path; -1000.webp and -2000.webp are served. */
 	hero?: string;
+	/** The small line above the title on the artwork, App Store style. */
+	heroEyebrow?: string;
+	/** Two colours from the artwork for the frosted panel the title sits in; white text must keep 4.5:1 on both. */
+	heroTint?: [string, string];
 }[] = [
 	{
 		name: 'Clausy',
@@ -179,6 +183,8 @@ export const apps: {
 		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
 		slug: 'hushpip',
 		hero: '/images/hushpip-hero',
+		heroEyebrow: 'Coming soon to the App Store',
+		heroTint: ['#4F6247', '#7A5233'],
 		about:
 			'Hushpip is a calm tile-sorting game. No ads, no lives and no timers: sort the tiles at your own pace, and take a breather with a guided breathing exercise whenever you like.',
 	},

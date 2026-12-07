@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
 	<main class="page app-page" id="content" tabindex="-1">
 		{
 			app.hero ? (
-				<div class="hero">
+				<div class="hero" style={app.heroTint && `--tint-a: ${app.heroTint[0]}; --tint-b: ${app.heroTint[1]}`}>
 					<img
 						src={`${app.hero}-1000.webp`}
 						srcset={`${app.hero}-1000.webp 1000w, ${app.hero}-2000.webp 2000w`}
@@ -40,10 +40,11 @@ const year = new Date().getFullYear();
 						alt=""
 						fetchpriority="high"
 					/>
-					<div class="hero-text">
-						<p class:list={['state', { live: app.status === 'Live' }]}>{app.status}</p>
+					<div class="hero-panel">
+						<p class="eyebrow">{app.heroEyebrow ?? app.status}</p>
 						<h1>{app.name}</h1>
 						<p class="lede">{app.tagline}</p>
+						<a href="#screens">See the screens<span aria-hidden="true"> ›</span></a>
 					</div>
 				</div>
 			) : (
@@ -54,7 +55,7 @@ const year = new Date().getFullYear();
 				</>
 			)
 		}
-		<img src={app.image} alt={app.alt} width="960" height="600" />
+		<img id="screens" src={app.image} alt={app.alt} width="960" height="600" />
 		{app.about && <p class="about">{app.about}</p>}
 		{
 			app.tags && (

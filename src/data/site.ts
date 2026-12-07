@@ -154,7 +154,7 @@ export const apps: {
 		tagline: 'Sunlight through the day and the year, anywhere.',
 		status: 'Coming soon',
 		image: '/images/sunturn.webp',
-		tags: ['Swift', 'SwiftUI', 'RealityKit'],
+		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
 		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
 		summary: 'sunlight through the day and year, compared across places. Status: due before end of 2026',
 	},

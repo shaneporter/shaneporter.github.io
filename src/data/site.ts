@@ -192,6 +192,7 @@ export const apps: {
 	},
 ];
 
+// In order of when each era started.
 export const eras: { period: string; title: string; text: string; now?: boolean }[] = [
 	{
 		period: '1999 – 2004',
@@ -205,8 +206,8 @@ export const eras: { period: string; title: string; text: string; now?: boolean 
 	},
 	{ period: '2004 – 2015', title: 'Client–server', text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
 	{ period: '2004 – now', title: 'Web apps', text: 'ASP.NET, then JavaScript only from 2015.' },
-	{ period: '2020s', title: 'Mobile apps', text: 'Apps for brands people carry in their pockets.' },
-	{ period: '2019 – now', title: 'Cloud', text: 'Building apps on AWS and Google Cloud.' },
+	{ period: '2019 – now', title: 'Cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },
+	{ period: '2020 – now', title: 'Mobile apps', text: 'Apps for brands people carry in their pockets.' },
 	{ period: 'Now', title: 'Agentic delivery', text: 'Building with AI agents, and helping teams do the same.', now: true },
 ];
 

@@ -116,7 +116,14 @@ h2.section-title:focus { outline: none; }
 /* Eras timeline */
 .timeline-scroll { overflow-x: auto; padding-bottom: 8px; }
 .timeline { list-style: none; margin: 0; padding: 0; min-width: 980px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 18px; background-image: linear-gradient(var(--fg), var(--fg)); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 41px; }
+/* Each era spans the list's four rows (date, marker, title, text), so titles and text line up across eras
+   even when a title wraps. Browsers without subgrid fall back to a simple column. */
 .timeline li { display: flex; flex-direction: column; }
+@supports (grid-template-rows: subgrid) {
+	.timeline { grid-template-rows: repeat(4, auto); }
+	.timeline li { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+	.timeline h3 { align-self: start; }
+}
 .timeline .period { margin: 0 0 14px; height: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .timeline .mark { height: 20px; display: flex; align-items: center; }
 .timeline .mark span { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }

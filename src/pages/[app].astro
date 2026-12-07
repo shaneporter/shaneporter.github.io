@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Mark from '../components/Mark.astro';
+import BackLink from '../components/BackLink.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SkipLinks from '../components/SkipLinks.astro';
+import { apps } from '../data/site';
+import '../styles/home.css';
+
+// One small page for each app that has a slug, so the app cards have somewhere to link.
+export function getStaticPaths() {
+	return apps.filter((a) => a.slug).map((a) => ({ params: { app: a.slug }, props: { app: a } }));
+}
+
+const { app } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<Layout title={`${app.name} · Shane Porter`} description={`${app.name}: ${app.tagline} ${app.about ?? ''}`.trim()}>
+	<header class="site-header">
+		<SkipLinks />
+		<div>
+			<Mark />
+			<div class="header-actions">
+				<BackLink />
+				<ThemeToggle />
+			</div>
+		</div>
+	</header>
+
+	<main class="page app-page" id="content" tabindex="-1">
+		{
+			app.hero ? (
+				<div
+					class:list={['hero', { open: app.heroOpen }]}
+					style={app.heroOpen ? `--hero-bg: ${app.heroOpen}` : app.heroTint && `--tint-a: ${app.heroTint[0]}; --tint-b: ${app.heroTint[1]}`}
+				>
+					<img
+						src={`${app.hero}-1000.webp`}
+						srcset={`${app.hero}-1000.webp 1000w, ${app.hero}-2000.webp 2000w`}
+						sizes="(max-width: 1080px) 100vw, 1000px"
+						width="1000"
+						height="562"
+						alt=""
+						fetchpriority="high"
+					/>
+					<div class="hero-panel">
+						<p class="eyebrow">{app.heroEyebrow ?? app.status}</p>
+						<h1>{app.name}</h1>
+						<p class="lede">{app.about ?? app.tagline}</p>
+						{!app.hideScreens && <a href="#screens">See the screens<span aria-hidden="true"> ›</span></a>}
+					</div>
+				</div>
+			) : (
+				<>
+					<p class:list={['state', { live: app.status === 'Live' }]}>{app.status}</p>
+					<h1>{app.name}</h1>
+					<p class="lede">{app.tagline}</p>
+				</>
+			)
+		}
+		{/* Apps with hideScreens (Sunturn and Hushpip, for now) leave the screenshots out. Remove the flag in site.ts to bring them back. */}
+		{!app.hideScreens && (
+			<img id="screens" src={app.image} alt={app.alt} width="960" height="600" class:list={{ 'dark-screens': app.darkScreens }} />
+		)}
+		{/* Pages with a hero image keep the about text in the hero, and hide "Built with" for now. To bring it
+		    back, remove the !app.hero check. */}
+		{
+			!app.hero && (
+				<>
+					{app.about && <p class="about">{app.about}</p>}
+					{app.tags && (
+						<>
+							<h2>Built with</h2>
+							<ul class="app-tags">{app.tags.map((t) => <li>{t}</li>)}</ul>
+						</>
+					)}
+				</>
+			)
+		}
+	</main>
+
+	<footer class="site-footer">
+		<div>
+			<span>© {year} Shane Porter.</span>
+			<nav aria-label="Elsewhere">
+				<a href="/">Home</a>
+				<a href="/accessibility">Accessibility</a>
+			</nav>
+		</div>
+	</footer>
+</Layout>

@@ -1,0 +1,33 @@
+---
+// A tiny pixel-art icon from src/data/pixel-icons.ts, as an SVG of merged runs. Decorative only.
+import { pixelIcons, type PixelIconName } from '../data/pixel-icons';
+
+interface Props {
+	name: PixelIconName;
+	/** CSS pixels per grid square. 2.5 is a whole 5 device pixels on high-density screens, so it stays crisp there;
+	    on older 1x screens some squares come out a pixel wider than others. */
+	scale?: number;
+}
+const { name, scale = 2.5 } = Astro.props;
+
+// Merge each row's runs of the same pixel into one rect.
+const runs: { x: number; y: number; w: number; accent: boolean }[] = [];
+pixelIcons[name].forEach((row, y) => {
+	let x = 0;
+	while (x < row.length) {
+		const c = row[x];
+		if (c !== '#' && c !== 'o') {
+			x += 1;
+			continue;
+		}
+		let w = 1;
+		while (row[x + w] === c) w += 1;
+		runs.push({ x, y, w, accent: c === 'o' });
+		x += w;
+	}
+});
+---
+
+<svg class="pixel-icon" width={10 * scale} height={10 * scale} viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+	{runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" class:list={{ accent: r.accent }} />)}
+</svg>

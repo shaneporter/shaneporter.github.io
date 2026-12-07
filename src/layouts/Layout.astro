@@ -1,6 +1,8 @@
 ---
+// Fonts are served from this site, not Google, so visits make no third-party requests.
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import Snow from '../components/Snow.astro';
 
 interface Props {
 	title: string;
@@ -8,15 +10,18 @@ interface Props {
 	keywords?: string;
 	ogImage?: string;
 	ogType?: string;
+	noindex?: boolean;
 }
 
 const { 
 	title, 
-	description = 'Principal Engineer specialising in Google Cloud Platform, full-stack JavaScript development, and AI-powered solutions. 20+ years of experience building enterprise applications.',
-	keywords = 'JavaScript Developer, Google Cloud Platform, GCP, Principal Engineer, Full Stack Developer, TypeScript, React, Node.js, Cloud Architecture, AI Platform, Vertex AI, NestJS, Next.js, React Native, Wiltshire Developer, Remote Developer UK',
-	ogImage = '/favicon.svg',
-	ogType = 'website'
+	description = 'Principal Engineer at Beyond. I lead engineering teams building web, mobile and AI applications, and make small, calm apps on the side.',
+	keywords = 'Principal Engineer, Engineering Lead, TypeScript, JavaScript, React, React Native, Next.js, NestJS, Node.js, Gemini, Vertex AI, AI agents, Wiltshire Developer, Remote Developer UK',
+	ogImage = '/og-image.png',
+	ogType = 'website',
+	noindex = false,
 } = Astro.props;
+const robots = noindex ? 'noindex, follow' : 'index, follow';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -27,14 +32,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="keywords" content={keywords} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content="Shane Porter" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#b01830" />
+		<script is:inline>
+			// Apply a saved light or dark choice before the page paints, so it never flashes the other theme.
+			try {
+				var t = localStorage.getItem('sp-theme');
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
+		<meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1C1A18" media="(prefers-color-scheme: dark)" />
+		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
 		
@@ -44,6 +59,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={new URL(ogImage, Astro.site)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Shane Porter: Principal Engineer. Leads engineering teams building web, mobile and AI applications, and makes small, calm apps on the side." />
 		<meta property="og:site_name" content="Shane Porter" />
 		
 		<!-- Twitter -->
@@ -54,10 +72,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 		
 		<!-- Additional SEO -->
-		<meta name="robots" content="index, follow" />
-		<meta name="googlebot" content="index, follow" />
+		<meta name="robots" content={robots} />
+		<meta name="googlebot" content={robots} />
 		
 		<title>{title}</title>
+		<slot name="head" />
 		
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify({
@@ -75,12 +94,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			"knowsAbout": [
 				"JavaScript",
 				"TypeScript",
-				"Google Cloud Platform",
 				"React",
+				"React Native",
 				"Node.js",
-				"Cloud Architecture",
-				"AI/ML",
-				"Full Stack Development"
+				"Generative AI",
+				"Engineering leadership"
 			],
 			"workLocation": {
 				"@type": "Place",
@@ -92,16 +110,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			}
 		})} />
 
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLHVYKJJ32"></script>
 		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-			gtag('config', 'G-TLHVYKJJ32');
+			// Google Analytics, on the live site only: local builds and previews aren't counted.
+			if (location.hostname === 'www.shaneporter.dev') {
+				var ga = document.createElement('script');
+				ga.async = true;
+				ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLHVYKJJ32';
+				document.head.appendChild(ga);
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () { dataLayer.push(arguments); };
+				gtag('js', new Date());
+				gtag('config', 'G-TLHVYKJJ32');
+			}
 		</script>
 	</head>
-	<body class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-serif antialiased">
-		<Snow />
+	<body class="antialiased">
 		<slot />
 	</body>
 </html>

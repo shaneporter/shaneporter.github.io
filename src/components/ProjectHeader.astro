@@ -1,0 +1,28 @@
+---
+// The animated drawing at the top of each project card. The drawings are plain SVG;
+// their animations live in src/styles/project-headers.css.
+import type { HeaderName } from '../data/site';
+import aiAssistant from './project-headers/ai-assistant.svg?raw';
+import fintech from './project-headers/fintech.svg?raw';
+import sportswear from './project-headers/sportswear.svg?raw';
+import booking from './project-headers/booking.svg?raw';
+import dashboards from './project-headers/dashboards.svg?raw';
+import delivery from './project-headers/delivery.svg?raw';
+
+interface Props {
+	name: HeaderName;
+}
+
+const drawings: Record<HeaderName, string> = {
+	'ai-assistant': aiAssistant,
+	fintech,
+	sportswear,
+	booking,
+	dashboards,
+	delivery,
+};
+
+const { name } = Astro.props;
+---
+
+<div class="art" aria-hidden="true" set:html={drawings[name]} />

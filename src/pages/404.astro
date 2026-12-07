@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Mark from '../components/Mark.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SkipLinks from '../components/SkipLinks.astro';
+import '../styles/home.css';
+
+const year = new Date().getFullYear();
+---
+
+<Layout title="Page not found · Shane Porter" description="That page doesn't exist on shaneporter.dev." noindex>
+	<header class="site-header">
+		<SkipLinks />
+		<div>
+			<Mark />
+			<ThemeToggle />
+		</div>
+	</header>
+
+	<main class="page not-found" id="content" tabindex="-1">
+		<div class="prompt">
+			<svg class="spark" width="22" height="22" viewBox="0 0 24 24" fill="#C8963E" aria-hidden="true">
+				<path d="M12 2c.6 4.8 2.9 7.4 8 8-5.1.6-7.4 3.2-8 8-.6-4.8-2.9-7.4-8-8 5.1-.6 7.4-3.2 8-8z"></path>
+			</svg>
+			<p>Shane, show me <span id="asked">that page</span></p>
+		</div>
+		<p class="status"><span class="dot" aria-hidden="true"></span><span>Searched every page</span></p>
+
+		<h1>I couldn't find that page.</h1>
+		<p class="reply">It may have moved, or the address might have a typo. Everything I've got is on the home page.</p>
+		<div class="actions">
+			<a class="pill-link" href="/">Go to the home page</a>
+			<a class="text-link" href="/#contact">Or send me a message</a>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div>
+			<span>© {year} Shane Porter.</span>
+			<nav aria-label="Elsewhere">
+				<a href="/">Home</a>
+				<a href="/accessibility">Accessibility</a>
+			</nav>
+		</div>
+	</footer>
+
+	<script is:inline>
+		// Echo the address they asked for, as text, shortened if it's long.
+		(function () {
+			var asked = document.getElementById('asked');
+			if (!asked) return;
+			var path = location.pathname;
+			try {
+				path = decodeURIComponent(path);
+			} catch (e) {}
+			if (path.length > 48) path = path.slice(0, 47) + '…';
+			asked.textContent = path;
+		})();
+	</script>
+</Layout>

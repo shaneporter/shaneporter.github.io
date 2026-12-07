@@ -1,0 +1,24 @@
+---
+// A flat, stylised nod to each book's cover, drawn for this site (no publisher artwork or logos).
+import cpp from './book-covers/cpp.svg?raw';
+import programmingWindows from './book-covers/programming-windows.svg?raw';
+import webStandards from './book-covers/web-standards.svg?raw';
+import goodParts from './book-covers/good-parts.svg?raw';
+import mythicalManMonth from './book-covers/mythical-man-month.svg?raw';
+import type { BookCoverName } from '../data/site';
+
+interface Props {
+	name: BookCoverName;
+}
+
+const drawings: Record<BookCoverName, string> = {
+	cpp,
+	'programming-windows': programmingWindows,
+	'web-standards': webStandards,
+	'good-parts': goodParts,
+	'mythical-man-month': mythicalManMonth,
+};
+const { name } = Astro.props;
+---
+
+<div class="cover" set:html={drawings[name]} />

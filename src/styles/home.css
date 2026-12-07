@@ -146,12 +146,25 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 /* Human / Agent switch */
 /* Header: the mark, and the Human / Agent switch */
 :root { --header-h: 76px; }
-.site-header { position: relative; }
+@media (max-width: 640px) { :root { --header-h: 60px; } }
+/* Pinned to the top, so the switch and the way home are always in reach. Links into the page land below it. */
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+html.view-agent .site-header { background: var(--ink); }
+.view-anim .site-header { transition: background 400ms ease; }
+/* A hairline appears once the page has scrolled, where the browser supports scroll-linked animation. */
+@supports (animation-timeline: scroll()) {
+	.site-header { animation: header-line linear both; animation-timeline: scroll(root); animation-range: 0 24px; }
+	@keyframes header-line { from { box-shadow: 0 1px 0 transparent; } to { box-shadow: 0 1px 0 var(--line); } }
+	html.view-agent .site-header { animation-name: header-line-dark; }
+	@keyframes header-line-dark { from { box-shadow: 0 1px 0 transparent; } to { box-shadow: 0 1px 0 #3A3632; } }
+}
 .site-header > div:not(.skip-links) { max-width: 1080px; height: var(--header-h); margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 @media (max-width: 640px) { .site-header > div:not(.skip-links) { padding: 0 20px; } }
 .mark { display: flex; color: var(--ink); border-radius: 6px; }
 /* The p's tail hangs below the letters: nudge the mark down so the letters themselves sit on the centre line. */
 .mark svg { display: block; width: 44px; height: auto; transform: translateY(3px); }
+@media (max-width: 640px) { .mark svg { width: 38px; } }
 html.view-agent .site-header .mark { color: var(--paper); }
 
 /* Skip links: off screen until focused */

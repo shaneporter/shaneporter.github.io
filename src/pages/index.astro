@@ -55,6 +55,15 @@ const llmsHtml = buildLlmsTxt()
 	.join('\n');
 const year = new Date().getFullYear();
 const config = { variants, labels: buildLabels };
+
+// Phrases in the headline that link down to the section they describe.
+const headlineLinks: Record<string, string> = {
+	'lead engineering teams': '#work-title',
+	'make small, calm apps on the side': '#apps-title',
+};
+const headlineParts = person.headline.split(
+	new RegExp(`(${Object.keys(headlineLinks).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`),
+);
 ---
 
 <Layout title="Shane Porter · Principal Engineer">
@@ -115,7 +124,7 @@ const config = { variants, labels: buildLabels };
 					<section class="intro content">
 						<img src={person.portrait} alt="" width="112" height="112" />
 						<div>
-							<h1>{person.headline}</h1>
+							<h1>{headlineParts.map((part) => (headlineLinks[part] ? <a href={headlineLinks[part]}>{part}</a> : part))}</h1>
 							<p>{person.subline}</p>
 						</div>
 					</section>

@@ -153,6 +153,29 @@ export function initHome() {
 	});
 	if (root.classList.contains('view-agent')) setView('agent');
 
+	// Links in the headline jump to a section. Finish the build first so there is something to land on,
+	// and if this prompt left the section out, show the full page. The address stays as it is.
+	document.querySelectorAll<HTMLAnchorElement>('.intro h1 a[href^="#"]').forEach((link) =>
+		link.addEventListener('click', (e) => {
+			const target = document.querySelector<HTMLElement>(link.hash);
+			if (!target) return;
+			e.preventDefault();
+			const section = target.closest<HTMLElement>('.section');
+			const midBuild = root.classList.contains('is-typing') || root.classList.contains('is-building');
+			if (section?.hidden || midBuild) {
+				// Collapse the prompt area at once, so the page isn't still shrinking while it scrolls.
+				const stage = document.querySelector<HTMLElement>('.stage');
+				if (stage) stage.style.transition = 'none';
+				finish(section?.hidden ? 0 : current, null);
+				void stage?.offsetHeight;
+				if (stage) stage.style.transition = '';
+			}
+			target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+			target.setAttribute('tabindex', '-1');
+			target.focus({ preventScroll: true });
+		}),
+	);
+
 	// Contact dialog
 	const dialog = document.getElementById('contact-dialog') as HTMLDialogElement | null;
 	document.getElementById('open-contact')?.addEventListener('click', () => dialog?.showModal());

@@ -192,7 +192,12 @@ const headlineParts = person.headline.split(
 								const Tag = href ? 'a' : 'div';
 								return (
 									<Tag class="app" href={href}>
-										<img src={a.image} alt={a.alt} loading="lazy" class:list={{ 'dark-screens': a.darkScreens }} />
+										{/* Apps with artwork show it here, and keep their screenshots for their own page. */}
+										{a.hero ? (
+											<img src={`${a.hero}-1000.webp`} alt="" loading="lazy" class:list={['art', { 'dark-screens': a.heroOpen }]} />
+										) : (
+											<img src={a.image} alt={a.alt} loading="lazy" class:list={{ 'dark-screens': a.darkScreens }} />
+										)}
 										<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
 										<span class="tagline">{a.tagline}</span>
 										{a.tags && <ul class="app-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>}

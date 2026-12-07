@@ -48,9 +48,7 @@ const year = new Date().getFullYear();
 						<p class="eyebrow">{app.heroEyebrow ?? app.status}</p>
 						<h1>{app.name}</h1>
 						<p class="lede">{app.about ?? app.tagline}</p>
-						{/* Hidden for now, along with the screens below.
 						<a href="#screens">See the screens<span aria-hidden="true"> ›</span></a>
-						*/}
 					</div>
 				</div>
 			) : (
@@ -61,12 +59,12 @@ const year = new Date().getFullYear();
 				</>
 			)
 		}
-		{/* Pages with a hero image (Hushpip) hide the screens, about text and tags for now: the about text
-		    sits in the hero panel instead. To bring them back, remove the !app.hero check. */}
+		<img id="screens" src={app.image} alt={app.alt} width="960" height="600" class:list={{ 'dark-screens': app.darkScreens }} />
+		{/* Pages with a hero image keep the about text in the hero, and hide "Built with" for now. To bring it
+		    back, remove the !app.hero check. */}
 		{
 			!app.hero && (
 				<>
-					<img id="screens" src={app.image} alt={app.alt} width="960" height="600" class:list={{ 'dark-screens': app.darkScreens }} />
 					{app.about && <p class="about">{app.about}</p>}
 					{app.tags && (
 						<>

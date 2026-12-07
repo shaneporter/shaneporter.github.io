@@ -300,13 +300,16 @@ export const books: { title: string; author: string; cover: BookCoverName; note:
 		title: 'The C++ Programming Language',
 		author: 'Bjarne Stroustrup',
 		cover: 'cpp',
-		note: 'The language my career started in, from the person who made it.',
+		// Paragraphs are separated by a blank line; *asterisks* mark italics.
+		note: `After uni, halfway through a six-month backpacking trip around India, I picked up a cut-price copy of Bjarne Stroustrup’s *The C++ Programming Language*. I read it almost daily for the next three months, carrying it from Kerala through Karnataka, West Bengal and Uttar Pradesh. It still sits on my shelf, a reminder of a fantastic trip and the beginnings of my career.
+
+Stroustrup is also responsible for one of my favourite programming quotes: “C makes it easy to shoot yourself in the foot; C++ makes it harder, but when you do, it blows your whole leg off.”`,
 	},
 	{
 		title: 'The Mythical Man-Month',
 		author: 'Fred Brooks',
 		cover: 'mythical-man-month',
-		note: 'Adding people to a late project makes it later. Still true, agents or not.',
+		note: '*The Mythical Man-Month* gave me an early appreciation of software development as a fundamentally human endeavour, and how the way we organise, manage and bring people together can be as influential in determining a project’s success as the technology itself.',
 	},
 	{
 		title: 'Programming Windows',

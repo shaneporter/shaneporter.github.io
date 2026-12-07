@@ -77,14 +77,20 @@ h2.section-title:focus { outline: none; }
 .apps, .eras, .experience, .books, .certs, .clients { margin-bottom: 72px; }
 
 /* Books of my career */
-.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px 20px; }
-.shelf li { display: flex; flex-direction: column; }
-.shelf .cover { aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 20, .08), 0 8px 18px rgba(22, 21, 20, .12); margin-bottom: 12px; }
+/* A reading list: one book per row, the cover beside its story, the text kept to a comfortable measure. */
+.shelf { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.shelf li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
+.shelf li:first-child { border-top: none; padding-top: 4px; }
+@media (max-width: 640px) { .shelf li { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 22px 0; } }
+.shelf .cover { aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 20, .08), 0 8px 18px rgba(22, 21, 20, .12); }
 .shelf .cover svg { display: block; width: 100%; height: 100%; }
 /* Dark mode: printed covers glare on a dark page, so dim them a little and swap the shadow for a faint edge. */
 :root[data-theme='dark'] .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); } }
-.shelf .note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+.shelf .book-text { max-width: 640px; }
+.shelf .note { margin: 0; font-size: 16px; line-height: 1.65; color: var(--body); }
+.shelf .note + .note { margin-top: 12px; }
+@media (max-width: 640px) { .shelf .note { font-size: 15px; line-height: 1.6; } }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .app { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
 .app img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }

@@ -27,7 +27,7 @@ export function buildLlmsTxt(updated: Date = new Date()): string {
 		'- Languages:   JavaScript and TypeScript exclusively since 2015',
 		'',
 		'## Books of my career',
-		...books.map((b) => `- ${b.title}, ${b.author}: ${b.note}`),
+		...books.map((b) => `- ${b.title}, ${b.author}: ${b.note.replace(/\n\n/g, ' ')}`),
 		'',
 		'## Selected clients',
 		`- ${clients.map((c) => c.name).join(', ')}`,

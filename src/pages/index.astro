@@ -34,7 +34,7 @@ const skeletonHeight: Record<SectionKey, number> = {
 	apps: 280,
 	eras: 220,
 	experience: 360,
-	books: 380,
+	books: 1280,
 	certs: 150,
 	clients: 260,
 	contact: 160,
@@ -238,8 +238,14 @@ const headlineParts = person.headline.split(
 							{books.map((b) => (
 								<li>
 									<BookCover name={b.cover} />
-									<h3 class="sr-only">{b.title}, by {b.author}</h3>
-									<p class="note">{b.note}</p>
+									<div class="book-text">
+										<h3 class="sr-only">{b.title}, by {b.author}</h3>
+										{b.note.split('\n\n').map((para) => (
+											<p class="note">
+												{para.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em>{part}</em> : part))}
+											</p>
+										))}
+									</div>
 								</li>
 							))}
 						</ol>

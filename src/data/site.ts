@@ -253,7 +253,6 @@ export const future = {
 	title: 'Judgment Day',
 	icon: 'skull' as PixelIconName,
 	text: 'Skynet was due in 1997. Still waiting. Agents, please behave.',
-	url: 'https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day',
 };
 
 export const experience: {

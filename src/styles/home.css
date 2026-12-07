@@ -125,13 +125,14 @@ h2.section-title:focus { outline: none; }
 .timeline-btn[aria-disabled='true'] { opacity: 0.35; cursor: default; border-color: var(--line-strong); }
 .timeline ol { list-style: none; margin: 0; padding: 0; }
 .timeline h3 { margin: 0; font-size: 15px; font-weight: 700; }
-.timeline h3 a { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Each label is a small grid: the pixel icon sits to the left of the title and the years, and the text runs
    full width underneath. */
 .timeline .label { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; }
 .timeline .label .pixel-icon { grid-row: 1 / span 2; display: block; fill: var(--fg); }
 .timeline .label .pixel-icon .accent { fill: var(--ochre); }
 .timeline .label h3, .timeline .label .period { grid-column: 2; }
+.timeline .label h3 { line-height: 1.2; }
+.timeline .label .period { margin: 1px 0 0; line-height: 1.3; }
 .timeline .label .text { grid-column: 1 / -1; margin-top: 6px; }
 .timeline .period { margin: 2px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .timeline .text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--body); }

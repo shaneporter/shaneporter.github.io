@@ -329,17 +329,19 @@ export const certifications = [
 	},
 ];
 
-export const clients = [
-	{ name: 'AT&T', logo: '/clients/att-logo.svg' },
-	{ name: 'Bupa', logo: '/clients/bupa.svg' },
-	{ name: 'Dyson', logo: '/clients/dyson.svg' },
-	{ name: 'Hostelworld', logo: '/clients/hostelworld.svg' },
-	{ name: 'National Rail', logo: '/clients/nationalrail.svg' },
-	{ name: 'Nationwide', logo: '/clients/nationwide.svg' },
-	{ name: 'NHS', logo: '/clients/nhs.svg' },
-	{ name: 'Office for National Statistics', logo: '/clients/ons.svg' },
-	{ name: 'PayPal', logo: '/clients/paypal.svg' },
-	{ name: 'Puma', logo: '/clients/puma.svg' },
-	{ name: 'Qlik', logo: '/clients/qlik.svg' },
-	{ name: 'WPP', logo: '/clients/wpp.svg' },
+// Each logo's height is set so they carry about the same visual weight: wide wordmarks shorter,
+// compact logos taller, very solid ones a touch smaller. Widths are capped by the tile.
+export const clients: { name: string; logo: string; height: number }[] = [
+	{ name: 'AT&T', logo: '/clients/att-logo.svg', height: 35 },
+	{ name: 'Bupa', logo: '/clients/bupa.svg', height: 43 },
+	{ name: 'Dyson', logo: '/clients/dyson.svg', height: 33 },
+	{ name: 'Hostelworld', logo: '/clients/hostelworld.svg', height: 24 },
+	{ name: 'National Rail', logo: '/clients/nationalrail.svg', height: 38 },
+	{ name: 'Nationwide', logo: '/clients/nationwide.svg', height: 16 },
+	{ name: 'NHS', logo: '/clients/nhs.svg', height: 32 },
+	{ name: 'Office for National Statistics', logo: '/clients/ons.svg', height: 23 },
+	{ name: 'PayPal', logo: '/clients/paypal.svg', height: 48 },
+	{ name: 'Puma', logo: '/clients/puma.svg', height: 36 },
+	{ name: 'Qlik', logo: '/clients/qlik.svg', height: 26 },
+	{ name: 'WPP', logo: '/clients/wpp.svg', height: 33 },
 ];

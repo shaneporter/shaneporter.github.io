@@ -248,7 +248,7 @@ const config = { variants, labels: buildLabels };
 					<div class="skel" style={`--h: ${skeletonHeight.clients}px`} hidden></div>
 					<section class="clients content" aria-labelledby="clients-title">
 						<h2 class="section-title" id="clients-title">Selected clients</h2>
-						<ul class="logos">{clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" /></li>)}</ul>
+						<ul class="logos">{clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" style={`--logo-h: ${c.height}px`} /></li>)}</ul>
 					</section>
 				</div>
 

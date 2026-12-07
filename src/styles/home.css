@@ -46,6 +46,7 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 /* Links in the headline: an ochre underline, thickening on hover. */
 .intro h1 a { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .intro h1 a:hover { text-decoration-thickness: 3px; }
+.intro p a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 h2.section-title:focus { outline: none; }
 @media (max-width: 640px) { .intro h1 { font-size: 25px; } }
 

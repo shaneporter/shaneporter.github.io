@@ -56,6 +56,10 @@ const llmsHtml = buildLlmsTxt()
 const year = new Date().getFullYear();
 const config = { variants, labels: buildLabels };
 
+// The employer's name in the subline links out to their site.
+const [sublineBefore, ...sublineRest] = person.subline.split('Beyond');
+const sublineAfter = sublineRest.join('Beyond');
+
 // Phrases in the headline that link down to the section they describe.
 const headlineLinks: Record<string, string> = {
 	'lead engineering teams': '#work-title',
@@ -125,7 +129,11 @@ const headlineParts = person.headline.split(
 						<img src={person.portrait} alt="" width="112" height="112" />
 						<div>
 							<h1>{headlineParts.map((part) => (headlineLinks[part] ? <a href={headlineLinks[part]}>{part}</a> : part))}</h1>
-							<p>{person.subline}</p>
+							<p>
+								{sublineBefore}
+								<a href={person.employerUrl} target="_blank" rel="noopener">Beyond</a>
+								{sublineAfter}
+							</p>
 						</div>
 					</section>
 				</div>

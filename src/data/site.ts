@@ -10,7 +10,8 @@ export const person = {
 	headline:
 		"Hi, I'm Shane. I lead engineering teams building web, mobile and AI applications, and make small, calm apps on the side.",
 	subline:
-		'Principal Engineer at Beyond, the Google Cloud consultancy, since 2020. C++, then C#, then JavaScript and TypeScript since 2015. Now, agents too.',
+		'Principal Engineer at Beyond since 2020. A long career starting with C++, then C#, then JavaScript and TypeScript. Now, agents too.',
+	employerUrl: 'https://bynd.com',
 	summary:
 		'Principal Engineer at Beyond, a Google Cloud consultancy. Leads engineering teams building web, mobile and AI applications. Makes small, calm apps on the side.',
 	portrait: '/images/portrait.webp',

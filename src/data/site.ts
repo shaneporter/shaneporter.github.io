@@ -157,6 +157,8 @@ export const apps: {
 	heroTint?: [string, string];
 	/** Artwork with a plain dark background on the left: the title sits straight on it, with no panel. Give that background colour. */
 	heroOpen?: string;
+	/** Hide the screenshots (and the hero's "See the screens" link) on the app's own page, for now. */
+	hideScreens?: boolean;
 }[] = [
 	{
 		name: 'Clausy',
@@ -181,6 +183,7 @@ export const apps: {
 		hero: '/images/sunturn-hero',
 		heroEyebrow: 'Coming soon to the App Store',
 		heroOpen: '#000511',
+		hideScreens: true,
 		about:
 			'Sunturn shows how daylight moves through the day and across the year, anywhere on Earth. Compare places side by side, and watch night sweep across the globe. For iPhone and Apple Watch.',
 	},

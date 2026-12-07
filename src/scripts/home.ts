@@ -109,6 +109,30 @@ export function initHome() {
 	}
 
 	const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// The eras timeline's back and forward buttons. They show only when the timeline overflows, and at
+	// either end they're marked unavailable rather than disabled, so keyboard focus stays put.
+	const timeline = document.getElementById('timeline-scroll');
+	const timelineNav = document.querySelector<HTMLElement>('.timeline-nav');
+	if (timeline && timelineNav) {
+		const [back, forward] = timelineNav.querySelectorAll<HTMLButtonElement>('button');
+		const update = () => {
+			const max = timeline.scrollWidth - timeline.clientWidth;
+			timelineNav.hidden = max <= 1;
+			back.setAttribute('aria-disabled', String(timeline.scrollLeft <= 1));
+			forward.setAttribute('aria-disabled', String(timeline.scrollLeft >= max - 1));
+		};
+		[back, forward].forEach((b) =>
+			b.addEventListener('click', () => {
+				if (b.getAttribute('aria-disabled') === 'true') return;
+				const left = Number(b.dataset.dir) * timeline.clientWidth * 0.8;
+				timeline.scrollBy({ left, behavior: reduced() ? 'auto' : 'smooth' });
+			}),
+		);
+		timeline.addEventListener('scroll', update, { passive: true });
+		new ResizeObserver(update).observe(timeline);
+		update();
+	}
 	const play = (v: number) => (reduced() ? finish(v, null) : run(v));
 
 	document.getElementById('skip')?.addEventListener('click', () => finish(current, null));

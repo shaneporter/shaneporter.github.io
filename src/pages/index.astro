@@ -59,18 +59,16 @@ const config = { variants, labels: buildLabels };
 const [sublineBefore, ...sublineRest] = person.subline.split('Beyond');
 const sublineAfter = sublineRest.join('Beyond');
 
-// The eras timeline, in pixels on a canvas that scrolls sideways. Prehistory sits on the left, squeezed
-// before a break in the line; the career is to scale from 1999 to the end of this year; the future is after.
-const scaleFrom = 1999;
-const scaleTo = new Date().getFullYear() + 1;
-const perYear = 72;
-const preStep = 180; // between the prehistory dots
-const careerX = prehistory.length * preStep + 120; // where 1999 sits, after the break
-const at = (year: number | 'now') => careerX + ((year === 'now' ? scaleTo : year) - scaleFrom) * perYear;
-const nowX = at('now');
-const futureX = nowX + 200;
-const breakX = careerX - 70;
+// The eras timeline, in pixels on a canvas that scrolls sideways. Every entry is one step along the line,
+// alternating above and below it: the jokes, a break in the line, the career, Now, then the future.
+const step = 130;
+const careerX = prehistory.length * step + 100;
+const breakX = ((prehistory.length - 1) * step + careerX) / 2;
+const eraX = (i: number) => careerX + i * step;
+const nowX = eraX(eras.length - 1) + step;
+const futureX = nowX + 150;
 const canvasW = futureX + 240;
+const side = (i: number) => (i % 2 === 0 ? 'above' : 'below');
 
 // Phrases in the headline that link down to the section they describe.
 const headlineLinks: Record<string, string> = {
@@ -210,14 +208,24 @@ const headlineParts = person.headline.split(
 					<section class="eras content" aria-labelledby="eras-title">
 						<h2 class="section-title has-lede" id="eras-title">How the work has changed</h2>
 						<p class="lede">Every era of software I've worked through, more or less.</p>
-						<p class="timeline-hint" aria-hidden="true">Scroll sideways for the full story →</p>
-						<div class="timeline-scroll" tabindex="0" role="region" aria-label="Timeline, from the dinosaurs to Judgment Day. Scrolls sideways.">
-							<div class="timeline" style={`--w: ${canvasW}px; --career: ${careerX}px; --break: ${breakX}px; --now: ${nowX}px; --future: ${futureX}px`}>
+						<div class="timeline-controls">
+							<p class="timeline-hint" aria-hidden="true">Scroll sideways for the full story</p>
+							<div class="timeline-nav" hidden>
+								<button type="button" class="timeline-btn" data-dir="-1" aria-controls="timeline-scroll" aria-label="Scroll the timeline back">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+								</button>
+								<button type="button" class="timeline-btn" data-dir="1" aria-controls="timeline-scroll" aria-label="Scroll the timeline forward">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+								</button>
+							</div>
+						</div>
+						<div class="timeline-scroll" id="timeline-scroll" tabindex="0" role="region" aria-label="Timeline, from the dinosaurs to Judgment Day. Scrolls sideways.">
+							<div class="timeline" style={`--w: ${canvasW}px; --break: ${breakX}px; --now: ${nowX}px; --future: ${futureX}px`}>
 								<span class="line-break" aria-hidden="true"></span>
 								<span class="line-end finish" aria-hidden="true">Now</span>
 								<ol>
 									{prehistory.map((e, i) => (
-										<li class:list={['joke', e.place.side, e.place.tier, e.place.align]} style={`--x: ${i * preStep}px`}>
+										<li class:list={['joke', side(i)]} style={`--x: ${i * step}px`}>
 											<span class="dot" aria-hidden="true"></span>
 											<span class="stem" aria-hidden="true"></span>
 											<div class="label">
@@ -227,8 +235,8 @@ const headlineParts = person.headline.split(
 											</div>
 										</li>
 									))}
-									{eras.map((e) => (
-										<li class:list={[e.place.side, e.place.tier, e.place.align, { now: e.now }]} style={`--x: ${at(e.start)}px`}>
+									{eras.map((e, i) => (
+										<li class:list={[side(prehistory.length + i), { now: e.now }]} style={`--x: ${eraX(i)}px`}>
 											<span class="dot" aria-hidden="true"></span>
 											<span class="stem" aria-hidden="true"></span>
 											<div class="label">
@@ -238,7 +246,7 @@ const headlineParts = person.headline.split(
 											</div>
 										</li>
 									))}
-									<li class:list={['future', future.place.side, future.place.tier, future.place.align]} style={`--x: ${futureX}px`}>
+									<li class:list={['future', side(prehistory.length + eras.length)]} style={`--x: ${futureX}px`}>
 										<span class="dot" aria-hidden="true"></span>
 										<span class="stem" aria-hidden="true"></span>
 										<div class="label">

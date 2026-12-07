@@ -192,55 +192,49 @@ export const apps: {
 	},
 ];
 
-// In order of when each era started. `end: 'now'` runs to the present; years are drawn to scale on the timeline.
-// `place` sets where each label hangs on the horizontal timeline, so they don't collide: above or below
-// the line, on a short (near) or tall (far) stem, and starting at its dot or ending at it.
-export type EraPlace = { side: 'above' | 'below'; tier: 'near' | 'far'; align: 'start' | 'end' };
-export const eras: { start: number; end: number | 'now'; title: string; text: string; now?: boolean; place: EraPlace }[] = [
+// In order of when each era started. `end: 'now'` runs to the present.
+export const eras: { start: number; end: number | 'now'; title: string; text: string; now?: boolean }[] = [
 	{
 		start: 1999,
 		end: 2004,
-		title: 'Desktop applications', place: { side: 'above', tier: 'near', align: 'start' },
+		title: 'Desktop applications',
 		text: 'Desktop software in C++, including an AutoCAD extension for wiring harness design.',
 	},
 	{
 		start: 2001,
 		end: 2004,
-		title: 'Mobile content', place: { side: 'below', tier: 'near', align: 'start' },
+		title: 'Mobile content',
 		text: 'A device-aware delivery system for J2ME apps, wallpapers and ringtones, plus WAP games.',
 	},
-	{ start: 2004, end: 2015, title: 'Client–server', place: { side: 'above', tier: 'near', align: 'start' }, text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
-	{ start: 2004, end: 'now', title: 'Web apps', place: { side: 'below', tier: 'near', align: 'start' }, text: 'ASP.NET, then JavaScript only from 2015.' },
+	{ start: 2004, end: 2015, title: 'Client–server', text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
+	{ start: 2004, end: 'now', title: 'Web apps', text: 'ASP.NET, then JavaScript only from 2015.' },
 	{
 		start: 2015,
 		end: 'now',
-		title: 'Data visualisation', place: { side: 'below', tier: 'near', align: 'start' },
+		title: 'Data visualisation',
 		text: 'Never planned, but it kept finding me: RCloud dashboards for AT&T, then D3 dashboards for a global electronics maker.',
 	},
-	{ start: 2019, end: 'now', title: 'Cloud', place: { side: 'above', tier: 'near', align: 'start' }, text: 'Microservices and modernisation on AWS and Google Cloud.' },
-	{ start: 2020, end: 'now', title: 'Mobile apps', place: { side: 'below', tier: 'near', align: 'start' }, text: 'Apps for brands people carry in their pockets.' },
-	{ start: 2025, end: 'now', title: 'Agentic delivery', place: { side: 'above', tier: 'near', align: 'start' }, text: 'Building with AI agents, and helping teams do the same.', now: true },
+	{ start: 2019, end: 'now', title: 'Cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },
+	{ start: 2020, end: 'now', title: 'Mobile apps', text: 'Apps for brands people carry in their pockets.' },
+	{ start: 2025, end: 'now', title: 'Agentic delivery', text: 'Building with AI agents, and helping teams do the same.', now: true },
 ];
 
-// Before the career: not to scale, for obvious reasons.
-export const prehistory: { when: string; title: string; text: string; place: EraPlace }[] = [
+// Before the career, for comic effect.
+export const prehistory: { when: string; title: string; text: string }[] = [
 	{
 		when: '66 million years BC',
 		title: 'Dinosaurs',
 		text: 'Roughly when I started, if you ask the junior devs.',
-		place: { side: 'above', tier: 'near', align: 'start' },
 	},
 	{
 		when: 'c. 3500 BC',
 		title: 'The wheel',
 		text: 'Since reinvented by every JavaScript framework.',
-		place: { side: 'below', tier: 'near', align: 'start' },
 	},
 	{
 		when: '1947',
 		title: 'The first bug',
 		text: "An actual moth, taped into a logbook. Still the best bug report I've seen.",
-		place: { side: 'above', tier: 'near', align: 'start' },
 	},
 ];
 
@@ -250,7 +244,6 @@ export const future = {
 	title: 'Judgment Day',
 	text: 'Skynet was due in 1997. Still waiting. Agents, please behave.',
 	url: 'https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day',
-	place: { side: 'above', tier: 'near', align: 'start' } as EraPlace,
 };
 
 export const experience: {

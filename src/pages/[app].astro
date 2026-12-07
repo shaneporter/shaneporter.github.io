@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
 				</>
 			)
 		}
-		{/* Apps with hideScreens (Sunturn, for now) leave the screenshots out. Remove the flag in site.ts to bring them back. */}
+		{/* Apps with hideScreens (Sunturn and Hushpip, for now) leave the screenshots out. Remove the flag in site.ts to bring them back. */}
 		{!app.hideScreens && (
 			<img id="screens" src={app.image} alt={app.alt} width="960" height="600" class:list={{ 'dark-screens': app.darkScreens }} />
 		)}

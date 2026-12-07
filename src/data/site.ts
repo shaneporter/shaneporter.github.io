@@ -315,7 +315,7 @@ Stroustrup is also responsible for one of my favourite programming quotes: “C 
 		title: 'Programming Windows',
 		author: 'Charles Petzold',
 		cover: 'programming-windows',
-		note: 'Desktop software from the message loop up.',
+		note: 'Before the days of rich UI frameworks and layers of abstraction, there was Charles Petzold’s *Programming Windows*. Message loops, window procedures, WM_PAINT, device contexts and the GDI. This book took me beneath the surface of Windows and taught me not just how to write applications for it, but how the windowing system itself worked.',
 	},
 	{
 		title: 'Designing with Web Standards',

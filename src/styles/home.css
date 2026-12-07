@@ -73,14 +73,25 @@ h2.section-title:focus { outline: none; }
 .pills li { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--paper); background: #2A2724; color: #E9E3D8; }
 
 /* Agents */
-.agents { background: #2D3B47; color: var(--paper); border-radius: 22px; padding: clamp(28px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 28px 56px; margin-bottom: 64px; }
+/* The agents card. A faint dot grid fades in from the top right; the pixel robot from the timeline sits beside the
+   heading. #E6C27A is a light ochre that keeps well over 4.5:1 on the slate. */
+.agents { --agents-ochre: #E6C27A; position: relative; overflow: hidden; isolation: isolate; background: #2D3B47; color: var(--paper); border-radius: 22px; padding: clamp(28px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 28px 56px; margin-bottom: 64px; }
+.agents::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.5px); background-size: 14px 14px;
+	-webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 65%); mask-image: radial-gradient(circle at 100% 0, #000, transparent 65%); }
 .agents > div { flex: 1 1 320px; }
-.agents :focus-visible { outline-color: var(--paper); }
-.agents h2 { margin: 0 0 14px; font-size: 22px; font-weight: 700; }
-.agents .body { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #E6EAEE; }
+.agents-head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.agents .pixel-icon { display: block; flex: none; fill: var(--paper); }
+.agents .pixel-icon .accent { fill: var(--agents-ochre); }
 .agents .note { margin: 0; font-size: 14px; color: #C9D3DC; }
+.agents .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.agents .note a:hover { color: var(--paper); }
+.agents :focus-visible { outline-color: var(--paper); }
+.agents h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.agents .body { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #E6EAEE; }
 .agents ul { flex: 1 1 340px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.55; color: #E6EAEE; }
-.agents li { padding-top: 14px; border-top: 1px solid #4A5A6C; }
+.agents li { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding-top: 14px; border-top: 1px solid #4A5A6C; }
+.agents .num { font-family: var(--mono); font-size: 13px; font-weight: 600; line-height: 1.9; color: var(--agents-ochre); }
 .agents strong { color: var(--paper); }
 
 /* Apps */

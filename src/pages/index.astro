@@ -71,6 +71,9 @@ const futureX = nowX + 150;
 const canvasW = futureX + 240;
 const side = (i: number) => (i % 2 === 0 ? 'above' : 'below');
 
+// The agents card links its certification to Credly.
+const genAiCert = certifications.find((c) => c.name === 'Generative AI Leader');
+
 // Phrases in the headline that link down to the section they describe.
 const headlineLinks: Record<string, string> = {
 	'lead engineering teams': '#work-title',
@@ -175,11 +178,21 @@ const headlineParts = person.headline.split(
 					<div class="skel" style={`--h: ${skeletonHeight.agents}px`} hidden></div>
 					<section class="agents content" aria-labelledby="agents-title">
 						<div>
-							<h2 id="agents-title">{agents.title}</h2>
+							<div class="agents-head">
+								<PixelIcon name="robot" scale={3} />
+								<h2 id="agents-title">{agents.title}</h2>
+							</div>
 							<p class="body">{agents.body}</p>
-							<p class="note">{agents.note}</p>
+							<p class="note">{genAiCert ? <a href={genAiCert.url} target="_blank" rel="noopener">{agents.note}</a> : agents.note}</p>
 						</div>
-						<ul>{agents.points.map((a) => <li><strong>{a.lead}</strong> {a.text}</li>)}</ul>
+						<ul>
+							{agents.points.map((a, i) => (
+								<li>
+									<span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+									<span><strong>{a.lead}</strong> {a.text}</span>
+								</li>
+							))}
+						</ul>
 					</section>
 				</div>
 

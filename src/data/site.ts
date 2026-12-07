@@ -153,6 +153,8 @@ export const apps: {
 	heroEyebrow?: string;
 	/** Two colours from the artwork for the frosted panel the title sits in; white text must keep 4.5:1 on both. */
 	heroTint?: [string, string];
+	/** Artwork with a plain dark background on the left: the title sits straight on it, with no panel. Give that background colour. */
+	heroOpen?: string;
 }[] = [
 	{
 		name: 'Clausy',
@@ -174,6 +176,9 @@ export const apps: {
 		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
 		summary: 'sunlight through the day and year, compared across places. Status: in development',
 		slug: 'sunturn',
+		hero: '/images/sunturn-hero',
+		heroEyebrow: 'Coming soon to the App Store',
+		heroOpen: '#000511',
 		about:
 			'Sunturn shows how daylight moves through the day and across the year, anywhere on Earth. Compare places side by side, and watch night sweep across the globe. For iPhone and Apple Watch.',
 	},

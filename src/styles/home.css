@@ -378,6 +378,16 @@ html.view-agent .theme-toggle { visibility: hidden; }
 	.app-page .hero img { aspect-ratio: 4 / 5; object-position: 66% 50%; }
 	.hero-panel { padding: 18px 20px 20px; }
 }
+/* Open variant (Sunturn): the artwork has a plain dark background on the left, so the title sits straight on it,
+   with no panel. On phones the image is a square crop of the artwork and the text follows below it, on the
+   same background. */
+.app-page > .hero.open { background: var(--hero-bg); }
+.hero.open .hero-panel { top: 50%; bottom: auto; left: clamp(24px, 5%, 56px); width: min(380px, 33%); padding: 0; border-radius: 0; transform: translateY(-50%);
+	background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 760px) {
+	.app-page .hero.open img { aspect-ratio: 1; object-position: 86% 50%; }
+	.hero.open .hero-panel { position: static; transform: none; width: auto; padding: 4px 24px 28px; }
+}
 
 /* Books of my career */
 .books-page { padding-top: 24px; }

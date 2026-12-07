@@ -31,7 +31,10 @@ const year = new Date().getFullYear();
 	<main class="page app-page" id="content" tabindex="-1">
 		{
 			app.hero ? (
-				<div class="hero" style={app.heroTint && `--tint-a: ${app.heroTint[0]}; --tint-b: ${app.heroTint[1]}`}>
+				<div
+					class:list={['hero', { open: app.heroOpen }]}
+					style={app.heroOpen ? `--hero-bg: ${app.heroOpen}` : app.heroTint && `--tint-a: ${app.heroTint[0]}; --tint-b: ${app.heroTint[1]}`}
+				>
 					<img
 						src={`${app.hero}-1000.webp`}
 						srcset={`${app.hero}-1000.webp 1000w, ${app.hero}-2000.webp 2000w`}

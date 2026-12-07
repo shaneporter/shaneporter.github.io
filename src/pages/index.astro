@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProjectHeader from '../components/ProjectHeader.astro';
+import BookCover from '../components/BookCover.astro';
 import {
 	agents,
 	apps,
+	books,
 	buildLabels,
 	certifications,
 	clients,
@@ -29,6 +31,7 @@ const skeletonHeight: Record<SectionKey, number> = {
 	apps: 280,
 	eras: 220,
 	experience: 360,
+	books: 380,
 	certs: 150,
 	clients: 260,
 	contact: 160,
@@ -198,6 +201,24 @@ const config = { variants, labels: buildLabels };
 								</article>
 							))}
 						</div>
+					</section>
+				</div>
+
+				<div class="section" data-key="books" style={`order: ${order('books')}`}>
+					<div class="skel" style={`--h: ${skeletonHeight.books}px`} hidden></div>
+					<section class="books content" aria-labelledby="books-title">
+						<h2 class="section-title has-lede" id="books-title">Books of my career</h2>
+						<p class="lede">Five books that shaped how I work, roughly in the order I needed them.</p>
+						<ol class="shelf">
+							{books.map((b) => (
+								<li>
+									<BookCover name={b.cover} />
+									<h3 class="sr-only">{b.title}, by {b.author}</h3>
+									<p class="era">{b.era}</p>
+									<p class="note">{b.note}</p>
+								</li>
+							))}
+						</ol>
 					</section>
 				</div>
 

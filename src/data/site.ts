@@ -31,6 +31,7 @@ export type SectionKey =
 	| 'apps'
 	| 'eras'
 	| 'experience'
+	| 'books'
 	| 'certs'
 	| 'clients'
 	| 'contact';
@@ -40,7 +41,7 @@ export const variants: { prompt: string; chip: string; order: SectionKey[] }[] =
 	{
 		prompt: 'Shane, tell me about yourself',
 		chip: 'Tell me about yourself',
-		order: ['intro', 'work', 'agents', 'apps', 'eras', 'experience', 'certs', 'clients', 'contact'],
+		order: ['intro', 'work', 'agents', 'apps', 'eras', 'experience', 'books', 'certs', 'clients', 'contact'],
 	},
 	{
 		prompt: 'What are you building on the side?',
@@ -63,6 +64,7 @@ export const buildLabels: Record<SectionKey, string> = {
 	apps: 'Opening the apps folder',
 	eras: 'Tracing how the work has changed',
 	experience: 'Filling in the experience',
+	books: 'Pulling books off the shelf',
 	certs: 'Checking certifications',
 	clients: 'Finding the logos',
 	contact: 'Adding a way to say hello',
@@ -264,6 +266,47 @@ export const experience: {
 		],
 		tech: ['C++'],
 		llms: '1999–2004    C++: a custom AutoCAD extension for the wiring harness industry\n- 2001–2004    C++: a device-aware mobile content delivery system serving J2ME apps, wallpapers and ringtones, its reporting software, and WAP-based games',
+	},
+];
+
+export type BookCoverName = 'cpp' | 'programming-windows' | 'web-standards' | 'good-parts' | 'mythical-man-month';
+
+// Books of my career, roughly in the order the work needed them.
+export const books: { title: string; author: string; cover: BookCoverName; era: string; note: string }[] = [
+	{
+		title: 'The C++ Programming Language',
+		author: 'Bjarne Stroustrup',
+		cover: 'cpp',
+		era: 'C++ years',
+		note: 'The language my career started in, from the person who made it.',
+	},
+	{
+		title: 'Programming Windows',
+		author: 'Charles Petzold',
+		cover: 'programming-windows',
+		era: 'Desktop applications',
+		note: 'Desktop software from the message loop up.',
+	},
+	{
+		title: 'Designing with Web Standards',
+		author: 'Jeffrey Zeldman',
+		cover: 'web-standards',
+		era: 'Web apps',
+		note: 'Building the web properly, instead of with tables and spacer GIFs.',
+	},
+	{
+		title: 'JavaScript: The Good Parts',
+		author: 'Douglas Crockford',
+		cover: 'good-parts',
+		era: 'JavaScript',
+		note: 'A small book that made a case for taking the language seriously.',
+	},
+	{
+		title: 'The Mythical Man-Month',
+		author: 'Fred Brooks',
+		cover: 'mythical-man-month',
+		era: 'Leading teams',
+		note: 'Adding people to a late project makes it later. Still true, agents or not.',
 	},
 ];
 

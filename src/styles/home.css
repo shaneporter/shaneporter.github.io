@@ -67,7 +67,15 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 .agents strong { color: var(--paper); }
 
 /* Apps */
-.apps, .eras, .experience, .certs, .clients { margin-bottom: 72px; }
+.apps, .eras, .experience, .books, .certs, .clients { margin-bottom: 72px; }
+
+/* Books of my career */
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px 20px; }
+.shelf li { display: flex; flex-direction: column; }
+.shelf .cover { aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 20, .08), 0 8px 18px rgba(22, 21, 20, .12); margin-bottom: 12px; }
+.shelf .cover svg { display: block; width: 100%; height: 100%; }
+.shelf .era { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.shelf .note { margin: 0; font-size: 14px; line-height: 1.5; color: #3F3B36; }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .app { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
 .app img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }

@@ -120,13 +120,14 @@ h2.section-title:focus { outline: none; }
 
 /* Certifications */
 .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
-.cert { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; gap: 18px; align-items: flex-start; }
-.cert img { width: 36px; height: 36px; flex: 0 0 36px; margin-top: 2px; }
+.cert { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; gap: 18px; align-items: stretch; }
+.cert img { width: 36px; height: 36px; flex: 0 0 36px; margin-top: 2px; align-self: flex-start; }
 .cert > span { display: flex; flex-direction: column; gap: 4px; }
 .cert strong { font-size: 17px; line-height: 1.35; }
 .cert .issuer { font-size: 14px; color: var(--body); }
 .cert .dates { font-size: 13px; color: var(--muted); }
-.cert .verify { margin-top: 6px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Pushed to the bottom, so the links line up across cards whatever the title length. */
+.cert .verify { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Clients */
 .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }

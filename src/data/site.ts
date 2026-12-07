@@ -294,7 +294,7 @@ export const experience: {
 
 export type BookCoverName = 'cpp' | 'programming-windows' | 'web-standards' | 'good-parts' | 'mythical-man-month';
 
-// Books of my career, roughly in the order the work needed them.
+// Books of my career.
 export const books: { title: string; author: string; cover: BookCoverName; note: string }[] = [
 	{
 		title: 'The C++ Programming Language',

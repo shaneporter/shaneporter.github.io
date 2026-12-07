@@ -10,7 +10,7 @@ interface Config {
 
 const TYPE_MS = 14;
 const STEP_MS = 110;
-const WIG_MS = 900;
+const WIG_MS = 500;
 
 export function initHome() {
 	const root = document.documentElement;

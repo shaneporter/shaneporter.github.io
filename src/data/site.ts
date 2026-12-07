@@ -162,9 +162,9 @@ export const apps: {
 		name: 'Hushpip',
 		tagline: 'Tile sorting with no ads, lives or hurry.',
 		status: 'Coming soon',
-		image: '/images/hushpip.svg',
+		image: '/images/hushpip.webp',
 		tags: ['React Native'],
-		alt: 'Hushpip: stacks of coloured tiles being sorted',
+		alt: 'Three Hushpip screens: a board of butterflies, stones and plants to sort, the title screen with a smiling tile, and a guided breathing exercise',
 		summary: 'calm tile-sorting game, no ads or lives. Status: due before end of 2026',
 	},
 ];

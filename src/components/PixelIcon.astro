@@ -4,10 +4,11 @@ import { pixelIcons, type PixelIconName } from '../data/pixel-icons';
 
 interface Props {
 	name: PixelIconName;
-	/** Pixels per grid square; keep it a whole number so the edges stay crisp. */
+	/** CSS pixels per grid square. 2.5 is a whole 5 device pixels on high-density screens, so it stays crisp there;
+	    on older 1x screens some squares come out a pixel wider than others. */
 	scale?: number;
 }
-const { name, scale = 3 } = Astro.props;
+const { name, scale = 2.5 } = Astro.props;
 
 // Merge each row's runs of the same pixel into one rect.
 const runs: { x: number; y: number; w: number; accent: boolean }[] = [];

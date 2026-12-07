@@ -155,7 +155,7 @@ export const apps: {
 		status: 'Coming soon',
 		image: '/images/sunturn.webp',
 		tags: ['Swift', 'SwiftUI', 'RealityKit'],
-		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing night falling over London, and daylight through the year',
+		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
 		summary: 'sunlight through the day and year, compared across places. Status: due before end of 2026',
 	},
 	{

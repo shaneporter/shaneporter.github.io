@@ -272,40 +272,35 @@ export const experience: {
 export type BookCoverName = 'cpp' | 'programming-windows' | 'web-standards' | 'good-parts' | 'mythical-man-month';
 
 // Books of my career, roughly in the order the work needed them.
-export const books: { title: string; author: string; cover: BookCoverName; era: string; note: string }[] = [
+export const books: { title: string; author: string; cover: BookCoverName; note: string }[] = [
 	{
 		title: 'The C++ Programming Language',
 		author: 'Bjarne Stroustrup',
 		cover: 'cpp',
-		era: 'C++ years',
 		note: 'The language my career started in, from the person who made it.',
 	},
 	{
 		title: 'The Mythical Man-Month',
 		author: 'Fred Brooks',
 		cover: 'mythical-man-month',
-		era: 'Leading teams',
 		note: 'Adding people to a late project makes it later. Still true, agents or not.',
 	},
 	{
 		title: 'Programming Windows',
 		author: 'Charles Petzold',
 		cover: 'programming-windows',
-		era: 'Desktop applications',
 		note: 'Desktop software from the message loop up.',
 	},
 	{
 		title: 'Designing with Web Standards',
 		author: 'Jeffrey Zeldman',
 		cover: 'web-standards',
-		era: 'Web apps',
 		note: 'Building the web properly, instead of with tables and spacer GIFs.',
 	},
 	{
 		title: 'JavaScript: The Good Parts',
 		author: 'Douglas Crockford',
 		cover: 'good-parts',
-		era: 'JavaScript',
 		note: 'A small book that made a case for taking the language seriously.',
 	},
 ];

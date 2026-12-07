@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Mark from '../components/Mark.astro';
+import BackLink from '../components/BackLink.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import { apps } from '../data/site';
@@ -21,7 +22,7 @@ const year = new Date().getFullYear();
 		<div>
 			<Mark />
 			<div class="header-actions">
-				<a class="back" href="/">Back to the home page</a>
+				<BackLink />
 				<ThemeToggle />
 			</div>
 		</div>

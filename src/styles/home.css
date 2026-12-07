@@ -255,7 +255,11 @@ html:not(.view-agent) .agent-view { display: none; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Accessibility statement */
-.site-header .back { font-size: 15px; font-weight: 600; color: var(--fg); }
+.site-header .back { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--fg); text-decoration: none; }
+.site-header .back svg { flex: 0 0 auto; transition: transform 200ms ease; }
+.site-header .back:hover svg { transform: translateX(-3px); }
+@media (prefers-reduced-motion: reduce) { .site-header .back svg { transition: none; } .site-header .back:hover svg { transform: none; } }
+@media (max-width: 400px) { .site-header .back { font-size: 14px; } }
 .statement { padding-top: 24px; }
 .statement > * { max-width: 760px; }
 .statement:focus { outline: none; }

@@ -97,9 +97,9 @@ export const projects: { title: string; description: string; tags: string[]; hea
 	{
 		title: 'Modernising a booking platform',
 		description: 'Modernisation work on the applications behind a global accommodation booking platform.',
-		tags: ['Modernisation', 'PostgreSQL', 'Pub/Sub'],
+		tags: ['Modernisation', 'Microservices', 'PostgreSQL', 'Pub/Sub'],
 		header: 'booking',
-		summary: "Modernisation of a global booking platform's applications: PostgreSQL, Pub/Sub",
+		summary: "Modernisation of a global booking platform's applications: microservices, PostgreSQL, Pub/Sub",
 	},
 	{
 		title: 'Dashboards for an electronics maker',

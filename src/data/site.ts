@@ -327,7 +327,7 @@ Stroustrup is also responsible for one of my favourite programming quotes: “C 
 		title: 'JavaScript: The Good Parts',
 		author: 'Douglas Crockford',
 		cover: 'good-parts',
-		note: 'A small book that made a case for taking the language seriously.',
+		note: 'Douglas Crockford’s *JavaScript: The Good Parts* introduced me to some fundamental JavaScript patterns and concepts, from closures and prototypal inheritance to object composition and the module pattern. It also highlighted some of the language’s more problematic features and pitfalls, encouraging a more considered approach to writing JavaScript. It was an influential book in my development as a JavaScript developer.',
 	},
 ];
 

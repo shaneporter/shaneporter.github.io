@@ -5,5 +5,5 @@ import critters from 'astro-critters';
 // https://astro.build/config
 export default defineConfig({
   integrations: [tailwind(), critters()],
-  site: 'https://shaneporter.github.io',
+  site: 'https://www.shaneporter.dev',
 });

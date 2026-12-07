@@ -30,7 +30,7 @@ const skeletonHeight: Record<SectionKey, number> = {
 	work: 320,
 	agents: 240,
 	apps: 280,
-	eras: 220,
+	eras: 880,
 	experience: 360,
 	certs: 150,
 	clients: 260,
@@ -56,6 +56,13 @@ const config = { variants, labels: buildLabels };
 // The employer's name in the subline links out to their site.
 const [sublineBefore, ...sublineRest] = person.subline.split('Beyond');
 const sublineAfter = sublineRest.join('Beyond');
+
+// The eras timeline's scale: 1999 to the end of this year, with a tick every five years.
+const scaleFrom = 1999;
+const scaleTo = new Date().getFullYear() + 1;
+const at = (year: number | 'now') => (((year === 'now' ? scaleTo : year) - scaleFrom) / (scaleTo - scaleFrom)) * 100;
+// Gridlines every five years; the axis leaves out a label that would crowd "Now".
+const ticks = [2000, 2005, 2010, 2015, 2020, 2025].filter((y) => y < scaleTo - 1);
 
 // Phrases in the headline that link down to the section they describe.
 const headlineLinks: Record<string, string> = {
@@ -195,14 +202,23 @@ const headlineParts = person.headline.split(
 					<section class="eras content" aria-labelledby="eras-title">
 						<h2 class="section-title has-lede" id="eras-title">How the work has changed</h2>
 						<p class="lede">Every era of software I've worked through, more or less.</p>
-						<div class="timeline-scroll" tabindex="0" role="region" aria-label="Timeline of eras, scrolls sideways">
-							<ol class="timeline">
+						<div class="timeline">
+							<div class="axis" aria-hidden="true">
+								{ticks.filter((y) => y <= scaleTo - 4).map((y) => <span style={`--at: ${at(y)}%`}>{y}</span>)}
+								<span class="axis-now">Now</span>
+							</div>
+							<ol>
 								{eras.map((e) => (
 									<li class:list={{ now: e.now }}>
-										<p class="period">{e.period}</p>
-										<div class="mark"><span></span></div>
-										<h3>{e.title}</h3>
-										<p class="text">{e.text}</p>
+										<div class="era-text">
+											<h3>{e.title}</h3>
+											<p class="period">{e.start} – {e.end === 'now' ? 'now' : e.end}</p>
+											<p class="text">{e.text}</p>
+										</div>
+										<div class="track" aria-hidden="true">
+											{ticks.map((y) => <i style={`--at: ${at(y)}%`}></i>)}
+											<span class="bar" style={`--from: ${at(e.start)}%; --to: ${at(e.end)}%`}></span>
+										</div>
 									</li>
 								))}
 							</ol>

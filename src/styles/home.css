@@ -113,23 +113,28 @@ h2.section-title:focus { outline: none; }
 .app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .app-tags li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
 
-/* Eras timeline */
-.timeline-scroll { overflow-x: auto; padding-bottom: 8px; }
-.timeline { list-style: none; margin: 0; padding: 0; min-width: 980px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 18px; background-image: linear-gradient(var(--fg), var(--fg)); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 41px; }
-/* Each era spans the list's four rows (date, marker, title, text), so titles and text line up across eras
-   even when a title wraps. Browsers without subgrid fall back to a simple column. */
-.timeline li { display: flex; flex-direction: column; }
-@supports (grid-template-rows: subgrid) {
-	.timeline { grid-template-rows: repeat(4, auto); }
-	.timeline li { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
-	.timeline h3 { align-self: start; }
+/* Eras timeline: one row per era, its bar drawn to scale from 1999 to now. The years are in the text;
+   the bars and axis are decoration for sighted readers. */
+.timeline { --label-w: 300px; --gap: 32px; }
+.timeline .axis { position: relative; height: 18px; margin: 0 0 6px calc(var(--label-w) + var(--gap)); font-size: 12px; font-weight: 600; color: var(--muted); }
+.timeline .axis span { position: absolute; left: var(--at); transform: translateX(-50%); }
+.timeline .axis .axis-now { right: 0; left: auto; transform: none; color: var(--fg); }
+.timeline ol { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); gap: var(--gap); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.timeline h3 { margin: 0; font-size: 16px; font-weight: 700; display: inline; }
+.timeline .period { margin: 0 0 0 8px; display: inline; font-size: 13px; font-weight: 600; color: var(--muted); }
+.timeline p.text { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+/* Faint gridlines every five years, matching the axis, behind each bar. */
+.timeline .track { position: relative; align-self: stretch; min-height: 24px; }
+.timeline .track i { position: absolute; top: -14px; bottom: -14px; left: var(--at); width: 1px; background: var(--line); }
+.timeline .bar { position: absolute; top: 50%; left: var(--from); width: calc(var(--to) - var(--from)); height: 6px; margin-top: -3px; border-radius: 3px; background: var(--fg); }
+.timeline .now .bar { background: var(--ochre); }
+@media (max-width: 760px) {
+	.timeline .axis { display: none; }
+	.timeline li { grid-template-columns: 1fr; gap: 10px; }
+	.timeline .track { min-height: 12px; }
+	.timeline .track i { top: 0; bottom: 0; }
 }
-.timeline .period { margin: 0 0 14px; height: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.timeline .mark { height: 20px; display: flex; align-items: center; }
-.timeline .mark span { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
-.timeline .now .mark span { width: 18px; height: 18px; background: var(--ochre); }
-.timeline h3 { margin: 16px 0 6px; font-size: 17px; font-weight: 700; }
-.timeline p.text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
 
 /* Experience */
 .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }

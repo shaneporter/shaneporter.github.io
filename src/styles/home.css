@@ -149,7 +149,8 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 .site-header > div { max-width: 1080px; height: var(--header-h); margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 @media (max-width: 640px) { .site-header > div { padding: 0 20px; } }
 .site-header .mark { display: flex; color: var(--ink); border-radius: 6px; }
-.site-header .mark svg { display: block; }
+/* The p's tail hangs below the letters: nudge the mark down so the letters themselves sit on the centre line. */
+.site-header .mark svg { display: block; transform: translateY(3px); }
 html.view-agent .site-header .mark { color: var(--paper); }
 .view-switch { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
 html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }

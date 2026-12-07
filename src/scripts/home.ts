@@ -116,7 +116,26 @@ export function initHome() {
 		setView('human');
 		play(current);
 	});
-	chips.forEach((c) => c.addEventListener('click', () => play(Number(c.dataset.variant))));
+	// The chips sit at the bottom of the page: glide back up to the prompt first, and only then
+	// clear and rebuild, so the page doesn't shrink under the reader mid-scroll.
+	let gliding = false;
+	function toTopThen(fn: () => void) {
+		if (reduced() || window.scrollY === 0) return fn();
+		if (gliding) return;
+		gliding = true;
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+		const done = () => {
+			if (!gliding) return;
+			gliding = false;
+			window.clearTimeout(fallback);
+			fn();
+		};
+		// Frames stop in background tabs, so a timer makes sure the replay still happens.
+		const fallback = window.setTimeout(done, 1500);
+		const check = () => (window.scrollY <= 1 ? done() : gliding && requestAnimationFrame(check));
+		requestAnimationFrame(check);
+	}
+	chips.forEach((c) => c.addEventListener('click', () => toTopThen(() => play(Number(c.dataset.variant)))));
 
 	// Human / Agent switch
 	const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.view-switch button[data-view]'));

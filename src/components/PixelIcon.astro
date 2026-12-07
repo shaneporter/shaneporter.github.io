@@ -4,8 +4,10 @@ import { pixelIcons, type PixelIconName } from '../data/pixel-icons';
 
 interface Props {
 	name: PixelIconName;
+	/** Pixels per grid square; keep it a whole number so the edges stay crisp. */
+	scale?: number;
 }
-const { name } = Astro.props;
+const { name, scale = 3 } = Astro.props;
 
 // Merge each row's runs of the same pixel into one rect.
 const runs: { x: number; y: number; w: number; accent: boolean }[] = [];
@@ -25,6 +27,6 @@ pixelIcons[name].forEach((row, y) => {
 });
 ---
 
-<svg class="pixel-icon" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+<svg class="pixel-icon" width={10 * scale} height={10 * scale} viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
 	{runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" class:list={{ accent: r.accent }} />)}
 </svg>

@@ -235,7 +235,8 @@ const headlineParts = person.headline.split(
 											<span class="dot" aria-hidden="true"></span>
 											<span class="stem" aria-hidden="true"></span>
 											<div class="label">
-												<h3><PixelIcon name={e.icon} />{e.title}</h3>
+												<PixelIcon name={e.icon} />
+												<h3>{e.title}</h3>
 												<p class="period">{e.when}</p>
 												<p class="text">{e.text}</p>
 											</div>
@@ -246,7 +247,8 @@ const headlineParts = person.headline.split(
 											<span class="dot" aria-hidden="true"></span>
 											<span class="stem" aria-hidden="true"></span>
 											<div class="label">
-												<h3><PixelIcon name={e.icon} />{e.title}</h3>
+												<PixelIcon name={e.icon} />
+												<h3>{e.title}</h3>
 												<p class="period">{e.start} – {e.end === 'now' ? 'now' : e.end}</p>
 												<p class="text">{e.text}</p>
 											</div>
@@ -256,7 +258,8 @@ const headlineParts = person.headline.split(
 										<span class="dot" aria-hidden="true"></span>
 										<span class="stem" aria-hidden="true"></span>
 										<div class="label">
-											<h3><PixelIcon name={future.icon} /><a href={future.url} target="_blank" rel="noopener">{future.title}</a></h3>
+											<PixelIcon name={future.icon} />
+											<h3><a href={future.url} target="_blank" rel="noopener">{future.title}</a></h3>
 											<p class="period">{future.when}</p>
 											<p class="text">{future.text}</p>
 										</div>

@@ -40,6 +40,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+		<script is:inline>
+			// Apply a saved light or dark choice before the page paints, so it never flashes the other theme.
+			try {
+				var t = localStorage.getItem('sp-theme');
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
 		<meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#1C1A18" media="(prefers-color-scheme: dark)" />
 		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />

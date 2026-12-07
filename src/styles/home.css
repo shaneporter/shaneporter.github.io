@@ -176,9 +176,9 @@ html.view-agent .site-header .mark { color: var(--paper); }
 /* Stands in for the page heading only while the prompt types and nothing else is on screen. */
 html:not(.is-typing) .intro-heading { display: none; }
 .view-switch { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
-html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }
 /* On a dark page the ink pill needs an edge to stand out. */
-@media (prefers-color-scheme: dark) { .view-switch { box-shadow: inset 0 0 0 1px #3A3632; } }
+.view-switch { box-shadow: inset 0 0 0 1px light-dark(transparent, #3A3632); }
+html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }
 @media (max-width: 400px) { .view-switch > span { display: none; } .view-switch { padding-left: 5px; } }
 .view-switch > span { font-size: 13px; color: #BDB8AF; }
 .view-switch div { display: flex; padding: 3px; border-radius: 999px; background: #2A2724; }
@@ -213,8 +213,7 @@ html:not(.view-agent) .agent-view { display: none; }
 
 /* Contact dialog */
 .contact-dialog { width: calc(100% - 40px); max-width: 560px; max-height: calc(100% - 40px); border: none; border-radius: 22px; padding: clamp(24px, 4vw, 36px); box-sizing: border-box; background: var(--surface); color: var(--fg); }
-.contact-dialog::backdrop { background: rgba(22, 21, 20, .6); }
-@media (prefers-color-scheme: dark) { .contact-dialog::backdrop { background: rgba(0, 0, 0, .7); } }
+.contact-dialog::backdrop { background: rgba(16, 15, 14, .65); }
 .contact-dialog[open] { animation: rise 320ms cubic-bezier(.2, .7, .2, 1) both; }
 .contact-dialog .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
 .contact-dialog h2 { margin: 0; font-size: 22px; font-weight: 700; }
@@ -259,3 +258,13 @@ html:not(.view-agent) .agent-view { display: none; }
 .not-found .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .not-found .pill-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--btn); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
 .not-found .text-link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Light / dark toggle */
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.theme-toggle { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-toggle svg { display: block; }
+/* The agent view is always dark, so the toggle steps aside there; it keeps its space so nothing shifts. */
+html.view-agent .theme-toggle { visibility: hidden; }
+/* A brief cross-fade when the visitor flips the theme, never on load. */
+.theme-anim, .theme-anim * { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease !important; }
+@media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition: none !important; } }

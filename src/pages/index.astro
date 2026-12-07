@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectHeader from '../components/ProjectHeader.astro';
 import BookCover from '../components/BookCover.astro';
 import Mark from '../components/Mark.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import {
 	agents,
@@ -73,11 +74,14 @@ const config = { variants, labels: buildLabels };
 		<SkipLinks />
 		<div>
 			<Mark />
-			<div class="view-switch" role="group" aria-label="Viewing as">
-				<span>Viewing as</span>
-				<div>
-					<button type="button" data-view="human" aria-pressed="true">Human</button>
-					<button type="button" data-view="agent" aria-pressed="false">Agent</button>
+			<div class="header-actions">
+				<ThemeToggle />
+				<div class="view-switch" role="group" aria-label="Viewing as">
+					<span>Viewing as</span>
+					<div>
+						<button type="button" data-view="human" aria-pressed="true">Human</button>
+						<button type="button" data-view="agent" aria-pressed="false">Agent</button>
+					</div>
 				</div>
 			</div>
 		</div>

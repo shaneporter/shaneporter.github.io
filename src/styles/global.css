@@ -31,27 +31,31 @@
     --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
-  /* Dark mode follows the device. A warm near-black, so the agent view's pure ink still reads as a change. */
-  @media (prefers-color-scheme: dark) {
+  /* Dark mode follows the device unless the visitor has chosen with the header toggle, which sets
+     data-theme on <html>. Each role holds its light and dark value; browsers without light-dark() stay light.
+     The dark is a warm near-black, so the agent view's pure ink still reads as a change. */
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+  @supports (color: light-dark(#000, #fff)) {
     :root {
-      --bg: #1C1A18;
-      --fg: #EEEAE2;
-      --surface: #262320;
-      --tag-bg: #35312C;
-      --tag-fg: #E2DCD0;
-      --line: #36322E;
-      --line-strong: #4C4741;
-      --skel: #2B2825;
-      --muted: #ABA59B;
-      --body: #CFC8BC;
-      --solid: #262320;
-      --footer: #121110;
-      --btn: #EEEAE2;
-      --btn-fg: var(--ink);
-      --live: #8CC49A;
-      --error: #F2958A;
-      --focus: #E0B25E;
-      --logo-tile: #F4F1EB;
+      --bg: light-dark(var(--paper), #1C1A18);
+      --fg: light-dark(var(--ink), #EEEAE2);
+      --surface: light-dark(#fff, #262320);
+      --tag-bg: light-dark(#EFEAE1, #35312C);
+      --tag-fg: light-dark(#33302B, #E2DCD0);
+      --line: light-dark(#DDD7CC, #36322E);
+      --line-strong: light-dark(#CFC8BC, #4C4741);
+      --skel: light-dark(#E4DED3, #2B2825);
+      --muted: light-dark(#5A5650, #ABA59B);
+      --body: light-dark(#3F3B36, #CFC8BC);
+      --solid: light-dark(var(--ink), #262320);
+      --footer: light-dark(var(--ink), #121110);
+      --btn: light-dark(var(--ink), #EEEAE2);
+      --btn-fg: light-dark(var(--paper), var(--ink));
+      --live: light-dark(#2F5A3A, #8CC49A);
+      --error: light-dark(#A12B1F, #F2958A);
+      --focus: light-dark(#A06A1A, #E0B25E);
+      --logo-tile: light-dark(#fff, #F4F1EB);
     }
   }
 

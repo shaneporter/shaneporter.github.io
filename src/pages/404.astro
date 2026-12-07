@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Mark from '../components/Mark.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import '../styles/home.css';
 
@@ -12,6 +13,7 @@ const year = new Date().getFullYear();
 		<SkipLinks />
 		<div>
 			<Mark />
+			<ThemeToggle />
 		</div>
 	</header>
 

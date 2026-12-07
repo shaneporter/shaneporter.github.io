@@ -1,0 +1,58 @@
+---
+// Flips between light and dark. With no choice saved, the site follows the device; flipping back to
+// match the device clears the saved choice, so nobody gets stuck on an override.
+---
+<button type="button" class="theme-toggle" hidden>
+	<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+		<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+		<path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+	</svg>
+</button>
+
+<script>
+	const KEY = 'sp-theme';
+	const root = document.documentElement;
+	const device = window.matchMedia('(prefers-color-scheme: dark)');
+	const deviceTheme = () => (device.matches ? 'dark' : 'light');
+	const current = () => root.dataset.theme || deviceTheme();
+	const colours = { light: '#F4F1EB', dark: '#1C1A18' };
+
+	function sync() {
+		const label = current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+		document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) => {
+			b.setAttribute('aria-label', label);
+			b.title = label;
+			b.hidden = false;
+		});
+		// Keep the browser's toolbar colour in step with a chosen theme.
+		document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+			const forDark = m.media.includes('dark');
+			m.content = root.dataset.theme ? colours[current() as 'light' | 'dark'] : forDark ? colours.dark : colours.light;
+		});
+	}
+
+	function flip() {
+		const next = current() === 'dark' ? 'light' : 'dark';
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduce) {
+			root.classList.add('theme-anim');
+			window.setTimeout(() => root.classList.remove('theme-anim'), 350);
+		}
+		try {
+			if (next === deviceTheme()) {
+				delete root.dataset.theme;
+				localStorage.removeItem(KEY);
+			} else {
+				root.dataset.theme = next;
+				localStorage.setItem(KEY, next);
+			}
+		} catch {
+			root.dataset.theme = next;
+		}
+		sync();
+	}
+
+	document.querySelectorAll('.theme-toggle').forEach((b) => b.addEventListener('click', flip));
+	device.addEventListener('change', sync);
+	sync();
+</script>

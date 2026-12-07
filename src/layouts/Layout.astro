@@ -14,7 +14,7 @@ const {
 	title, 
 	description = 'Principal Engineer at Beyond. I lead engineering teams building web, mobile and AI applications, and make small, calm apps on the side.',
 	keywords = 'Principal Engineer, Engineering Lead, TypeScript, JavaScript, React, React Native, Next.js, NestJS, Node.js, Gemini, Vertex AI, AI agents, Wiltshire Developer, Remote Developer UK',
-	ogImage = '/favicon.svg',
+	ogImage = '/og-image.png',
 	ogType = 'website'
 } = Astro.props;
 
@@ -29,6 +29,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="keywords" content={keywords} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content="Shane Porter" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -48,6 +49,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={new URL(ogImage, Astro.site)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Shane Porter: Principal Engineer. Leads engineering teams building web, mobile and AI applications, and makes small, calm apps on the side." />
 		<meta property="og:site_name" content="Shane Porter" />
 		
 		<!-- Twitter -->

@@ -56,8 +56,9 @@ export const variants: { prompt: string; chip: string; order: SectionKey[] }[] =
 	{ prompt: 'Keep it short', chip: 'Keep it short', order: ['intro', 'contact'] },
 ];
 
-// The status line shown while each section is being "built".
-export const buildLabels: Record<SectionKey, string> = {
+// The status line shown while each section is being "built". `wig` isn't a section: it's an extra step
+// after the intro, when the wig briefly goes on the portrait.
+export const buildLabels: Record<SectionKey | 'wig', string> = {
 	intro: 'Reading about Shane',
 	work: 'Finding recent work, keeping client names private',
 	agents: 'Checking what he has been learning',
@@ -66,6 +67,7 @@ export const buildLabels: Record<SectionKey, string> = {
 	experience: 'Filling in the experience',
 	certs: 'Checking certifications',
 	clients: 'Finding the logos',
+	wig: 'Applying wig',
 	contact: 'Adding a way to say hello',
 };
 

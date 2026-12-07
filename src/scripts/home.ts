@@ -10,6 +10,7 @@ interface Config {
 
 const TYPE_MS = 14;
 const STEP_MS = 110;
+const WIG_MS = 900;
 
 export function initHome() {
 	const root = document.documentElement;
@@ -22,6 +23,8 @@ export function initHome() {
 	const statusText = document.getElementById('status-text')!;
 	const sections = Array.from(document.querySelectorAll<HTMLElement>('.section[data-key]'));
 	const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('#chips button[data-variant]'));
+	const portrait = document.querySelector<HTMLElement>('.portrait');
+	const wig = (on: boolean) => portrait?.classList.toggle('is-wig', on);
 
 	let timer: number | undefined;
 	let current = 0;
@@ -49,6 +52,7 @@ export function initHome() {
 
 	function finish(v: number, took: number | null) {
 		stop();
+		wig(false);
 		root.classList.remove('is-typing', 'is-building', 'is-replay');
 		caret.hidden = true;
 		promptText.textContent = config.variants[v].prompt;
@@ -82,16 +86,22 @@ export function initHome() {
 			caret.hidden = true;
 			root.classList.replace('is-typing', 'is-building');
 			statusText.textContent = 'Thinking…';
+			// Each section shows a skeleton, then its content. Straight after the intro (with the
+			// portrait) comes one extra step: the wig goes on, then comes off as the build carries on.
+			const steps: (() => number)[] = [];
+			order.forEach((key) => {
+				const el = sections.find((s) => s.dataset.key === key)!;
+				const say = () => (statusText.textContent = `${config.labels[key]}…`);
+				steps.push(() => (wig(false), showSection(el, 'skeleton', true), say(), STEP_MS));
+				steps.push(() => (showSection(el, 'shown', true), say(), STEP_MS));
+				if (key === 'intro' && config.labels.wig && portrait) {
+					steps.push(() => (wig(true), (statusText.textContent = `${config.labels.wig}…`), WIG_MS));
+				}
+			});
 			let step = 0;
 			const build = () => {
-				step += 1;
-				if (step > order.length * 2) return finish(v, (performance.now() - started) / 1000);
-				const i = Math.floor((step - 1) / 2);
-				const el = sections.find((s) => s.dataset.key === order[i])!;
-				const isSkeleton = step % 2 === 1;
-				showSection(el, isSkeleton ? 'skeleton' : 'shown', true);
-				statusText.textContent = `${config.labels[order[i]]}…`;
-				after(STEP_MS, build);
+				if (step >= steps.length) return finish(v, (performance.now() - started) / 1000);
+				after(steps[step++](), build);
 			};
 			after(STEP_MS, build);
 		};
@@ -201,7 +211,6 @@ export function initHome() {
 	);
 
 	// On touch screens there's no hover, so a tap on the portrait toggles the wig instead.
-	const portrait = document.querySelector<HTMLElement>('.portrait');
 	if (portrait && window.matchMedia('(hover: none)').matches) {
 		portrait.addEventListener('click', () => portrait.classList.toggle('is-wig'));
 	}

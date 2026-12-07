@@ -32,7 +32,7 @@ const skeletonHeight: Record<SectionKey, number> = {
 	work: 320,
 	agents: 240,
 	apps: 280,
-	eras: 760,
+	eras: 470,
 	experience: 360,
 	certs: 150,
 	clients: 260,
@@ -63,7 +63,7 @@ const sublineAfter = sublineRest.join('Beyond');
 // before a break in the line; the career is to scale from 1999 to the end of this year; the future is after.
 const scaleFrom = 1999;
 const scaleTo = new Date().getFullYear() + 1;
-const perYear = 52;
+const perYear = 72;
 const preStep = 180; // between the prehistory dots
 const careerX = prehistory.length * preStep + 120; // where 1999 sits, after the break
 const at = (year: number | 'now') => careerX + ((year === 'now' ? scaleTo : year) - scaleFrom) * perYear;

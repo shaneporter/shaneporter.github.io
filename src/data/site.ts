@@ -210,7 +210,7 @@ export const eras: { start: number; end: number | 'now'; title: string; text: st
 		text: 'A device-aware delivery system for J2ME apps, wallpapers and ringtones, plus WAP games.',
 	},
 	{ start: 2004, end: 2015, title: 'Client–server', place: { side: 'above', tier: 'near', align: 'start' }, text: 'C# and .NET systems for large organisations, from rail to healthcare.' },
-	{ start: 2004, end: 'now', title: 'Web apps', place: { side: 'above', tier: 'far', align: 'start' }, text: 'ASP.NET, then JavaScript only from 2015.' },
+	{ start: 2004, end: 'now', title: 'Web apps', place: { side: 'below', tier: 'near', align: 'start' }, text: 'ASP.NET, then JavaScript only from 2015.' },
 	{
 		start: 2015,
 		end: 'now',
@@ -218,7 +218,7 @@ export const eras: { start: number; end: number | 'now'; title: string; text: st
 		text: 'Never planned, but it kept finding me: RCloud dashboards for AT&T, then D3 dashboards for a global electronics maker.',
 	},
 	{ start: 2019, end: 'now', title: 'Cloud', place: { side: 'above', tier: 'near', align: 'start' }, text: 'Microservices and modernisation on AWS and Google Cloud.' },
-	{ start: 2020, end: 'now', title: 'Mobile apps', place: { side: 'below', tier: 'far', align: 'start' }, text: 'Apps for brands people carry in their pockets.' },
+	{ start: 2020, end: 'now', title: 'Mobile apps', place: { side: 'below', tier: 'near', align: 'start' }, text: 'Apps for brands people carry in their pockets.' },
 	{ start: 2025, end: 'now', title: 'Agentic delivery', place: { side: 'above', tier: 'near', align: 'start' }, text: 'Building with AI agents, and helping teams do the same.', now: true },
 ];
 

@@ -180,7 +180,7 @@ export const apps: {
 		status: 'Coming soon',
 		image: '/images/hushpip.webp',
 		tags: ['React Native'],
-		alt: 'Three Hushpip screens in dark mode: a board of animal and mountain tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
+		alt: 'Three Hushpip screens: a board of butterfly, stone, plant and pot tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
 		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
 		slug: 'hushpip',
 		hero: '/images/hushpip-hero',

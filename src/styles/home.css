@@ -88,6 +88,9 @@ h2.section-title:focus { outline: none; }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .app { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
 .app img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }
+/* Dark mode: the screenshots are of the apps in light mode, so tone them down like the book covers. */
+:root[data-theme='dark'] .app img, :root[data-theme='dark'] .app-page #screens { filter: brightness(.82) saturate(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .app img, :root:not([data-theme='light']) .app-page #screens { filter: brightness(.82) saturate(.9); } }
 .app .name { padding: 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
 .app strong { font-size: 18px; }
 .app .state { font-size: 13px; font-weight: 600; color: var(--muted); }

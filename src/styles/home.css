@@ -129,6 +129,9 @@ h2.section-title:focus { outline: none; }
 .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .logos li { background: var(--logo-tile); border: 1px solid var(--line); border-radius: 14px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 0 20px; }
 .logos img { height: var(--logo-h, 36px); width: auto; max-width: 100%; object-fit: contain; }
+/* Dark mode: the logos turn white on the dark tiles. Their lettering is cut out rather than painted white, so it survives. */
+:root[data-theme='dark'] .logos img { filter: brightness(0) invert(1); opacity: .9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .logos img { filter: brightness(0) invert(1); opacity: .9; } }
 
 /* Contact */
 .contact { background: var(--solid); color: var(--paper); border-radius: 22px; padding: clamp(28px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px; }

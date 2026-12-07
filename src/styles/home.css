@@ -113,27 +113,45 @@ h2.section-title:focus { outline: none; }
 .app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .app-tags li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }
 
-/* Eras timeline: one row per era, its bar drawn to scale from 1999 to now. The years are in the text;
-   the bars and axis are decoration for sighted readers. */
-.timeline { --label-w: 300px; --gap: 32px; }
-.timeline .axis { position: relative; height: 18px; margin: 0 0 6px calc(var(--label-w) + var(--gap)); font-size: 12px; font-weight: 600; color: var(--muted); }
-.timeline .axis span { position: absolute; left: var(--at); transform: translateX(-50%); }
-.timeline .axis .axis-now { right: 0; left: auto; transform: none; color: var(--fg); }
+/* Eras timeline. Wide screens: one line from 1999 to now, a dot where each era began (to scale), and labels
+   hanging above and below on short or tall stems. Narrower screens: the same list as a vertical timeline. */
+.timeline { position: relative; }
 .timeline ol { list-style: none; margin: 0; padding: 0; }
-.timeline li { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); gap: var(--gap); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
-.timeline h3 { margin: 0; font-size: 16px; font-weight: 700; display: inline; }
-.timeline .period { margin: 0 0 0 8px; display: inline; font-size: 13px; font-weight: 600; color: var(--muted); }
-.timeline p.text { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--body); }
-/* Faint gridlines every five years, matching the axis, behind each bar. */
-.timeline .track { position: relative; align-self: stretch; min-height: 24px; }
-.timeline .track i { position: absolute; top: -14px; bottom: -14px; left: var(--at); width: 1px; background: var(--line); }
-.timeline .bar { position: absolute; top: 50%; left: var(--from); width: calc(var(--to) - var(--from)); height: 6px; margin-top: -3px; border-radius: 3px; background: var(--fg); }
-.timeline .now .bar { background: var(--ochre); }
-@media (max-width: 760px) {
-	.timeline .axis { display: none; }
-	.timeline li { grid-template-columns: 1fr; gap: 10px; }
-	.timeline .track { min-height: 12px; }
-	.timeline .track i { top: 0; bottom: 0; }
+.timeline h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.timeline .period { margin: 2px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.timeline .text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--body); }
+.timeline .dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); box-sizing: border-box; }
+.timeline .now .dot { background: var(--ochre); border-color: var(--ochre); }
+.timeline .line-end { display: none; }
+
+/* Vertical (default) */
+.timeline ol { border-left: 2px solid var(--fg); margin-left: 5px; padding-left: 22px; display: flex; flex-direction: column; gap: 22px; }
+.timeline li { position: relative; }
+.timeline .dot { position: absolute; left: -29px; top: 4px; }
+.timeline .stem { display: none; }
+
+@media (min-width: 1080px) {
+	.timeline { --near: 22px; --far: 196px; container-type: inline-size; height: 680px; }
+	/* The line itself, through the middle. */
+	.timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--fg); }
+	.timeline .line-end { display: block; position: absolute; top: calc(50% + 10px); font-size: 12px; font-weight: 600; color: var(--muted); }
+	.timeline .line-end.finish { right: 0; color: var(--fg); }
+	.timeline ol { border: none; margin: 0; padding: 0; display: block; }
+	.timeline li { position: absolute; left: var(--x); top: 50%; width: 0; height: 0; }
+	.timeline .dot { left: -6px; top: -6px; }
+	.timeline .stem { display: block; position: absolute; left: -0.5px; width: 1px; background: var(--line-strong); }
+	.timeline .label { position: absolute; width: 16cqi; }
+	.timeline .start .label { left: 10px; }
+	.timeline .end .label { right: 10px; text-align: right; }
+	.timeline .above .label { bottom: var(--near); }
+	.timeline .above.far .label { bottom: var(--far); }
+	.timeline .below .label { top: var(--near); }
+	.timeline .below.far .label { top: var(--far); }
+	/* Stems run from the dot to the near edge of their label. */
+	.timeline .above .stem { bottom: 6px; height: calc(var(--near) - 4px); }
+	.timeline .above.far .stem { height: calc(var(--far) - 4px); }
+	.timeline .below .stem { top: 6px; height: calc(var(--near) - 4px); }
+	.timeline .below.far .stem { height: calc(var(--far) - 4px); }
 }
 
 /* Experience */

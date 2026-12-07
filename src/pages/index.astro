@@ -312,11 +312,18 @@ const config = { variants, labels: buildLabels };
 			<label>Name<input type="text" name="name" autocomplete="name" required /></label>
 			<label>Email<input type="email" name="email" autocomplete="email" required /></label>
 			<label>Message<textarea name="message" rows="6" required></textarea></label>
+			<p class="form-error" id="contact-error" role="alert" hidden></p>
 			<div class="actions">
 				<button type="button" class="cancel" data-close>Cancel</button>
 				<button type="submit" class="send">Send message</button>
 			</div>
 		</form>
+		<div class="sent" id="contact-sent" tabindex="-1" hidden>
+			<p><strong>Thanks, your message is on its way.</strong> I read every message myself, and I'll reply by email.</p>
+			<div class="actions">
+				<button type="button" class="send" data-close>Close</button>
+			</div>
+		</div>
 	</dialog>
 
 	<script is:inline type="application/json" id="build-config" set:html={JSON.stringify(config)} />

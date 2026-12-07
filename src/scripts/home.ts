@@ -142,6 +142,44 @@ export function initHome() {
 		if (e.target === dialog) dialog.close();
 	});
 
+	// Send the form in the background, so nobody leaves the site for Formspree's page. Without
+	// JavaScript it still posts the ordinary way.
+	const form = dialog?.querySelector('form');
+	const sent = document.getElementById('contact-sent');
+	const error = document.getElementById('contact-error');
+	const send = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+	form?.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (!send || !sent || !error) return;
+		send.disabled = true;
+		send.textContent = 'Sending…';
+		error.hidden = true;
+		try {
+			const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+			if (!res.ok) throw new Error(`Formspree replied ${res.status}`);
+			form.reset();
+			form.hidden = true;
+			sent.hidden = false;
+			sent.focus();
+		} catch {
+			error.textContent = "Sorry, your message didn't send. Please try again in a moment.";
+			error.hidden = false;
+		} finally {
+			send.disabled = false;
+			send.textContent = 'Send message';
+		}
+	});
+	// Each time the dialog closes, it goes back to an empty form for next time.
+	dialog?.addEventListener('close', () => {
+		if (form) form.hidden = false;
+		if (sent) sent.hidden = true;
+		if (error) error.hidden = true;
+	});
+	// If the browser restores this page from its history cache, don't bring the dialog back with it.
+	window.addEventListener('pageshow', (e) => {
+		if (e.persisted && dialog?.open) dialog.close();
+	});
+
 	// Project card animations play on hover. Touch screens have no hover, so a card
 	// plays while most of it is on screen instead.
 	if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {

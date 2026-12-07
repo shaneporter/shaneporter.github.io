@@ -211,6 +211,11 @@ html:not(.view-agent) .agent-view { display: none; }
 .contact-dialog .actions button { font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer; }
 .contact-dialog .cancel { border: 1px solid #CFC8BC; background: transparent; color: var(--ink); }
 .contact-dialog .send { border: none; background: var(--ink); color: var(--paper); }
+.contact-dialog .send:disabled { cursor: progress; }
+.contact-dialog .form-error { margin: 0; font-size: 15px; font-weight: 600; color: #A12B1F; }
+.contact-dialog .sent:focus { outline: none; }
+.contact-dialog .sent p { margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: var(--body); }
+.contact-dialog .sent strong { color: var(--ink); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Accessibility statement */

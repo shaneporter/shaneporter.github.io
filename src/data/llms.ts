@@ -1,4 +1,4 @@
-import { apps, certifications, clients, experience, links, person, projects } from './site';
+import { apps, certifications, clients, eras, experience, future, links, person, prehistory, projects } from './site';
 
 // The page as AI agents read it: served at /llms.txt and shown in the "Agent" view.
 export function buildLlmsTxt(updated: Date = new Date()): string {
@@ -25,6 +25,11 @@ export function buildLlmsTxt(updated: Date = new Date()): string {
 		'## Experience',
 		...experience.map((e) => `- ${e.llms}`),
 		'- Languages:   JavaScript and TypeScript exclusively since 2015',
+		'',
+		'## How the work has changed',
+		...eras.map((e) => `- ${e.start}–${e.end === 'now' ? 'now' : e.end}  ${e.title}: ${e.text}`),
+		`- Before that, for fun: ${prehistory.map((e) => `${e.title} (${e.when}): ${e.text}`).join(' ')}`,
+		`- After that, also for fun: ${future.title} (${future.when}): ${future.text}`,
 		'',
 		'## Selected clients',
 		`- ${clients.map((c) => c.name).join(', ')}`,

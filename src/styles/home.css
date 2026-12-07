@@ -11,6 +11,8 @@
 .skel { height: var(--h, 240px); border-radius: 20px; background: var(--skel); margin-bottom: 24px; animation: pulse 900ms ease-in-out infinite; }
 .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.15em; background: var(--fg); animation: blink 900ms steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .rise, .skel, .caret { animation: none; } }
+/* Some sections are much taller on phones (the timeline turns vertical), so their placeholder can say so. */
+@media (max-width: 759px) { .skel { height: var(--h-phone, var(--h, 240px)); } }
 
 .page { max-width: 1080px; margin: 0 auto; padding: 0 40px 96px; box-sizing: border-box; }
 @media (max-width: 640px) { .page { padding: 0 20px 80px; } }

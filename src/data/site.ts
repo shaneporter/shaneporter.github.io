@@ -220,7 +220,7 @@ export const eras: { start: number; end: number | 'now'; title: string; icon: Pi
 	{
 		start: 2015,
 		end: 'now',
-		title: 'Data visualisation', icon: 'chart',
+		title: 'Data analytics and visualisation', icon: 'chart',
 		text: 'Never planned, but it kept finding me: RCloud dashboards for AT&T, then D3 dashboards for a global electronics maker.',
 	},
 	{ start: 2019, end: 'now', title: 'Cloud', icon: 'cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },

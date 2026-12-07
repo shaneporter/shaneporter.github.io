@@ -126,9 +126,16 @@ export function initHome() {
 	const timelineNav = document.querySelector<HTMLElement>('.timeline-nav');
 	if (timeline && timelineNav) {
 		const [back, forward] = timelineNav.querySelectorAll<HTMLButtonElement>('button');
+		// Without JavaScript the markup assumes it scrolls; here we correct that when it doesn't (phones show it
+		// as a vertical list), so it isn't an empty Tab stop or announced as scrolling.
+		const label = timeline.getAttribute('aria-label') ?? '';
 		const update = () => {
 			const max = timeline.scrollWidth - timeline.clientWidth;
-			timelineNav.hidden = max <= 1;
+			const scrolls = max > 1;
+			timelineNav.hidden = !scrolls;
+			timeline.setAttribute('aria-label', scrolls ? label : label.replace(/ Scrolls sideways\.$/, ''));
+			if (scrolls) timeline.setAttribute('tabindex', '0');
+			else timeline.removeAttribute('tabindex');
 			back.setAttribute('aria-disabled', String(timeline.scrollLeft <= 1));
 			forward.setAttribute('aria-disabled', String(timeline.scrollLeft >= max - 1));
 		};

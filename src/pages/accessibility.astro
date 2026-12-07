@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Mark from '../components/Mark.astro';
+import SkipLinks from '../components/SkipLinks.astro';
+import { links } from '../data/site';
+import '../styles/home.css';
+
+const year = new Date().getFullYear();
+---
+
+<Layout
+	title="Accessibility · Shane Porter"
+	description="How shaneporter.dev aims to be accessible, what has been checked, what isn't perfect yet, and how to report a problem."
+>
+	<header class="site-header">
+		<SkipLinks help={false} />
+		<div>
+			<Mark />
+			<a class="back" href="/">Back to the home page</a>
+		</div>
+	</header>
+
+	<main class="page statement" id="content" tabindex="-1">
+		<h1>Accessibility</h1>
+		<p class="lede">
+			I want this site to work for everyone who visits it, however they browse. This page says what I aim for, what
+			I've checked, what I know isn't perfect yet, and how to tell me if something gets in your way.
+		</p>
+
+		<h2>What I aim for</h2>
+		<p>
+			The site aims to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>
+			at level AA. It hasn't been audited by anyone else, so I don't claim full conformance.
+		</p>
+
+		<h2>What's in place</h2>
+		<ul>
+			<li>"Skip to content" and a link to this page are the first things you reach with the keyboard.</li>
+			<li>Everything works with a keyboard alone, and focus is always shown with a visible outline.</li>
+			<li>Each view has one main heading, the headings below it follow in order, and the page's regions are marked up as landmarks.</li>
+			<li>Text meets WCAG AA contrast against its background, and so does the focus outline.</li>
+			<li>
+				If your device asks for reduced motion, the page doesn't build itself on arrival, and the project drawings show
+				their final frame instead of animating.
+			</li>
+			<li>The first-visit sequence, where the page builds itself, can be skipped, and its progress is announced to screen readers.</li>
+			<li>Images have text alternatives. Purely decorative drawings are hidden from screen readers.</li>
+			<li>
+				"Viewing as: Agent" shows the same content as plain text, and it's also published at <a href="/llms.txt">/llms.txt</a>.
+			</li>
+		</ul>
+
+		<h2>What isn't perfect yet</h2>
+		<ul>
+			<li>
+				The book covers are drawings, and the titles on them are part of the illustration. Some of that text has lower
+				contrast than the rest of the site. Each book's title and author are also in the page as text for screen readers.
+			</li>
+			<li>Client logos are shown in their own brand colours.</li>
+			<li>
+				On a first visit, the page builds itself over about two and a half seconds, and the main content isn't on screen
+				until it finishes. You can skip it, and it doesn't play again.
+			</li>
+			<li>The contact form is sent through Formspree, a third-party service, and sending a message briefly takes you to their page.</li>
+			<li>I haven't yet tested the site with a full range of screen readers.</li>
+		</ul>
+
+		<h2>How it was checked</h2>
+		<p>
+			Last checked in December 2026. I ran <a href="https://github.com/dequelabs/axe-core">axe-core</a> 4.14 against
+			WCAG 2.2 A and AA and its best-practice rules, on the page as it's built, in the agent view, with the contact form
+			open and partway through the first-visit sequence. I also checked the heading outline, keyboard use and the colour
+			contrast of every piece of text by hand, including text inside drawings.
+		</p>
+
+		<h2>Tell me about a problem</h2>
+		<p>
+			If anything on this site is hard to use, please <a href="/#contact">send me a message</a>, or find me on
+			<a href={links.linkedin}>LinkedIn</a>. I read every message myself, and I'll do my best to fix it.
+		</p>
+	</main>
+
+	<footer class="site-footer">
+		<div>
+			<span>© {year} Shane Porter.</span>
+			<nav aria-label="Elsewhere">
+				<a href="/">Home</a>
+				<a href={links.github} target="_blank" rel="noopener">GitHub</a>
+				<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+			</nav>
+		</div>
+	</footer>
+</Layout>

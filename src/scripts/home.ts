@@ -120,12 +120,18 @@ export function initHome() {
 
 	// Human / Agent switch
 	const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.view-switch button[data-view]'));
-	function setView(view: 'human' | 'agent') {
+	function setView(view: 'human' | 'agent', animate = false) {
+		if (animate) root.classList.add('view-anim');
 		root.classList.toggle('view-agent', view === 'agent');
 		viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
 		history.replaceState(null, '', view === 'agent' ? '#agent' : location.pathname + location.search);
 	}
-	viewButtons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view as 'human' | 'agent')));
+	viewButtons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view as 'human' | 'agent', true)));
+
+	// Skipping to the content mid-build finishes the build, so there is content to land on.
+	document.querySelector('.skip-links a[href="#content"]')?.addEventListener('click', () => {
+		if (root.classList.contains('is-typing') || root.classList.contains('is-building')) finish(current, null);
+	});
 	if (root.classList.contains('view-agent')) setView('agent');
 
 	// Contact dialog

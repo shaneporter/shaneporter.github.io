@@ -1,0 +1,12 @@
+---
+// The first things a keyboard user reaches. Hidden until focused.
+interface Props {
+	help?: boolean;
+}
+const { help = true } = Astro.props;
+---
+
+<div class="skip-links">
+	<a href="#content">Skip to content</a>
+	{help && <a href="/accessibility">Accessibility help</a>}
+</div>

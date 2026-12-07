@@ -59,6 +59,7 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 /* Agents */
 .agents { background: #2D3B47; color: var(--paper); border-radius: 22px; padding: clamp(28px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 28px 56px; margin-bottom: 64px; }
 .agents > div { flex: 1 1 320px; }
+.agents :focus-visible { outline-color: var(--paper); }
 .agents h2 { margin: 0 0 14px; font-size: 22px; font-weight: 700; }
 .agents .body { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #E6EAEE; }
 .agents .note { margin: 0; font-size: 14px; color: #C9D3DC; }
@@ -146,12 +147,21 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 /* Human / Agent switch */
 /* Header: the mark, and the Human / Agent switch */
 :root { --header-h: 76px; }
-.site-header > div { max-width: 1080px; height: var(--header-h); margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-@media (max-width: 640px) { .site-header > div { padding: 0 20px; } }
-.site-header .mark { display: flex; color: var(--ink); border-radius: 6px; }
+.site-header { position: relative; }
+.site-header > div:not(.skip-links) { max-width: 1080px; height: var(--header-h); margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 640px) { .site-header > div:not(.skip-links) { padding: 0 20px; } }
+.mark { display: flex; color: var(--ink); border-radius: 6px; }
 /* The p's tail hangs below the letters: nudge the mark down so the letters themselves sit on the centre line. */
-.site-header .mark svg { display: block; transform: translateY(3px); }
+.mark svg { display: block; width: 44px; height: auto; transform: translateY(3px); }
 html.view-agent .site-header .mark { color: var(--paper); }
+
+/* Skip links: off screen until focused */
+.skip-links { position: absolute; top: 0; left: 0; }
+.skip-links a { position: absolute; left: 16px; top: 12px; z-index: 30; transform: translateY(-200%); padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 24px rgba(22, 21, 20, .25); }
+.skip-links a:focus { transform: none; }
+#content:focus { outline: none; }
+/* Stands in for the page heading only while the prompt types and nothing else is on screen. */
+html:not(.is-typing) .intro-heading { display: none; }
 .view-switch { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
 html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }
 @media (max-width: 400px) { .view-switch > span { display: none; } .view-switch { padding-left: 5px; } }
@@ -173,7 +183,9 @@ html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }
 .agent-view .h { color: #E0B25E; font-weight: 700; }
 .agent-view .q { color: #ABA59B; }
 
-html.view-agent body { background: var(--ink); }
+html.view-agent, html.view-agent body { background: var(--ink); }
+/* Fade the background only when the switch is clicked, never on load. */
+.view-anim body { transition: background 400ms ease; }
 html.view-agent .human-view { display: none; }
 html:not(.view-agent) .agent-view { display: none; }
 
@@ -188,7 +200,7 @@ html:not(.view-agent) .agent-view { display: none; }
 .contact-dialog { width: calc(100% - 40px); max-width: 560px; max-height: calc(100% - 40px); border: none; border-radius: 22px; padding: clamp(24px, 4vw, 36px); box-sizing: border-box; background: #fff; color: var(--ink); }
 .contact-dialog::backdrop { background: rgba(22, 21, 20, .6); }
 .contact-dialog[open] { animation: rise 320ms cubic-bezier(.2, .7, .2, 1) both; }
-.contact-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.contact-dialog .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
 .contact-dialog h2 { margin: 0; font-size: 22px; font-weight: 700; }
 .contact-dialog .close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .contact-dialog form { display: flex; flex-direction: column; gap: 16px; }
@@ -200,3 +212,15 @@ html:not(.view-agent) .agent-view { display: none; }
 .contact-dialog .cancel { border: 1px solid #CFC8BC; background: transparent; color: var(--ink); }
 .contact-dialog .send { border: none; background: var(--ink); color: var(--paper); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Accessibility statement */
+.site-header .back { font-size: 15px; font-weight: 600; color: var(--ink); }
+.statement { max-width: 760px; padding-top: 24px; }
+.statement:focus { outline: none; }
+.statement h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.5px; }
+.statement .lede { margin: 0 0 40px; font-size: 19px; line-height: 1.55; color: var(--body); }
+.statement h2 { margin: 40px 0 12px; font-size: 22px; font-weight: 700; }
+.statement p, .statement li { font-size: 16px; line-height: 1.65; color: var(--body); }
+.statement p { margin: 0 0 12px; }
+.statement ul { margin: 0; padding-left: 22px; list-style: disc; display: flex; flex-direction: column; gap: 8px; }
+.statement a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

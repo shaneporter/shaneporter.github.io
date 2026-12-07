@@ -81,6 +81,9 @@ h2.section-title:focus { outline: none; }
 .shelf li { display: flex; flex-direction: column; }
 .shelf .cover { aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 20, .08), 0 8px 18px rgba(22, 21, 20, .12); margin-bottom: 12px; }
 .shelf .cover svg { display: block; width: 100%; height: 100%; }
+/* Dark mode: printed covers glare on a dark page, so dim them a little and swap the shadow for a faint edge. */
+:root[data-theme='dark'] .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); } }
 .shelf .note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .app { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }

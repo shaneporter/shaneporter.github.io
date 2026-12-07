@@ -10,28 +10,69 @@
     --line: #DDD7CC;
     --muted: #5A5650;
     --body: #3F3B36;
+    /* Colours by role. Paper and ink stay fixed; these follow the light or dark setting. */
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --surface: #fff;
+    --tag-bg: #EFEAE1;
+    --tag-fg: #33302B;
+    --line-strong: #CFC8BC;
+    --skel: #E4DED3;
+    --solid: var(--ink);
+    --footer: var(--ink);
+    --btn: var(--ink);
+    --btn-fg: var(--paper);
+    --live: #2F5A3A;
+    --error: #A12B1F;
+    --focus: #A06A1A;
+    --logo-tile: #fff;
+    color-scheme: light dark;
     --sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
+  /* Dark mode follows the device. A warm near-black, so the agent view's pure ink still reads as a change. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1A18;
+      --fg: #EEEAE2;
+      --surface: #262320;
+      --tag-bg: #35312C;
+      --tag-fg: #E2DCD0;
+      --line: #36322E;
+      --line-strong: #4C4741;
+      --skel: #2B2825;
+      --muted: #ABA59B;
+      --body: #CFC8BC;
+      --solid: #262320;
+      --footer: #121110;
+      --btn: #EEEAE2;
+      --btn-fg: var(--ink);
+      --live: #8CC49A;
+      --error: #F2958A;
+      --focus: #E0B25E;
+      --logo-tile: #F4F1EB;
+    }
+  }
+
   html {
-    background: var(--paper);
+    background: var(--bg);
   }
 
   body {
     margin: 0;
     font-family: var(--sans);
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--fg);
+    background: var(--bg);
   }
 
   a {
     color: inherit;
   }
 
-  /* A darker ochre than the accent, so the focus ring keeps 3:1 on paper, white and ink alike. */
+  /* A darker ochre than the accent in light mode, so the focus ring keeps 3:1 on paper, white and ink alike. */
   :focus-visible {
-    outline: 2px solid #A06A1A;
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 }

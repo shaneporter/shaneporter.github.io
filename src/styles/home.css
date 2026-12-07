@@ -268,3 +268,16 @@ html.view-agent .theme-toggle { visibility: hidden; }
 /* A brief cross-fade when the visitor flips the theme, never on load. */
 .theme-anim, .theme-anim * { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease !important; }
 @media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition: none !important; } }
+
+/* App pages */
+.app-page { padding-top: 24px; }
+.app-page > * { max-width: 760px; }
+.app-page:focus { outline: none; }
+.app-page .state { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.app-page .state.live { color: var(--live); }
+.app-page h1 { margin: 0 0 10px; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.app-page .lede { margin: 0 0 32px; font-size: 20px; line-height: 1.5; color: var(--body); }
+.app-page img { display: block; width: 100%; height: auto; margin: 0 0 32px; }
+.app-page .about { margin: 0 0 32px; font-size: 18px; line-height: 1.65; color: var(--body); }
+.app-page h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.app-page .app-tags { padding: 0; margin: 0; }

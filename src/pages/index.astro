@@ -158,9 +158,10 @@ const config = { variants, labels: buildLabels };
 						<h2 class="section-title" id="apps-title">Things I make on the side</h2>
 						<div class="app-grid">
 							{apps.map((a) => {
-								const Tag = a.url ? 'a' : 'div';
+								const href = a.url ?? (a.slug && `/${a.slug}`);
+								const Tag = href ? 'a' : 'div';
 								return (
-									<Tag class="app" href={a.url}>
+									<Tag class="app" href={href}>
 										<img src={a.image} alt={a.alt} loading="lazy" />
 										<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
 										<span class="tagline">{a.tagline}</span>

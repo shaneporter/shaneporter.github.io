@@ -140,6 +140,10 @@ export const apps: {
 	summary: string;
 	url?: string;
 	tags?: string[];
+	/** Gives the app its own page on this site, at /{slug}. */
+	slug?: string;
+	/** A short paragraph for that page. */
+	about?: string;
 }[] = [
 	{
 		name: 'Clausy',
@@ -159,6 +163,9 @@ export const apps: {
 		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
 		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
 		summary: 'sunlight through the day and year, compared across places. Status: in development',
+		slug: 'sunturn',
+		about:
+			'Sunturn shows how daylight moves through the day and across the year, anywhere on Earth. Compare places side by side, and watch night sweep across the globe. For iPhone and Apple Watch.',
 	},
 	{
 		name: 'Hushpip',
@@ -168,6 +175,9 @@ export const apps: {
 		tags: ['React Native'],
 		alt: 'Three Hushpip screens in dark mode: a board of animal and mountain tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
 		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
+		slug: 'hushpip',
+		about:
+			'Hushpip is a calm tile-sorting game. No ads, no lives and no timers: sort the tiles at your own pace, and take a breather with a guided breathing exercise whenever you like.',
 	},
 ];
 

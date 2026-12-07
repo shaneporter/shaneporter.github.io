@@ -321,7 +321,7 @@ Stroustrup is also responsible for one of my favourite programming quotes: “C 
 		title: 'Designing with Web Standards',
 		author: 'Jeffrey Zeldman',
 		cover: 'web-standards',
-		note: 'Building the web properly, instead of with tables and spacer GIFs.',
+		note: 'In an era of nested tables, spacer GIFs and browser-specific hacks, Jeffrey Zeldman’s *Designing with Web Standards* was a breath of fresh air. It really deepened my interest in semantic HTML, accessibility and the separation of content, presentation and behaviour. It fundamentally changed the way I thought about building websites, and many of the principles I embraced back then remain important to me today.',
 	},
 	{
 		title: 'JavaScript: The Good Parts',

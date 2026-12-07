@@ -1,4 +1,7 @@
 ---
+// Fonts are served from this site, not Google, so visits make no third-party requests.
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 
 interface Props {
@@ -39,9 +42,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="theme-color" content="#F4F1EB" />
 		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
 		

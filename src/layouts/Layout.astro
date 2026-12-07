@@ -7,6 +7,7 @@ interface Props {
 	keywords?: string;
 	ogImage?: string;
 	ogType?: string;
+	noindex?: boolean;
 }
 
 const { 
@@ -14,8 +15,10 @@ const {
 	description = 'Principal Engineer at Beyond. I lead engineering teams building web, mobile and AI applications, and make small, calm apps on the side.',
 	keywords = 'Principal Engineer, Engineering Lead, TypeScript, JavaScript, React, React Native, Next.js, NestJS, Node.js, Gemini, Vertex AI, AI agents, Wiltshire Developer, Remote Developer UK',
 	ogImage = '/og-image.png',
-	ogType = 'website'
+	ogType = 'website',
+	noindex = false,
 } = Astro.props;
+const robots = noindex ? 'noindex, follow' : 'index, follow';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -61,8 +64,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 		
 		<!-- Additional SEO -->
-		<meta name="robots" content="index, follow" />
-		<meta name="googlebot" content="index, follow" />
+		<meta name="robots" content={robots} />
+		<meta name="googlebot" content={robots} />
 		
 		<title>{title}</title>
 		<slot name="head" />

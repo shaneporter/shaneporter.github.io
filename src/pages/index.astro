@@ -139,6 +139,7 @@ const config = { variants, labels: buildLabels };
 										<img src={a.image} alt={a.alt} loading="lazy" />
 										<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
 										<span class="tagline">{a.tagline}</span>
+										{a.tags && <ul class="app-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>}
 									</Tag>
 								);
 							})}

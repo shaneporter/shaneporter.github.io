@@ -74,6 +74,8 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 .app .state { font-size: 13px; font-weight: 600; color: var(--muted); }
 .app .state.live { color: #2F5A3A; }
 .app .tagline { padding: 0 8px; font-size: 15px; color: #4A4640; }
+.app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.app-tags li { font-size: 12px; padding: 5px 9px; border-radius: 999px; background: #EFEAE1; color: #33302B; }
 
 /* Eras timeline */
 .timeline-scroll { overflow-x: auto; padding-bottom: 8px; }

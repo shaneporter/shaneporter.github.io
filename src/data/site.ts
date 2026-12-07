@@ -137,6 +137,7 @@ export const apps: {
 	alt: string;
 	summary: string;
 	url?: string;
+	tags?: string[];
 }[] = [
 	{
 		name: 'Clausy',
@@ -146,6 +147,7 @@ export const apps: {
 		alt: "The Clausy home page: 'Make someone's Christmas. Secretly.' beside a waving Santa holding a present",
 		summary: 'Secret Santa web app. Status: live',
 		url: 'https://clausy.co.uk',
+		tags: ['Next.js', 'NestJS', 'Supabase'],
 	},
 	{
 		name: 'Sunturn',

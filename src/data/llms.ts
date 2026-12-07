@@ -4,7 +4,7 @@ import { apps, certifications, clients, experience, links, person, projects } fr
 export function buildLlmsTxt(updated: Date = new Date()): string {
 	const month = updated.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 	const appLine = (a: (typeof apps)[number]) =>
-		`- ${a.url ? `[${a.name}](${a.url})` : a.name}: ${a.summary}`;
+		`- ${a.url ? `[${a.name}](${a.url})` : a.name}: ${a.summary}${a.tags ? `. Built with ${a.tags.join(', ')}` : ''}`;
 
 	return [
 		`# ${person.name}`,

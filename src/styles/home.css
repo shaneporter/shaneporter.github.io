@@ -89,7 +89,7 @@ h2.section-title:focus { outline: none; }
 .agents :focus-visible { outline-color: var(--paper); }
 .agents h2 { margin: 0; font-size: 22px; font-weight: 700; }
 .agents .body { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #E6EAEE; }
-.agents ul { flex: 1 1 340px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.55; color: #E6EAEE; }
+.agents ul { flex: 1 1 340px; align-self: center; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.55; color: #E6EAEE; }
 .agents li { display: grid; grid-template-columns: auto 1fr; gap: 14px; }
 .agents .num { font-family: var(--mono); font-size: 13px; font-weight: 600; line-height: 1.9; color: var(--agents-ochre); }
 .agents strong { color: var(--paper); }

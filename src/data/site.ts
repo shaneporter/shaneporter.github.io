@@ -158,7 +158,7 @@ export const apps: {
 		image: '/images/sunturn.webp',
 		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
 		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
-		summary: 'sunlight through the day and year, compared across places. Status: due before end of 2026',
+		summary: 'sunlight through the day and year, compared across places. Status: in development',
 	},
 	{
 		name: 'Hushpip',
@@ -167,7 +167,7 @@ export const apps: {
 		image: '/images/hushpip.webp',
 		tags: ['React Native'],
 		alt: 'Three Hushpip screens in dark mode: a board of animal and mountain tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
-		summary: 'calm tile-sorting game, no ads or lives. Status: due before end of 2026',
+		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
 	},
 ];
 

@@ -17,6 +17,8 @@ interface Props {
 	htmlClass?: string;
 	/** One browser UI colour, for pages that are always dark. Without it, the colour follows light or dark mode. */
 	themeColor?: string;
+	/** Load Google Analytics (on the live site). Sunturn's pages turn it off: they speak for a privacy-first app. */
+	analytics?: boolean;
 }
 
 const { 
@@ -29,6 +31,7 @@ const {
 	noindex = false,
 	htmlClass,
 	themeColor,
+	analytics = true,
 } = Astro.props;
 const robots = noindex ? 'noindex, follow' : 'index, follow';
 
@@ -126,7 +129,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			}
 		})} />
 
-		<script is:inline>
+		{analytics && <script is:inline>
 			// Google Analytics, on the live site only: local builds and previews aren't counted.
 			if (location.hostname === 'www.shaneporter.dev') {
 				var ga = document.createElement('script');
@@ -138,7 +141,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				gtag('js', new Date());
 				gtag('config', 'G-TLHVYKJJ32');
 			}
-		</script>
+		</script>}
 	</head>
 	<body class="antialiased">
 		<slot />

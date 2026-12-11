@@ -15,7 +15,7 @@ export const sunturn = {
 	 */
 	appStoreUrl: null as string | null,
 	/** When the privacy policy last changed. Update it whenever the policy's wording changes. */
-	privacyUpdated: '10 December 2026',
+	privacyUpdated: '11 December 2026',
 	icon: '/images/sunturn/icon',
 	/** The App Store product page header artwork, served at -1000.webp and -2000.webp. The home card uses it too. */
 	hero: '/images/sunturn-hero',

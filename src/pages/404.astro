@@ -1,21 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Mark from '../components/Mark.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import SkipLinks from '../components/SkipLinks.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/home.css';
 
 const year = new Date().getFullYear();
 ---
 
 <Layout title="Page not found · Shane Porter" description="That page doesn't exist on shaneporter.dev." noindex>
-	<header class="site-header">
-		<SkipLinks />
-		<div>
-			<Mark />
-			<ThemeToggle />
-		</div>
-	</header>
+	<SiteHeader />
 
 	<main class="page not-found" id="content" tabindex="-1">
 		<div class="prompt">

@@ -1,0 +1,179 @@
+---
+// Sunturn's product page, and its App Store Marketing URL. Support (the Support URL) and Privacy are pages of their own.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/sunturn/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/sunturn/Footer.astro';
+import Screens from '../../../components/sunturn/Screens.astro';
+import { sunturn, screens } from '../../../data/sunturn';
+import { person } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/sunturn.css';
+
+const pageUrl = new URL('/apps/sunturn/', Astro.site).toString();
+const appData = {
+	'@context': 'https://schema.org',
+	'@type': 'MobileApplication',
+	name: sunturn.name,
+	alternateName: `${sunturn.name}: ${sunturn.subtitle}`,
+	description: sunturn.description,
+	url: pageUrl,
+	image: new URL(sunturn.ogImage, Astro.site).toString(),
+	operatingSystem: 'iOS, watchOS',
+	applicationCategory: 'WeatherApplication',
+	author: { '@type': 'Person', name: person.name, url: person.url },
+	...(sunturn.appStoreUrl && { downloadUrl: sunturn.appStoreUrl, sameAs: [sunturn.appStoreUrl] }),
+};
+---
+
+<Layout
+	title={`${sunturn.name}: ${sunturn.subtitle} for iPhone and Apple Watch`}
+	description={sunturn.description}
+	keywords="Sunturn, sunrise, sunset, daylight, day length, solar noon, solstice, equinox, twilight, iPhone, Apple Watch, widgets"
+	ogImage={sunturn.ogImage}
+	ogImageAlt={sunturn.ogImageAlt}
+	htmlClass="sunturn"
+	themeColor="#000511"
+>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(appData)} />
+	<script is:inline slot="head">
+		// Support used to be a section of this page: send old links to it (#support) on to its own page.
+		if (location.hash === '#support') location.replace('/apps/sunturn/support/');
+	</script>
+
+	<Header current="product" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: sunturn.name }]} />
+
+	<main id="content" tabindex="-1">
+		<section class="st-hero" aria-labelledby="st-title">
+			<div class="st-hero-text">
+				<div class="st-id">
+					<img
+						src={`${sunturn.icon}-96.webp`}
+						srcset={`${sunturn.icon}-96.webp 1x, ${sunturn.icon}-192.webp 2x`}
+						width="64"
+						height="64"
+						alt=""
+					/>
+					<div>
+						<h1 id="st-title">{sunturn.name}</h1>
+						<p>{sunturn.subtitle}</p>
+					</div>
+				</div>
+				<p class="st-headline">{sunturn.headline}</p>
+				<p class="st-intro">{sunturn.intro}</p>
+				<div class="st-availability">
+					{
+						sunturn.appStoreUrl ? (
+							<a class="st-store" href={sunturn.appStoreUrl}>
+								Download on the App Store
+							</a>
+						) : (
+							<p class="st-soon">Coming soon to the App Store</p>
+						)
+					}
+					<p class="st-platforms">For iPhone and Apple Watch</p>
+				</div>
+			</div>
+			<img
+				class="st-hero-art"
+				src={`${sunturn.hero}-1000.webp`}
+				srcset={`${sunturn.hero}-1000.webp 1000w, ${sunturn.hero}-2000.webp 2000w`}
+				sizes="(max-width: 800px) 150vw, 1000px"
+				width="1000"
+				height="428"
+				alt={sunturn.heroAlt}
+				fetchpriority="high"
+			/>
+		</section>
+
+		<section class="st-section" id="explore" aria-labelledby="explore-title">
+			<div class="st-copy">
+				<div>
+					<p class="st-kicker">Included free</p>
+					<h2 id="explore-title">Explore your daylight</h2>
+				</div>
+				<div>
+					<p>
+						Everything you need to understand today's light, and how it changes through the year. No purchase
+						required.
+					</p>
+					<ul class="st-points">
+						<li>Sunrise, sunset, solar noon and the length of the day</li>
+						<li>A daily daylight dial, with the change since yesterday and the daylight remaining</li>
+						<li>A chart of daylight hours through the year</li>
+						<li>Seasonal milestones, including the equinoxes and solstices</li>
+					</ul>
+				</div>
+			</div>
+			<Screens screens={screens.free} label="Screenshots: Today and Year" />
+		</section>
+
+		<section class="st-section" id="pro" aria-labelledby="pro-title">
+			<div class="st-copy">
+				<div>
+					<p class="st-kicker">Sunturn Pro</p>
+					<h2 id="pro-title">A deeper understanding of daylight</h2>
+				</div>
+				<div>
+					<p>Sunturn Pro opens up the whole picture, for anywhere on Earth and any day of the year.</p>
+					<ul class="st-points">
+						<li>An interactive globe, showing where day turns to night at any date and time</li>
+						<li>The Changing Light: the daylight you'll gain or lose over the coming days and weeks</li>
+						<li>Comparisons between places around the world, with the daylight they share</li>
+						<li>Extended views of the year, including the daily gain and loss of light</li>
+						<li>Explore any date and see its daylight in detail</li>
+					</ul>
+					<p class="st-purchase">
+						<strong>One purchase, yours to keep.</strong> Sunturn Pro is unlocked with a single, one-time in-app purchase.
+						No subscriptions. No recurring fees.
+					</p>
+				</div>
+			</div>
+			<Screens screens={screens.pro} label="Screenshots: Globe, The Changing Light and Compare" />
+		</section>
+
+		<section class="st-section" id="glance" aria-labelledby="glance-title">
+			<div class="st-copy">
+				<div>
+					<p class="st-kicker">Widgets and Apple Watch</p>
+					<h2 id="glance-title">Daylight at a glance</h2>
+				</div>
+				<div>
+					<p>
+						Keep the day's light in view on your Home Screen and on your wrist. The Daylight Today widget and the Today
+						view on Apple Watch are included free.
+					</p>
+					<p>
+						Sunturn Pro adds more widgets, the Changing Light, Year and Compare views on Apple Watch, and complications
+						for your watch face.
+					</p>
+				</div>
+			</div>
+			<Screens screens={screens.glance} label="Screenshots: widgets, the Apple Watch app and watch face complications" />
+		</section>
+
+		<section class="st-section st-privacy" id="privacy" aria-labelledby="privacy-title">
+			<div class="st-copy">
+				<div>
+					<p class="st-kicker">Privacy</p>
+					<h2 id="privacy-title">Your daylight, on your device</h2>
+				</div>
+				<div>
+					<p>
+						Sunturn works out sunrise, sunset and daylight directly on your iPhone and Apple Watch. There's no account to
+						create, and Sunturn has no advertising, analytics or tracking.
+					</p>
+					<a class="st-button" href="/apps/sunturn/privacy">Read the privacy policy</a>
+				</div>
+			</div>
+		</section>
+
+		<p class="st-closing">
+			<img src={`${sunturn.icon}-96.webp`} srcset={`${sunturn.icon}-192.webp 2x`} width="48" height="48" alt="" loading="lazy" />
+			Just you, the Earth and the changing light.
+		</p>
+	</main>
+
+	<Footer />
+</Layout>

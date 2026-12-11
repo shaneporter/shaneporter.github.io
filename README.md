@@ -17,12 +17,11 @@ Pull requests run the build; merging to `main` deploys to GitHub Pages.
 ## Where things live
 
 - `src/data/site.ts` holds nearly all of the content: the intro, work, apps, eras timeline, experience,
-  certifications, clients and books. Edit this first.
-- `src/data/llms.ts` builds `/llms.txt` from that same data. The home page's "Agent" view shows it, so humans and
-  agents always read the same facts.
-- `src/pages/` has the home page, one page per app (`[app].astro`), `/books`, `/accessibility` and the 404 page.
-- `src/scripts/home.ts` runs the home page's "builds itself" animation, the human/agent switch and the small
-  interactions.
+  certifications and clients. Edit this first.
+- `src/data/llms.ts` builds `/llms.txt` from that same data, so humans and agents always read the same facts.
+- `src/pages/` has the home page, `/apps` and the app pages under `apps/` (`[app].astro`, Clausy's own page
+  `clausy.astro`, and Sunturn's own pages in `sunturn/`), `/accessibility`, the 404 page, and pages that forward old addresses (`[...moved].astro`).
+- `src/scripts/home.ts` runs the home page's "builds itself" animation and the small interactions.
 - `src/styles/` has the theme tokens (light and dark) in `global.css` and the page styles in `home.css`.
 - `src/data/pixel-icons.ts` has the timeline's pixel-art icons, drawn as text grids.
 

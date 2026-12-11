@@ -1,9 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Mark from '../components/Mark.astro';
-import BackLink from '../components/BackLink.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import SkipLinks from '../components/SkipLinks.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { links } from '../data/site';
 import '../styles/home.css';
 
@@ -14,16 +11,7 @@ const year = new Date().getFullYear();
 	title="Accessibility · Shane Porter"
 	description="How shaneporter.dev aims to be accessible, what has been checked, what isn't perfect yet, and how to report a problem."
 >
-	<header class="site-header">
-		<SkipLinks help={false} />
-		<div>
-			<Mark />
-			<div class="header-actions">
-				<BackLink />
-				<ThemeToggle />
-			</div>
-		</div>
-	</header>
+	<SiteHeader help={false} />
 
 	<main class="page statement" id="content" tabindex="-1">
 		<h1>Accessibility</h1>
@@ -50,17 +38,11 @@ const year = new Date().getFullYear();
 			</li>
 			<li>The first-visit sequence, where the page builds itself, can be skipped, and its progress is announced to screen readers.</li>
 			<li>Images have text alternatives. Purely decorative drawings are hidden from screen readers.</li>
-			<li>
-				"Viewing as: Agent" shows the same content as plain text, and it's also published at <a href="/llms.txt">/llms.txt</a>.
-			</li>
+			<li>The home page's content is also published as plain text at <a href="/llms.txt">/llms.txt</a>.</li>
 		</ul>
 
 		<h2>What isn't perfect yet</h2>
 		<ul>
-			<li>
-				The book covers are drawings, and the titles on them are part of the illustration rather than text. Each book's
-				title and author are also in the page as text for screen readers.
-			</li>
 			<li>Client logos are shown in their own brand colours.</li>
 			<li>
 				On a first visit, the page builds itself over about two and a half seconds, and the main content isn't on screen
@@ -73,7 +55,7 @@ const year = new Date().getFullYear();
 		<h2>How it was checked</h2>
 		<p>
 			Last checked in December 2026. I ran <a href="https://github.com/dequelabs/axe-core">axe-core</a> 4.14 against
-			WCAG 2.2 A and AA and its best-practice rules, on the page as it's built, in the agent view, with the contact form
+			WCAG 2.2 A and AA and its best-practice rules, on the page as it's built, with the contact form
 			open and partway through the first-visit sequence. I also checked the heading outline, keyboard use and the colour
 			contrast of every piece of text by hand, including text inside drawings.
 		</p>

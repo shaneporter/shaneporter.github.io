@@ -1,0 +1,99 @@
+---
+// Sunturn's support page: the App Store Support URL. Laid out like the privacy policy: the contact form, then
+// common questions.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/sunturn/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/sunturn/Footer.astro';
+import { sunturn } from '../../../data/sunturn';
+import { formspreeId } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/sunturn.css';
+---
+
+<Layout
+	title="Sunturn Support"
+	description="Get help with Sunturn, the daylight, sunrise and sunset app for iPhone and Apple Watch: send a question, feedback or a problem report, and find answers to common questions."
+	ogImage={sunturn.ogImage}
+	ogImageAlt={sunturn.ogImageAlt}
+	htmlClass="sunturn"
+	themeColor="#000511"
+>
+	<Header current="support" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: sunturn.name, href: '/apps/sunturn' }, { label: 'Support' }]} />
+
+	<main class="page st-policy" id="content" tabindex="-1">
+		<p class="st-kicker">Sunturn</p>
+		<h1>Support</h1>
+
+		<p class="lede">Questions, feedback or experiencing a problem with Sunturn? I'd love to hear from you.</p>
+
+		<h2>Get in touch</h2>
+		<p>
+			When reporting an issue, please include your device model, operating system version and Sunturn version, where
+			possible.
+		</p>
+
+		<form class="st-form" action={`https://formspree.io/f/${formspreeId}`} method="POST">
+			<input type="hidden" name="_subject" value="Sunturn support" />
+			<input type="hidden" name="app" value="Sunturn" />
+			<label class="honeypot" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+			<div class="st-form-row">
+				<label>Name<input type="text" name="name" autocomplete="name" required /></label>
+				<label>Email<input type="email" name="email" autocomplete="email" required /></label>
+			</div>
+			<label>
+				<span>Device, iOS and Sunturn version <span class="st-optional">(optional)</span></span>
+				<input type="text" name="device" placeholder="e.g. iPhone 16, iOS 26.1, Sunturn 1.0" />
+			</label>
+			<label>Message<textarea name="message" rows="6" required></textarea></label>
+			<p class="st-form-error" role="alert" hidden></p>
+			<button type="submit" class="st-button">Send message</button>
+		</form>
+		<p class="st-sent" tabindex="-1" hidden>
+			<strong>Thanks, your message is on its way.</strong> I read every message myself, and I'll reply by email.
+		</p>
+
+		<h2>Common questions</h2>
+		<dl class="st-faq">
+			<dt>How do I restore Sunturn Pro on a new device?</dt>
+			<dd>Sign in with the same Apple Account you bought it with, then open More and choose Restore Purchases.</dd>
+			<dt>Do I have to share my location?</dt>
+			<dd>No. You can search for a place and choose it instead.</dd>
+			<dt>Is Sunturn Pro a subscription?</dt>
+			<dd>No. It's a single, one-time purchase, with no recurring fees.</dd>
+		</dl>
+	</main>
+
+	<Footer />
+
+	<script>
+		// Send the support form in the background, so nobody leaves for Formspree's page. Without JavaScript it
+		// still posts the ordinary way.
+		const form = document.querySelector<HTMLFormElement>('.st-form');
+		const sent = document.querySelector<HTMLElement>('.st-sent');
+		const error = document.querySelector<HTMLElement>('.st-form-error');
+		const send = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+		form?.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!send || !sent || !error) return;
+			send.disabled = true;
+			send.textContent = 'Sending…';
+			error.hidden = true;
+			try {
+				const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+				if (!res.ok) throw new Error(`Formspree replied ${res.status}`);
+				form.reset();
+				form.hidden = true;
+				sent.hidden = false;
+				sent.focus();
+			} catch {
+				error.textContent = "Sorry, your message didn't send. Please try again in a moment.";
+				error.hidden = false;
+			} finally {
+				send.disabled = false;
+				send.textContent = 'Send message';
+			}
+		});
+	</script>
+</Layout>

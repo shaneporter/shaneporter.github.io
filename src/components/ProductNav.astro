@@ -1,0 +1,31 @@
+---
+// A second row in the header on an app's own pages: the app's icon and name, then its pages (Overview, Support,
+// Privacy, whichever it has). It sits beneath the site's navigation, so the way home and to the other apps stays.
+interface Props {
+	name: string;
+	/** The icon's base path; -96.webp is served, drawn at 28px. */
+	icon?: string;
+	links: { label: string; href: string; current?: boolean }[];
+}
+const { name, icon, links } = Astro.props;
+---
+
+<nav class="product-nav" aria-label={name}>
+	<div>
+		<p class="product-nav-name">
+			{icon && <img src={`${icon}-96.webp`} width="28" height="28" alt="" />}
+			{name}
+		</p>
+		<ul>
+			{
+				links.map((l) => (
+					<li>
+						<a href={l.href} aria-current={l.current ? 'page' : undefined}>
+							{l.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</nav>

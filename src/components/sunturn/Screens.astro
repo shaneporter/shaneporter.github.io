@@ -1,0 +1,32 @@
+---
+// A row of App Store screenshots. Each is a full App Store frame, shown as supplied, at 400 or 800 pixels wide.
+// On phones the row scrolls sideways, so it's focusable and labelled for keyboard and screen reader users.
+import type { Screen } from '../../data/sunturn';
+
+interface Props {
+	screens: Screen[];
+	label: string;
+}
+const { screens, label } = Astro.props;
+---
+
+<div class="st-screens" role="region" aria-label={label} tabindex="0">
+	<ul>
+		{
+			screens.map((s) => (
+				<li>
+					<img
+						src={`/images/sunturn/${s.file}-400.webp`}
+						srcset={`/images/sunturn/${s.file}-400.webp 400w, /images/sunturn/${s.file}-800.webp 800w`}
+						sizes="(max-width: 640px) 68vw, 270px"
+						width="400"
+						height="869"
+						alt={s.alt}
+						loading="lazy"
+						decoding="async"
+					/>
+				</li>
+			))
+		}
+	</ul>
+</div>

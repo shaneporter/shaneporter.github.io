@@ -138,72 +138,63 @@ export const apps: {
 	name: string;
 	tagline: string;
 	status: 'Live' | 'Coming soon';
-	image: string;
-	alt: string;
 	summary: string;
 	url?: string;
 	tags?: string[];
-	/** Gives the app its own page on this site, at /{slug}. */
+	/** Gives the app its own page on this site, at /apps/{slug}. */
 	slug?: string;
+	/** The app has a page of its own under src/pages/apps/ (a {slug}/ folder or {slug}.astro), not the shared apps/[app].astro template. */
+	ownPage?: boolean;
 	/** A short paragraph for that page. */
 	about?: string;
-	/** Wide artwork for the top of that page, with room on the left for the title. Pass the image's base path; -1000.webp and -2000.webp are served. */
-	hero?: string;
-	/** The screenshots show a dark interface, so they aren't dimmed in the site's dark mode. */
-	darkScreens?: boolean;
+	/** The app's artwork, on its card and at the top of its page. Pass the image's base path: -1000.webp is the card's, and the app's page serves larger sizes. */
+	hero: string;
 	/** The small line above the title on the artwork, App Store style. */
 	heroEyebrow?: string;
 	/** Two colours from the artwork for the frosted panel the title sits in; white text must keep 4.5:1 on both. */
 	heroTint?: [string, string];
-	/** Artwork with a plain dark background on the left: the title sits straight on it, with no panel. Give that background colour. */
-	heroOpen?: string;
-	/** Hide the screenshots (and the hero's "See the screens" link) on the app's own page, for now. */
-	hideScreens?: boolean;
 }[] = [
 	{
 		name: 'Clausy',
 		tagline: 'Secret Santa without the spreadsheet.',
 		status: 'Live',
-		image: '/images/clausy.webp',
-		alt: "The Clausy home page: 'Make someone's Christmas. Secretly.' beside a waving Santa holding a present",
 		summary: 'Secret Santa web app. Status: live',
 		url: 'https://clausy.co.uk',
 		tags: ['Next.js', 'NestJS', 'Supabase', 'Google Cloud'],
+		slug: 'clausy',
+		// Its page is src/pages/apps/clausy.astro, in Clausy's own colours; the live app is at url.
+		ownPage: true,
+		hero: '/images/clausy/hero',
 	},
 	{
 		name: 'Sunturn',
-		tagline: 'Sunlight through the day and the year, anywhere.',
+		tagline: 'Daylight, sunrise and sunset for iPhone and Apple Watch.',
 		status: 'Coming soon',
-		image: '/images/sunturn.webp',
-		darkScreens: true,
 		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
-		alt: 'Three Sunturn screens: the day as a daylight dial, a globe showing daylight over Europe and Africa with night approaching from the east, and daylight through the year',
-		summary: 'sunlight through the day and year, compared across places. Status: in development',
+		summary:
+			'daylight, sunrise and sunset for iPhone and Apple Watch, through the day and the year, compared across places. Status: coming soon to the App Store',
 		slug: 'sunturn',
+		// Its pages are src/pages/apps/sunturn/, with copy in src/data/sunturn.ts; the hero here is for the home card.
+		ownPage: true,
 		hero: '/images/sunturn-hero',
-		heroEyebrow: 'Coming soon to the App Store',
-		heroOpen: '#000511',
-		hideScreens: true,
-		about:
-			'Sunturn shows how daylight moves through the day and across the year, anywhere on Earth. Compare places side by side, and watch night sweep across the globe. For iPhone and Apple Watch.',
 	},
 	{
 		name: 'Hushpip',
 		tagline: 'Tile sorting with no ads, lives or hurry.',
 		status: 'Coming soon',
-		image: '/images/hushpip.webp',
 		tags: ['React Native'],
-		alt: 'Three Hushpip screens: a board of butterfly, stone, plant and pot tiles to sort, the title screen with a smiling tile, and a guided breathing exercise',
 		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
 		slug: 'hushpip',
 		hero: '/images/hushpip-hero',
 		heroEyebrow: 'Coming soon to the App Store',
 		heroTint: ['#4F6247', '#7A5233'],
-		hideScreens: true,
 		about:
 			'Hushpip is a calm tile-sorting game. No ads, no lives and no timers: sort the tiles at your own pace, and take a breather with a guided breathing exercise whenever you like.',
 	},
 ];
+
+/** Where an app's card or link goes: its page here under /apps, or else its own website. */
+export const appHref = (a: (typeof apps)[number]) => (a.slug ? `/apps/${a.slug}` : a.url);
 
 // In order of when each era started. `end: 'now'` runs to the present.
 export const eras: { start: number; end: number | 'now'; title: string; icon: PixelIconName; text: string; now?: boolean }[] = [
@@ -336,45 +327,6 @@ export const experience: {
 		],
 		tech: ['C++'],
 		llms: '1999–2004    C++: a custom AutoCAD extension for the wiring harness industry\n- 2001–2004    C++: a device-aware mobile content delivery system serving J2ME apps, wallpapers and ringtones, its reporting software, and WAP-based games',
-	},
-];
-
-export type BookCoverName = 'cpp' | 'programming-windows' | 'web-standards' | 'good-parts' | 'mythical-man-month';
-
-// Books of my career.
-export const books: { title: string; author: string; cover: BookCoverName; note: string }[] = [
-	{
-		title: 'The C++ Programming Language',
-		author: 'Bjarne Stroustrup',
-		cover: 'cpp',
-		// Paragraphs are separated by a blank line; *asterisks* mark italics.
-		note: `After uni, halfway through a six-month backpacking trip around India, I picked up a cut-price copy of Bjarne Stroustrup’s *The C++ Programming Language*. I read it almost daily for the next three months, carrying it from Kerala through Karnataka, West Bengal and Uttar Pradesh. It still sits on my shelf, a reminder of a fantastic trip and the beginnings of my career.
-
-Stroustrup is also responsible for one of my favourite programming quotes: “C makes it easy to shoot yourself in the foot; C++ makes it harder, but when you do, it blows your whole leg off.”`,
-	},
-	{
-		title: 'The Mythical Man-Month',
-		author: 'Fred Brooks',
-		cover: 'mythical-man-month',
-		note: '*The Mythical Man-Month* gave me an early appreciation of software development as a fundamentally human endeavour, and how the way we organise, manage and bring people together can be as influential in determining a project’s success as the technology itself.',
-	},
-	{
-		title: 'Programming Windows',
-		author: 'Charles Petzold',
-		cover: 'programming-windows',
-		note: 'Before the days of rich UI frameworks and layers of abstraction, there was Charles Petzold’s *Programming Windows*. Message loops, window procedures, WM_PAINT, device contexts and the GDI. This book took me beneath the surface of Windows and taught me not just how to write applications for it, but how the windowing system itself worked.',
-	},
-	{
-		title: 'Designing with Web Standards',
-		author: 'Jeffrey Zeldman',
-		cover: 'web-standards',
-		note: 'In an era of nested tables, spacer GIFs and browser-specific hacks, Jeffrey Zeldman’s *Designing with Web Standards* was a breath of fresh air. It really deepened my interest in semantic HTML, accessibility and the separation of content, presentation and behaviour. It fundamentally changed the way I thought about building websites, and many of the principles I embraced back then remain important to me today.',
-	},
-	{
-		title: 'JavaScript: The Good Parts',
-		author: 'Douglas Crockford',
-		cover: 'good-parts',
-		note: 'Douglas Crockford’s *JavaScript: The Good Parts* introduced me to some fundamental JavaScript patterns and concepts, from closures and prototypal inheritance to object composition and the module pattern. It also highlighted some of the language’s more problematic features and pitfalls, encouraging a more considered approach to writing JavaScript. It was an influential book in my development as a JavaScript developer.',
 	},
 ];
 

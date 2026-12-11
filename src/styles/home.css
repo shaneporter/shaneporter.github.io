@@ -97,27 +97,12 @@ h2.section-title:focus { outline: none; }
 /* Apps */
 .apps, .eras, .experience, .certs, .clients { margin-bottom: 72px; }
 
-/* Books of my career */
-/* A reading list: one book per row, the cover beside its story, the text kept to a comfortable measure. */
-.shelf { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.shelf li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
-.shelf li:first-child { border-top: none; padding-top: 4px; }
-@media (max-width: 640px) { .shelf li { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 22px 0; } }
-.shelf .cover { aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22, 21, 20, .08), 0 8px 18px rgba(22, 21, 20, .12); }
-.shelf .cover svg { display: block; width: 100%; height: 100%; }
-/* Dark mode: printed covers glare on a dark page, so dim them a little and swap the shadow for a faint edge. */
-:root[data-theme='dark'] .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .shelf .cover { filter: brightness(.82) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); } }
-.shelf .book-text { max-width: 640px; }
-.shelf .note { margin: 0; font-size: 16px; line-height: 1.65; color: var(--body); }
-.shelf .note + .note { margin-top: 12px; }
-@media (max-width: 640px) { .shelf .note { font-size: 15px; line-height: 1.6; } }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .app { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
 .app img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }
-/* Dark mode: light-mode screenshots are toned down like the book covers; dark ones (Sunturn) are left alone. */
-:root[data-theme='dark'] .app img:not(.dark-screens), :root[data-theme='dark'] .app-page #screens:not(.dark-screens) { filter: brightness(.82) saturate(.9); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .app img:not(.dark-screens), :root:not([data-theme='light']) .app-page #screens:not(.dark-screens) { filter: brightness(.82) saturate(.9); } }
+/* Dark mode: the cards' artwork is toned down a little, so it doesn't glare. */
+:root[data-theme='dark'] .app img { filter: brightness(.82) saturate(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .app img { filter: brightness(.82) saturate(.9); } }
 .app .name { padding: 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
 .app strong { font-size: 18px; }
 .app .state { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -233,25 +218,20 @@ h2.section-title:focus { outline: none; }
 .honest a { text-decoration: underline; }
 
 .site-footer { background: var(--footer); color: #BDB8AF; }
-.site-footer div { max-width: 1080px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.site-footer > div { max-width: 1080px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
-@media (max-width: 640px) { .site-footer div { padding: 24px 20px; } }
+@media (max-width: 640px) { .site-footer > div { padding: 24px 20px; } }
 
-/* Human / Agent switch */
-/* Header: the mark, and the Human / Agent switch */
+/* Header: the mark, then Home, Apps and the light / dark toggle */
 :root { --header-h: 76px; }
 @media (max-width: 640px) { :root { --header-h: 60px; } }
-/* Pinned to the top, so the switch and the way home are always in reach. Links into the page land below it. */
+/* Pinned to the top, so the way home and to the apps is always in reach. Links into the page land below it. */
 html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); }
-html.view-agent .site-header { background: var(--ink); }
-.view-anim .site-header { transition: background 400ms ease; }
 /* A hairline appears once the page has scrolled, where the browser supports scroll-linked animation. */
 @supports (animation-timeline: scroll()) {
 	.site-header { animation: header-line linear both; animation-timeline: scroll(root); animation-range: 0 24px; }
 	@keyframes header-line { from { box-shadow: 0 1px 0 transparent; } to { box-shadow: 0 1px 0 var(--line); } }
-	html.view-agent .site-header { animation-name: header-line-dark; }
-	@keyframes header-line-dark { from { box-shadow: 0 1px 0 transparent; } to { box-shadow: 0 1px 0 #3A3632; } }
 }
 .site-header > div:not(.skip-links) { max-width: 1080px; height: var(--header-h); margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 @media (max-width: 640px) { .site-header > div:not(.skip-links) { padding: 0 20px; } }
@@ -259,7 +239,43 @@ html.view-agent .site-header { background: var(--ink); }
 /* The p's tail hangs below the letters: nudge the mark down so the letters themselves sit on the centre line. */
 .mark svg { display: block; width: 44px; height: auto; transform: translateY(3px); }
 @media (max-width: 640px) { .mark svg { width: 38px; } }
-html.view-agent .site-header .mark { color: var(--paper); }
+
+/* Site navigation: Home and Apps at the right of the header. Quiet text links in the page's own colours, the
+   same on every page, with no mark for the current one yet. The negative margin lines the last word up with the
+   page's right edge. */
+.header-end { display: flex; align-items: center; gap: 8px; }
+.site-nav { display: flex; align-items: center; gap: 2px; }
+/* Without the toggle after it (Sunturn's pages), the last link's word lines up with the page's right edge. */
+.site-nav:last-child { margin-right: -12px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--body); text-decoration: none; }
+.site-nav a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* Breadcrumbs, on pages nested beneath a section: a quiet line just below the header, in line with the content.
+   Ancestors are links in the muted colour; the current page is plain text in the main text colour. Small chevrons
+   separate them, and the line wraps on narrow screens. They take the page's own colours (Sunturn's too). */
+.breadcrumbs { max-width: 1080px; margin: 0 auto; padding: 16px 40px 0; box-sizing: border-box; }
+@media (max-width: 640px) { .breadcrumbs { padding: 12px 20px 0; } }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.breadcrumbs li { display: inline-flex; align-items: center; }
+.breadcrumbs svg { flex: 0 0 auto; margin: 0 8px; color: var(--muted); opacity: .7; }
+.breadcrumbs a, .breadcrumbs [aria-current='page'] { display: inline-block; padding: 2px 0; }
+.breadcrumbs a { color: var(--muted); text-decoration: none; border-radius: 4px; }
+.breadcrumbs a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.breadcrumbs [aria-current='page'] { color: var(--fg); font-weight: 500; }
+
+/* An app's own pages: a second row with the app's name and its pages. */
+.product-nav { border-top: 1px solid var(--line); }
+.product-nav > div { max-width: 1080px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; height: var(--product-nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 640px) { .product-nav > div { padding: 0 20px; } }
+:root { --product-nav-h: 52px; }
+html:has(.product-nav) { scroll-padding-top: calc(var(--header-h) + var(--product-nav-h) + 12px); }
+.product-nav-name { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.product-nav-name img { border-radius: 7px; }
+.product-nav ul { display: flex; gap: 2px; margin: 0 -10px 0 0; padding: 0; list-style: none; }
+.product-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--body); text-decoration: none; border-radius: 8px; }
+.product-nav a:hover { color: var(--fg); }
+.product-nav a[aria-current='page'] { color: var(--fg); background: linear-gradient(currentColor, currentColor) no-repeat center bottom 8px / calc(100% - 20px) 2px; }
+@media (max-width: 400px) { .product-nav-name { font-size: 15px; gap: 8px; } .product-nav a { padding: 0 8px; } .product-nav ul { margin-right: -8px; } }
 
 /* Skip links: off screen until focused */
 .skip-links { position: absolute; top: 0; left: 0; }
@@ -268,34 +284,6 @@ html.view-agent .site-header .mark { color: var(--paper); }
 #content:focus { outline: none; }
 /* Stands in for the page heading only while the prompt types and nothing else is on screen. */
 html:not(.is-typing) .intro-heading { display: none; }
-.view-switch { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
-/* On a dark page the ink pill needs an edge to stand out. */
-.view-switch { box-shadow: inset 0 0 0 1px light-dark(transparent, #3A3632); }
-html.view-agent .view-switch { box-shadow: inset 0 0 0 1px #3A3632; }
-@media (max-width: 400px) { .view-switch > span { display: none; } .view-switch { padding-left: 5px; } }
-.view-switch > span { font-size: 13px; color: #BDB8AF; }
-.view-switch div { display: flex; padding: 3px; border-radius: 999px; background: #2A2724; }
-.view-switch button { font: inherit; font-size: 14px; font-weight: 600; min-height: 38px; padding: 0 16px; border: none; border-radius: 999px; cursor: pointer; background: transparent; color: #D8D2C6; }
-.view-switch button[data-view='agent'] { font-family: var(--mono); font-weight: 500; }
-.view-switch button[data-view='human'][aria-pressed='true'] { background: var(--paper); color: var(--ink); }
-.view-switch button[data-view='agent'][aria-pressed='true'] { background: #E0B25E; color: var(--ink); }
-
-/* Agent view */
-.agent-view { max-width: 1080px; margin: 0 auto; padding: 16px 40px 96px; box-sizing: border-box; color: #EEEAE2; }
-@media (max-width: 640px) { .agent-view { padding: 16px 20px 96px; } }
-.agent-view .explain { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 24px; padding: 16px 20px; border: 1px solid #3A3632; border-radius: 12px; }
-.agent-view .explain p { margin: 0; font-size: 15px; line-height: 1.6; color: #D8D2C6; flex: 1 1 420px; }
-.agent-view .explain strong { color: #EEEAE2; }
-.agent-view .explain a { font-size: 14px; font-weight: 600; color: #E0B25E; }
-.agent-view pre { margin: 0; padding: clamp(20px, 4vw, 40px); background: #0D0C0B; border-radius: 16px; font-family: var(--mono); font-size: 15px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; color: #EEEAE2; }
-.agent-view .h { color: #E0B25E; font-weight: 700; }
-.agent-view .q { color: #ABA59B; }
-
-html.view-agent, html.view-agent body { background: var(--ink); }
-/* Fade the background only when the switch is clicked, never on load. */
-.view-anim body { transition: background 400ms ease; }
-html.view-agent .human-view { display: none; }
-html:not(.view-agent) .agent-view { display: none; }
 
 /* The build sequence. Without JavaScript, everything is simply shown. */
 .is-building .site-footer, .is-building .after,
@@ -327,11 +315,6 @@ html:not(.view-agent) .agent-view { display: none; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Accessibility statement */
-.site-header .back { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--fg); text-decoration: none; }
-.site-header .back svg { flex: 0 0 auto; transition: transform 200ms ease; }
-.site-header .back:hover svg { transform: translateX(-3px); }
-@media (prefers-reduced-motion: reduce) { .site-header .back svg { transition: none; } .site-header .back:hover svg { transform: none; } }
-@media (max-width: 400px) { .site-header .back { font-size: 14px; } }
 .statement { padding-top: 24px; }
 .statement > * { max-width: 760px; }
 .statement:focus { outline: none; }
@@ -357,11 +340,8 @@ html:not(.view-agent) .agent-view { display: none; }
 .not-found .text-link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Light / dark toggle */
-.header-actions { display: flex; align-items: center; gap: 12px; }
 .theme-toggle { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
 .theme-toggle svg { display: block; }
-/* The agent view is always dark, so the toggle steps aside there; it keeps its space so nothing shifts. */
-html.view-agent .theme-toggle { visibility: hidden; }
 /* A brief cross-fade when the visitor flips the theme, never on load. */
 .theme-anim, .theme-anim * { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease !important; }
 @media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition: none !important; } }
@@ -370,48 +350,101 @@ html.view-agent .theme-toggle { visibility: hidden; }
 .app-page { padding-top: 24px; }
 .app-page > * { max-width: 760px; }
 .app-page:focus { outline: none; }
-.app-page .state { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.app-page .state.live { color: var(--live); }
-.app-page h1 { margin: 0 0 10px; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
-.app-page .lede { margin: 0 0 32px; font-size: 20px; line-height: 1.5; color: var(--body); }
-.app-page img { display: block; width: 100%; height: auto; margin: 0 0 32px; }
-.app-page .about { margin: 0 0 32px; font-size: 18px; line-height: 1.65; color: var(--body); }
-.app-page h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
-.app-page .app-tags { padding: 0; margin: 0; }
 
 /* App page banner, in the style of an App Store feature card: the artwork fills the card, and the title sits
    in a frosted panel tinted with two colours from the artwork. White on the tint keeps 4.5:1 or better. */
 .app-page > .hero { max-width: none; position: relative; margin: 0 0 48px; border-radius: 24px; overflow: hidden; }
-.app-page .hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; border-radius: 0; }
+.app-page .hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .hero-panel { position: absolute; left: clamp(16px, 3.5%, 40px); bottom: clamp(16px, 4%, 40px); width: min(440px, calc(100% - 32px)); box-sizing: border-box; padding: 22px 26px 24px; border-radius: 18px; color: #fff;
 	background: linear-gradient(110deg, color-mix(in srgb, var(--tint-a, #3F3B36) 90%, transparent), color-mix(in srgb, var(--tint-b, #3F3B36) 90%, transparent));
 	-webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
 .app-page .hero-panel .eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
-.app-page .hero-panel h1 { margin: 0 0 6px; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; color: #fff; letter-spacing: -.01em; }
-.app-page .hero-panel .lede { margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: #fff; }
-.app-page .hero-panel .lede:last-child { margin-bottom: 0; }
-.hero-panel a { font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; }
-.hero-panel a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hero-panel :focus-visible { outline-color: #fff; }
-.app-page #screens { scroll-margin-top: calc(var(--header-h) + 16px); }
+.app-page .hero-panel h1 { margin: 0 0 6px; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+.app-page .hero-panel .lede { margin: 0; font-size: 17px; line-height: 1.45; color: #fff; }
 /* Phones: a taller crop centred on the character, so the panel still has room. */
 @media (max-width: 640px) {
 	.app-page .hero img { aspect-ratio: 4 / 5; object-position: 66% 50%; }
 	.hero-panel { padding: 18px 20px 20px; }
 }
-/* Open variant (Sunturn): the artwork has a plain dark background on the left, so the title sits straight on it,
-   with no panel. On phones the image is a square crop of the artwork and the text follows below it, on the
-   same background. */
-.app-page > .hero.open { background: var(--hero-bg); }
-.hero.open .hero-panel { top: 50%; bottom: auto; left: clamp(24px, 5%, 56px); width: min(380px, 33%); padding: 0; border-radius: 0; transform: translateY(-50%);
-	background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (max-width: 760px) {
-	.app-page .hero.open img { aspect-ratio: 1; object-position: 86% 50%; }
-	.hero.open .hero-panel { position: static; transform: none; width: auto; padding: 4px 24px 28px; }
-}
 
-/* Books of my career */
-.books-page { padding-top: 24px; }
-.books-page:focus { outline: none; }
-.books-page h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.5px; }
-.books-page .lede { margin: 0 0 32px; font-size: 19px; line-height: 1.55; color: var(--body); }
+/* Apps */
+.apps-page { padding-top: 24px; }
+.apps-page:focus { outline: none; }
+.apps-page h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.5px; }
+.apps-page .lede { margin: 0 0 32px; font-size: 19px; line-height: 1.55; color: var(--body); }
+/* The introduction: two short paragraphs at a comfortable reading width, with room before the cards. */
+.apps-page .apps-intro { max-width: 680px; margin-bottom: 48px; display: flex; flex-direction: column; gap: 12px; }
+.apps-intro p { margin: 0; }
+@media (max-width: 640px) { .apps-page .apps-intro { font-size: 17px; margin-bottom: 36px; } }
+/* Below the cards: a few sections about the apps, laid out editorially across the page's full width. Each row
+   starts at a hairline, with its heading in the left third and the content in the right two thirds. */
+.apps-about { margin-top: 96px; display: flex; flex-direction: column; gap: 96px; }
+.apps-about h2 { margin: 0; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -0.3px; }
+.apps-about p { margin: 0; }
+.ab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.ab-row > :not(h2) { grid-column: 2; }
+.ab-prose { display: flex; flex-direction: column; gap: 14px; }
+.ab-prose p, .ab-intro { font-size: 17px; line-height: 1.65; color: var(--body); }
+.ab-intro { font-size: 19px; line-height: 1.55; color: var(--fg); }
+
+/* The three apps compared: plain columns divided by the page's hairlines, no cards. Each opens with a short ochre
+   rule (decorative, so the light ochre is fine) and its theme in small mono capitals. */
+.ab-compare { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ab-compare li { display: flex; flex-direction: column; gap: 10px; padding: 0 32px; border-left: 1px solid var(--line); }
+.ab-compare li:first-child { padding-left: 0; border-left: none; }
+.ab-compare li:last-child { padding-right: 0; }
+.ab-theme { display: flex; flex-direction: column; gap: 14px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ab-theme::before { content: ''; width: 28px; height: 3px; border-radius: 2px; background: var(--ochre); }
+.ab-compare h3 { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.ab-purpose { font-size: 16px; line-height: 1.55; color: var(--fg); }
+.ab-challenge { font-size: 15px; line-height: 1.6; color: var(--body); }
+
+/* Beyond the code: prose beside a compact list of what else an app needs, then the line worth remembering. */
+.ab-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+.ab-duties { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.ab-duties li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--fg); }
+.ab-pull { margin-top: 16px !important; padding-left: 18px; border-left: 2px solid var(--ochre); max-width: 600px; font-size: clamp(18px, 2vw, 20px); line-height: 1.45; font-weight: 500; color: var(--fg); }
+
+/* Developing with AI: the slate panel, dot grid and ochre numbering of the home page's agents section, with the
+   development lifecycle as a row of numbered stops along a line. */
+.ab-ai { --ai-ochre: #E6C27A; position: relative; overflow: hidden; isolation: isolate; background: #2D3B47; color: var(--paper); border-radius: 22px; padding: clamp(28px, 5vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.ab-ai::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.5px); background-size: 14px 14px;
+	-webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 65%); mask-image: radial-gradient(circle at 100% 0, #000, transparent 65%); }
+.ab-ai-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px 64px; align-items: start; }
+.ab-ai-text h2 { grid-row: span 2; }
+.ab-ai-text p { grid-column: 2; }
+.ab-ai-text p { font-size: 17px; line-height: 1.65; color: #E6EAEE; }
+.ab-ai-close { font-size: 17px; line-height: 1.6; color: #C9D3DC; }
+.ab-ai-close strong { display: block; margin-bottom: 4px; font-size: 19px; line-height: 1.45; font-weight: 600; color: var(--paper); }
+.ab-cycle { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ab-cycle li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 12px 0 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--paper); }
+/* The line runs through every stop; each stop is a small ochre dot on it. */
+.ab-cycle li::before { content: ''; position: absolute; top: 4px; left: 0; right: 0; height: 1px; background: rgba(255, 255, 255, 0.25); }
+.ab-cycle li::after { content: ''; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ai-ochre); }
+.ab-cycle .num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ai-ochre); }
+.ab-ai-close { max-width: 720px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+
+@media (max-width: 860px) {
+	.ab-row { grid-template-columns: minmax(0, 1fr); }
+	.ab-row > :not(h2) { grid-column: 1; }
+	.ab-compare { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 36px; }
+	.ab-compare li, .ab-compare li:first-child { padding: 0; border-left: none; }
+	.ab-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.ab-ai-text { grid-template-columns: minmax(0, 1fr); }
+	.ab-ai-text h2 { grid-row: auto; }
+	.ab-ai-text p { grid-column: 1; }
+	/* The lifecycle runs down the page instead, the line on the left. */
+	.ab-cycle { grid-template-columns: minmax(0, 1fr); }
+	.ab-cycle li { flex-direction: row; align-items: baseline; gap: 12px; padding: 0 0 16px 24px; }
+	.ab-cycle li::before { top: 0; bottom: 0; left: 4px; right: auto; width: 1px; height: auto; }
+	.ab-cycle li:first-child::before { top: 8px; }
+	.ab-cycle li:last-child::before { bottom: auto; height: 8px; }
+	.ab-cycle li::after { top: 5px; }
+}
+@media (max-width: 640px) {
+	.apps-about { margin-top: 72px; gap: 72px; }
+	.ab-prose p, .ab-ai-text p, .ab-ai-close { font-size: 16px; }
+	.ab-intro { font-size: 17px; }
+	.ab-duties { grid-template-columns: minmax(0, 1fr); }
+}

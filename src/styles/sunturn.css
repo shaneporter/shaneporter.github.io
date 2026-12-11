@@ -1,0 +1,154 @@
+/* Sunturn's pages: /apps/sunturn and /apps/sunturn/privacy. Always dark, in the app's own colours: deep navy and
+   near-black, with amber and solar gold used sparingly. The site's header, footer, skip links and statement
+   styles carry over; html.sunturn retunes their colour roles. */
+
+html.sunturn,
+html.sunturn[data-theme] {
+	color-scheme: dark;
+	--st-night: #000511; /* the hero artwork's background */
+	--st-navy: #070C19;
+	--st-panel: #0E1527;
+	--st-amber: #F5A524;
+	--st-gold: #FFCB6B;
+	--bg: var(--st-navy);
+	--fg: #EEF1F6;
+	--body: #C4CAD7;
+	--muted: #98A2B6;
+	--line: #1C2438;
+	--line-strong: #2F3A52;
+	--surface: var(--st-panel);
+	--footer: var(--st-night);
+	--btn: var(--st-gold);
+	--btn-fg: #140D00;
+	--focus: var(--st-gold);
+	--error: #F2958A;
+}
+html.sunturn body { background: var(--bg); }
+
+/* Header: the site's navigation, then Sunturn's own pages, with the current one in gold. */
+.sunturn .site-header { background: var(--st-night); }
+.sunturn .product-nav a[aria-current='page'] { color: var(--st-gold); }
+
+/* Moving around Sunturn. In-page links (the skip link, for one) scroll smoothly, landing below the pinned
+   header (scroll-padding-top in home.css). Going between Sunturn's pages, the content crossfades in 180ms using
+   the browser's cross-document view transitions: only these pages opt in, so links elsewhere load as usual, and
+   it's still an ordinary page load, so the address, history, back and forward and focus behave as normal. The
+   header is its own layer that swaps at once, so it stays put. Browsers without view transitions simply load
+   the page. With reduced motion requested there's no smooth scroll and no fade. */
+@media (prefers-reduced-motion: no-preference) {
+	html.sunturn { scroll-behavior: smooth; }
+	@view-transition { navigation: auto; }
+	.sunturn .site-header { view-transition-name: st-header; }
+	::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease; }
+	::view-transition-group(st-header), ::view-transition-old(st-header), ::view-transition-new(st-header) { animation: none; }
+}
+
+.st-kicker, .st-copy .st-kicker, .st-policy .st-kicker { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--st-gold); }
+
+/* Hero: the title and introduction on the left, the App Store header artwork on the right in a rounded frame.
+   The frame crops the artwork's starry sides, never the dial, the sunrise or the Earth's curve. On phones the
+   artwork goes first, in a wider frame. */
+.st-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 32px 56px; max-width: 1080px; margin: 0 auto; padding: 40px 40px 0; box-sizing: border-box; }
+.st-hero-art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: 0 0 0 1px var(--line); }
+@media (max-width: 800px) {
+	.st-hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+	.st-hero-art { order: -1; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 640px) { .st-hero { padding: 16px 20px 0; } .st-hero-art { border-radius: 18px; } }
+.st-id { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.st-id img { flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.st-id h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.st-id p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.st-headline { margin: 0 0 16px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; color: var(--fg); }
+.st-intro { margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 600px; }
+.st-availability { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.st-availability p { margin: 0; }
+.st-soon { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--fg); }
+.st-soon::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--st-amber); }
+.st-store { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--btn); color: var(--btn-fg); font-weight: 700; text-decoration: none; }
+.st-platforms { font-size: 15px; color: var(--muted); }
+
+@media (max-width: 640px) { .st-id { margin-bottom: 22px; } }
+
+/* Sections: a heading beside the copy, then the screenshots */
+.st-section { max-width: 1080px; margin: 0 auto; padding: 96px 40px 0; box-sizing: border-box; }
+@media (max-width: 640px) { .st-section { padding: 72px 20px 0; } }
+.st-copy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 56px; margin-bottom: 48px; }
+@media (max-width: 800px) { .st-copy { grid-template-columns: minmax(0, 1fr); } }
+.st-copy h2 { margin: 0; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.st-copy p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: var(--body); max-width: 600px; }
+.st-points { list-style: none; margin: 0 0 16px; padding: 0; max-width: 600px; }
+.st-points li { position: relative; padding: 10px 0 10px 22px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.55; color: var(--body); }
+.st-points li:last-child { border-bottom: 1px solid var(--line); }
+/* A small sun-gold marker, like the dial's daytime ticks. */
+.st-points li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 8px; height: 2px; border-radius: 1px; background: var(--st-amber); }
+.st-copy .st-purchase { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--st-amber); }
+.st-purchase strong { color: var(--fg); }
+
+/* Screenshots: a centred row on wider screens; on phones, a row that scrolls sideways and snaps. */
+.st-screens ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 24px; }
+.st-screens li { flex: 0 1 270px; min-width: 0; }
+.st-screens img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+.st-screens:focus-visible { outline-offset: 8px; border-radius: 18px; }
+@media (max-width: 640px) {
+	.st-screens { overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: thin; }
+	.st-screens ul { justify-content: flex-start; gap: 14px; }
+	.st-screens li { flex: 0 0 68vw; scroll-snap-align: start; }
+	.st-screens li:last-child { margin-right: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) { .st-screens { scroll-behavior: smooth; } }
+
+/* Buttons and links in copy */
+.st-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: none; border-radius: 999px; background: var(--btn); color: var(--btn-fg); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.st-button:hover { background: #FFD88C; }
+.st-button:disabled { cursor: progress; }
+
+/* Support */
+.st-form { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; max-width: 600px; }
+.st-form[hidden] { display: none; }
+.st-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.st-form label:not(.honeypot) { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--fg); }
+.st-optional { font-weight: 400; color: var(--muted); }
+.st-form label > span:first-child { display: block; }
+.st-form input, .st-form textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--st-panel); color: var(--fg); }
+.st-form input::placeholder { color: #7C869B; }
+.st-form textarea { resize: vertical; }
+.st-form .st-button { align-self: flex-start; }
+.st-policy .st-form-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--error); }
+.st-policy .st-sent { margin-top: 28px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: 12px; }
+.st-sent strong { color: var(--fg); }
+.st-sent:focus { outline: none; }
+.st-faq { margin: 0; max-width: 600px; }
+.st-faq dt { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--fg); }
+.st-faq dt:first-child { margin-top: 0; }
+.st-faq dd { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--body); }
+
+/* Links inside copy */
+.st-copy p a, .st-faq a { color: var(--st-gold); text-underline-offset: 3px; }
+
+/* Closing line */
+.st-closing { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1080px; margin: 0 auto; padding: 120px 40px 120px; box-sizing: border-box; text-align: center; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; font-weight: 500; letter-spacing: -.01em; color: var(--fg); }
+.st-closing img { border-radius: 22.5%; }
+@media (max-width: 640px) { .st-closing { padding: 88px 20px; } }
+
+/* Footer */
+.st-footer { color: var(--muted); border-top: 1px solid var(--line); }
+.st-footer a { color: var(--body); }
+.st-footer a:hover { color: var(--fg); }
+
+/* Privacy policy: the site's statement styles, retuned */
+.st-policy { padding-top: 32px; }
+.st-policy > * { max-width: 680px; }
+.st-policy:focus { outline: none; }
+.st-policy h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.015em; }
+.st-policy .st-updated { margin: 0 0 32px; font-size: 14px; color: var(--muted); }
+/* Support has no date under its heading: give the lede the same room. */
+.st-policy h1 + .lede { margin-top: 24px; }
+.st-policy .lede { margin: 0 0 24px; font-size: 19px; line-height: 1.55; color: var(--fg); }
+.st-policy h2 { margin: 44px 0 12px; font-size: 21px; font-weight: 700; }
+.st-policy p, .st-policy li { font-size: 16px; line-height: 1.7; color: var(--body); }
+.st-policy p { margin: 0 0 14px; }
+.st-policy ul { margin: 0 0 14px; padding-left: 22px; list-style: disc; display: flex; flex-direction: column; gap: 8px; }
+.st-policy li::marker { color: var(--st-amber); }
+.st-policy strong { color: var(--fg); }
+.st-policy a { color: var(--st-gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

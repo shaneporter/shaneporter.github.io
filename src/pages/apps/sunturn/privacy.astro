@@ -1,0 +1,130 @@
+---
+// Sunturn's privacy policy: the App Store Privacy Policy URL. It describes the app as built; keep it in step
+// with the app's privacy manifests and its App Privacy answers in App Store Connect.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/sunturn/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/sunturn/Footer.astro';
+import { sunturn } from '../../../data/sunturn';
+import '../../../styles/home.css';
+import '../../../styles/sunturn.css';
+---
+
+<Layout
+	title="Sunturn Privacy Policy"
+	description="How Sunturn handles your information: solar calculations on your device, no account, no advertising, analytics or tracking, and the Apple services it relies on."
+	ogImage={sunturn.ogImage}
+	ogImageAlt={sunturn.ogImageAlt}
+	htmlClass="sunturn"
+	themeColor="#000511"
+>
+	<Header current="privacy" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: sunturn.name, href: '/apps/sunturn' }, { label: 'Privacy' }]} />
+
+	<main class="page st-policy" id="content" tabindex="-1">
+		<p class="st-kicker">Sunturn</p>
+		<h1>Privacy policy</h1>
+		<p class="st-updated">Last updated {sunturn.privacyUpdated}</p>
+
+		<p class="lede">
+			Sunturn is designed to work on your device. I don't collect personal data through the app, there's no account
+			to create, and Sunturn has no advertising, analytics or tracking.
+		</p>
+
+		<p>
+			This policy explains what Sunturn does with information on your iPhone and Apple Watch, and which Apple
+			services it relies on. It covers the Sunturn app for iPhone and Apple Watch, including its widgets and watch
+			face complications. Sunturn is made by me, Shane Porter, an independent developer.
+		</p>
+
+		<h2>The short version</h2>
+		<ul>
+			<li>Sunrise, sunset, twilight and daylight are calculated on your device.</li>
+			<li>Sunturn has no server of its own, and no user accounts.</li>
+			<li>Sunturn has no advertising, no analytics and no tracking, and it doesn't use any tracking domains.</li>
+			<li>I don't collect personal data through the app.</li>
+			<li>Your places and settings are stored on your device.</li>
+			<li>Place search, place names and purchases are handled by Apple.</li>
+		</ul>
+
+		<h2>What happens on your device</h2>
+		<p>
+			Sunturn works out sun times and daylight itself, using established astronomical formulas. Those calculations
+			happen on your iPhone or Apple Watch, not on a server.
+		</p>
+		<p>
+			Your current place, saved places, recent searches, reminder settings and preferences are stored on your device,
+			using the standard storage Apple provides for app settings (UserDefaults). Some of this is kept in an App Group: a
+			storage area on your device that only Sunturn's own app, widgets and complications can read. This is how the
+			widgets and the watch show the same place as the app.
+		</p>
+		<p>
+			To show accurate times on your wrist, Sunturn sends your active place's name, coordinates and time zone from your
+			iPhone to the Sunturn app on your paired Apple Watch.
+		</p>
+		<p>
+			Processing information on your device isn't the same as collecting it: none of this is sent to me, and I can't
+			see it.
+		</p>
+
+		<h2>Location</h2>
+		<p>
+			If you allow it, Sunturn uses your location while you're using the app, to calculate sun times for where you
+			are. Sunturn doesn't track your location in the background.
+		</p>
+		<p>
+			Location access is optional. You can search for a place and choose it instead, and you can change your choice
+			at any time in the Settings app, under Privacy &amp; Security, then Location Services.
+		</p>
+
+		<h2>Apple services</h2>
+		<p>
+			Some features rely on services provided by Apple, which need an internet connection. Information sent to these
+			services is handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>,
+			not by me.
+		</p>
+		<ul>
+			<li>
+				<strong>Place search and place names.</strong> When you search for a place, or Sunturn names your current
+				location, the request is handled by Apple's MapKit and geocoding services. This can include what you typed,
+				or your location's coordinates.
+			</li>
+			<li>
+				<strong>Sunturn Pro.</strong> Sunturn Pro is an optional, one-time in-app purchase, made and managed through
+				the App Store using Apple's StoreKit. Apple handles the payment: I don't receive your payment details. Sunturn
+				checks with the App Store whether Sunturn Pro has been purchased, so it can unlock it on your devices.
+			</li>
+		</ul>
+		<p>
+			You can review purchases in your Apple Account settings, and restore Sunturn Pro on another device from More,
+			then Restore Purchases.
+		</p>
+
+		<h2>Reminders</h2>
+		<p>
+			If you turn on sunrise or sunset reminders, Sunturn schedules them as notifications on your device. You can
+			turn them off in Sunturn, or in the Settings app under Notifications.
+		</p>
+
+		<h2>Contacting me</h2>
+		<p>
+			If you contact me through the <a href="/apps/sunturn/support">support form</a>, I'll receive the details you choose
+			to send, such as your name, email address and message, and use them to reply to you. The form is delivered by
+			Formspree, a form-handling service.
+		</p>
+
+		<h2>Changes to this policy</h2>
+		<p>
+			If Sunturn changes in a way that affects your privacy, I'll update this policy and the date at the top of this
+			page.
+		</p>
+
+		<h2>Questions</h2>
+		<p>
+			If you have a question about this policy or about your privacy in Sunturn, please get in touch through the
+			<a href="/apps/sunturn/support">Sunturn support page</a>.
+		</p>
+	</main>
+
+	<Footer />
+</Layout>

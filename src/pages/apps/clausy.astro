@@ -1,0 +1,143 @@
+---
+// Clausy's page here: an introduction to the app, in Clausy's own light look, pointing visitors to the live app.
+// Support, privacy and the legal pages live on Clausy's own website, so there's only this one page.
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { apps, person } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/clausy.css';
+
+const clausy = apps.find((a) => a.name === 'Clausy')!;
+const live = clausy.url!; // https://clausy.co.uk
+const art = clausy.hero;
+const year = new Date().getFullYear();
+const ogImage = '/images/clausy/og.jpg';
+const artAlt = "Clausy's Santa waving and holding a wrapped present, in a snowy village at sunset, with a sledge, presents and twinkling lights";
+const ogImageAlt = artAlt;
+
+const appData = {
+	'@context': 'https://schema.org',
+	'@type': 'WebApplication',
+	name: clausy.name,
+	description: 'A free web application for organising Secret Santa exchanges with friends, family and colleagues.',
+	url: live,
+	image: new URL(ogImage, Astro.site).toString(),
+	applicationCategory: 'LifestyleApplication',
+	operatingSystem: 'Web',
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+	author: { '@type': 'Person', name: person.name, url: person.url },
+};
+
+// What Clausy is built with, and what each part does (as in Clausy's own repository).
+const stack = [
+	{ name: 'Next.js', role: 'Web app' },
+	{ name: 'NestJS', role: 'API' },
+	{ name: 'Supabase', role: 'Database and passwordless sign-in' },
+	{ name: 'Google Cloud', role: 'Hosting, on Cloud Run' },
+	{ name: 'Terraform', role: 'Infrastructure as code' },
+];
+---
+
+<Layout
+	title="Clausy · Shane Porter"
+	description="Clausy is a free Secret Santa web app I built for my own family's Christmas: the story behind it, and how it's made with Next.js, NestJS, Supabase, Google Cloud and Terraform."
+	keywords="Clausy, Secret Santa, gift exchange, draw names, wishlist, Christmas, office Secret Santa, Secret Santa generator"
+	ogImage={ogImage}
+	ogImageAlt={ogImageAlt}
+	htmlClass="clausy"
+	themeColor="#fffdf7"
+>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(appData)} />
+
+	<SiteHeader themeToggle={false} />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: clausy.name }]} />
+
+	<main class="page cl-page" id="content" tabindex="-1">
+		<section class="cl-hero" aria-labelledby="cl-title">
+			<div class="cl-hero-copy">
+				<h1 id="cl-title">Clausy</h1>
+				<p class="cl-intro">
+					A free web application for organising Secret Santa exchanges with friends, family and colleagues.
+				</p>
+				<p>
+					Clausy brings invitations, spending budgets, private pairings and optional wishlists together in one place,
+					making it easier to organise a Christmas gift exchange.
+				</p>
+				<div class="cl-actions">
+					<a class="cl-button" href={live}>Visit Clausy</a>
+				</div>
+			</div>
+			<img
+				class="cl-art"
+				src={`${art}-1000.webp`}
+				srcset={`${art}-1000.webp 1000w, ${art}-1600.webp 1600w`}
+				sizes="(max-width: 860px) calc(100vw - 40px), 560px"
+				width="1000"
+				height="500"
+				alt={artAlt}
+				fetchpriority="high"
+			/>
+		</section>
+
+		<section class="cl-row cl-story" aria-labelledby="story">
+			<h2 id="story">The story behind Clausy</h2>
+			<div class="cl-prose">
+				<p class="cl-lead">
+					As our family grew, buying Christmas presents for everyone became increasingly expensive.
+				</p>
+				<p>
+					We decided to adopt a Secret Santa, partly to keep costs down and partly to introduce a little more fun into our
+					family Christmas.
+				</p>
+				<p>
+					Rather than use an existing service, I decided to build one myself. It was an opportunity to solve a genuine
+					problem for my own family whilst exploring technologies and engineering challenges that interested me.
+				</p>
+				<p class="cl-result">Clausy is the result.</p>
+			</div>
+		</section>
+
+		<section class="cl-row cl-behind" aria-labelledby="behind">
+			<h2 id="behind">Behind the scenes</h2>
+			<div class="cl-prose">
+				<p>
+					Clausy gave me the opportunity to design, build and deploy a complete web application, taking responsibility
+					for everything from the user experience to the underlying cloud infrastructure.
+				</p>
+				<p>
+					The application brings together passwordless authentication, event management, invitations, private
+					participant assignments and optional wishlists.
+				</p>
+				<p>
+					The engineering challenge was to manage the complexity of coordinating multiple participants whilst keeping
+					the experience straightforward for both organisers and those taking part.
+				</p>
+				<dl class="cl-stack" aria-label="Built with">
+					{stack.map((t) => (
+						<div>
+							<dt>{t.name}</dt>
+							<dd>{t.role}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer cl-footer">
+		<div>
+			<span class="cl-footer-start">
+				<span class="cl-wordmark cl-wordmark-small" aria-hidden="true">clausy<span class="cl-dot">.</span></span>
+				<span>© {year} Shane Porter.</span>
+			</span>
+			<nav aria-label="Clausy and elsewhere">
+				<a href={live}>clausy.co.uk</a>
+				<a href={`${live}/privacy`}>Clausy privacy</a>
+				<a href={`${live}/contact`}>Contact</a>
+				<a href="/">shaneporter.dev</a>
+				<a href="/accessibility">Accessibility</a>
+			</nav>
+		</div>
+	</footer>
+</Layout>

@@ -1,0 +1,31 @@
+---
+// The header on every page: the "sp" mark on the left; Home and Apps on the right, then the light or dark toggle.
+// It lines up the same way on every page whatever its colours. A product page with a look of its own (Sunturn's,
+// always dark) leaves the toggle out, and can add a row of its own beneath.
+import Mark from './Mark.astro';
+import SkipLinks from './SkipLinks.astro';
+import SiteNav from './SiteNav.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	/** The page this is, when it's one the navigation links to. */
+	current?: 'home' | 'apps';
+	/** Offer the "Accessibility help" skip link (not on the accessibility page itself). */
+	help?: boolean;
+	/** Show the light or dark toggle: false on pages with a fixed look of their own. */
+	themeToggle?: boolean;
+}
+const { current, help = true, themeToggle = true } = Astro.props;
+---
+
+<header class="site-header">
+	<SkipLinks help={help} />
+	<div>
+		<Mark />
+		<div class="header-end">
+			<SiteNav current={current} />
+			{themeToggle && <ThemeToggle />}
+		</div>
+	</div>
+	<slot />
+</header>

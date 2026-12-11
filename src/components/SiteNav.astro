@@ -1,0 +1,14 @@
+---
+// The site's own navigation, beside the "sp" mark on every page: Home and Apps. It looks the same wherever you
+// are; aria-current marks the page it links to, for screen readers, without any visual decoration for now.
+interface Props {
+	/** The page this is, when it's one the navigation links to. */
+	current?: 'home' | 'apps';
+}
+const { current } = Astro.props;
+---
+
+<nav class="site-nav" aria-label="Site">
+	<a href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</a>
+	<a href="/apps" aria-current={current === 'apps' ? 'page' : undefined}>Apps</a>
+</nav>

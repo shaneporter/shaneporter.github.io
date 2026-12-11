@@ -1,0 +1,150 @@
+---
+// The apps, together: each card links to the app's page here, under /apps, or to its own website.
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import AppCards from '../../components/AppCards.astro';
+import { apps } from '../../data/site';
+import '../../styles/home.css';
+
+const year = new Date().getFullYear();
+const names = apps.map((a) => a.name);
+const list = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+// The three apps side by side, below the cards: what each is for, and what made it interesting to build. (Their
+// technologies are on the cards.)
+const compare = [
+	{
+		name: 'Clausy',
+		theme: 'Coordination',
+		purpose: 'Takes the organising out of a Secret Santa.',
+		challenge: 'Coordinating groups of people and managing invitations, so the whole thing stays simple for everyone.',
+	},
+	{
+		name: 'Sunturn',
+		theme: 'Visualisation',
+		purpose: 'Daylight, sunrise and sunset for iPhone and Apple Watch.',
+		challenge: 'Presenting astronomical data clearly through interactive visualisations.',
+	},
+	{
+		name: 'Hushpip',
+		theme: 'Interaction',
+		purpose: 'A calm tile-sorting game.',
+		challenge: 'Game mechanics and interaction: making an enjoyable experience from a relatively simple concept.',
+	},
+];
+---
+
+<Layout
+	title="Apps · Shane Porter"
+	description={`${list}: apps Shane Porter designs, builds and releases independently, and the engineering, product and AI-assisted development behind them.`}
+>
+	<SiteHeader current="apps" />
+
+	<main class="page apps-page" id="content" tabindex="-1">
+		<h1>Apps</h1>
+		<div class="lede apps-intro">
+			<p>
+				Alongside my professional work, I design, develop and release applications of my own. They span different
+				platforms, technologies and interests, from everyday utilities to data visualisation and casual games.
+			</p>
+			<p>Here's what I've been working on.</p>
+		</div>
+		<AppCards />
+
+		<div class="apps-about">
+			<section class="ab-row" aria-labelledby="day-job">
+				<h2 id="day-job">Beyond the day job</h2>
+				<div class="ab-prose">
+					<p>
+						Much of my career has been spent building software for other organisations, within established teams,
+						technologies and business requirements.
+					</p>
+					<p>
+						My own projects are where I explore my own ideas, try different technologies and take a product from its
+						first idea all the way to release.
+					</p>
+					<p>
+						It's something I've enjoyed for years: from watch faces for the original Pebble smartwatch to
+						applications for the web, iPhone and Apple Watch.
+					</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="challenges">
+				<div class="ab-row">
+					<h2 id="challenges">Different apps, different challenges</h2>
+					<p class="ab-intro">
+						Clausy, Sunturn and Hushpip each present different technical and design challenges. I enjoy the freedom to
+						choose technologies for what each one needs.
+					</p>
+				</div>
+				<ul class="ab-compare">
+					{compare.map((c) => (
+						<li>
+							<p class="ab-theme">{c.theme}</p>
+							<h3>{c.name}</h3>
+							<p class="ab-purpose">{c.purpose}</p>
+							<p class="ab-challenge">{c.challenge}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="ab-row" aria-labelledby="beyond-code">
+				<h2 id="beyond-code">Beyond the code</h2>
+				<div class="ab-split">
+					<div class="ab-prose">
+						<p>Developing an application independently involves considerably more than writing software.</p>
+						<p>
+							These responsibilities are usually spread across several teams. Taking ownership of all of them gives a
+							different perspective on software development.
+						</p>
+					</div>
+					<ul class="ab-duties" aria-label="What else an app needs">
+						<li>Product design</li>
+						<li>Visual identity</li>
+						<li>Accessibility</li>
+						<li>Privacy</li>
+						<li>Pricing</li>
+						<li>Distribution</li>
+						<li>Customer support</li>
+					</ul>
+				</div>
+				<p class="ab-pull">Decisions about what not to build can be every bit as important as decisions about what to build.</p>
+			</section>
+
+			<section class="ab-ai" aria-labelledby="with-ai">
+				<div class="ab-ai-text">
+					<h2 id="with-ai">Developing with AI</h2>
+					<p>
+						More recently, these projects have become a practical place to explore AI-assisted software engineering:
+						not just generating code, but using AI across the whole development lifecycle.
+					</p>
+					<p>
+						Working on real applications, meant for real users, is a useful way to evaluate both what these tools can
+						do and where they fall short.
+					</p>
+				</div>
+				<ol class="ab-cycle" aria-label="Where AI is used across the development lifecycle">
+					{['Requirements', 'Architecture', 'Implementation', 'Code review', 'Testing', 'Release preparation'].map((s, i) => (
+						<li><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{s}</li>
+					))}
+				</ol>
+				<p class="ab-ai-close">
+					<strong>The software still needs to be reliable, maintainable and right for the people using it.</strong>
+					Those responsibilities haven't changed.
+				</p>
+			</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div>
+			<span>© {year} Shane Porter.</span>
+			<nav aria-label="Elsewhere">
+				<a href="/">Home</a>
+				<a href="/accessibility">Accessibility</a>
+			</nav>
+		</div>
+	</footer>
+</Layout>

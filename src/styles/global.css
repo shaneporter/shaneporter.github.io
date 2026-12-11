@@ -33,8 +33,7 @@
   }
 
   /* Dark mode follows the device unless the visitor has chosen with the header toggle, which sets
-     data-theme on <html>. Each role holds its light and dark value; browsers without light-dark() stay light.
-     The dark is a warm near-black, so the agent view's pure ink still reads as a change. */
+     data-theme on <html>. Each role holds its light and dark value; browsers without light-dark() stay light. */
   :root[data-theme='light'] { color-scheme: light; }
   :root[data-theme='dark'] { color-scheme: dark; }
   @supports (color: light-dark(#000, #fff)) {

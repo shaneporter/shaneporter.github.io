@@ -1,0 +1,39 @@
+---
+// The header on Sunturn's pages: the site's header (the "sp" mark, Home and Apps), then a row for Sunturn's
+// pages. The pages are always dark, so the header leaves out the light or dark toggle.
+import SiteHeader from '../SiteHeader.astro';
+import ProductNav from '../ProductNav.astro';
+import { sunturn } from '../../data/sunturn';
+
+interface Props {
+	/** Which Sunturn page this is, so its own link is marked as current. */
+	current: 'product' | 'support' | 'privacy';
+}
+const { current } = Astro.props;
+---
+
+<SiteHeader themeToggle={false}>
+	<ProductNav
+		name={sunturn.name}
+		icon={sunturn.icon}
+		links={[
+			{ label: 'Overview', href: '/apps/sunturn', current: current === 'product' },
+			{ label: 'Support', href: '/apps/sunturn/support', current: current === 'support' },
+			{ label: 'Privacy', href: '/apps/sunturn/privacy', current: current === 'privacy' },
+		]}
+	/>
+</SiteHeader>
+
+<script is:inline>
+	// Sunturn's pages crossfade into each other (sunturn.css). Leaving for a page outside Sunturn, which doesn't take
+	// part, skip the transition rather than let the browser abandon it, and quietly handle its promises either way.
+	window.addEventListener('pageswap', function (e) {
+		var vt = e.viewTransition;
+		if (!vt) return;
+		vt.ready.catch(function () {});
+		vt.finished.catch(function () {});
+		vt.updateCallbackDone.catch(function () {});
+		var to = e.activation && e.activation.entry && e.activation.entry.url;
+		if (to && new URL(to).pathname.indexOf('/apps/sunturn') !== 0) vt.skipTransition();
+	});
+</script>

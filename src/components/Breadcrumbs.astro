@@ -1,0 +1,31 @@
+---
+// Where a page sits in the site, on pages nested beneath a top-level section (an app's pages, under Apps): Home,
+// then each ancestor as a link, then this page as plain text. It follows the site's hierarchy, never the visitor's
+// path here. It sits just below the header, in line with the page's content, in the page's own colours.
+interface Props {
+	/** The trail after Home: each ancestor with its link, then this page (no link). */
+	items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...items];
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+	<ol>
+		{
+			trail.map((item, i) => {
+				const last = i === trail.length - 1;
+				return (
+					<li>
+						{i > 0 && (
+							<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+								<path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						)}
+						{last ? <span aria-current="page">{item.label}</span> : <a href={item.href}>{item.label}</a>}
+					</li>
+				);
+			})
+		}
+	</ol>
+</nav>

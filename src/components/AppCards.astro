@@ -1,0 +1,20 @@
+---
+// The app cards: on the home page, and on /apps. Each links to the app's page here, or to its own website.
+import { apps, appHref } from '../data/site';
+---
+
+<div class="app-grid">
+	{apps.map((a) => {
+		const href = appHref(a);
+		const Tag = href ? 'a' : 'div';
+		return (
+			<Tag class="app" href={href}>
+				{/* The app's artwork: decorative here, since the card's text names the app. */}
+				<img src={`${a.hero}-1000.webp`} alt="" loading="lazy" />
+				<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
+				<span class="tagline">{a.tagline}</span>
+				{a.tags && <ul class="app-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>}
+			</Tag>
+		);
+	})}
+</div>

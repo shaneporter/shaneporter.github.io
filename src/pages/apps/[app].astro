@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { apps } from '../../data/site';
+import '../../styles/home.css';
+
+// One small page for each app that has a slug, at /apps/{slug}, so the app cards have somewhere to link (Hushpip,
+// for now): the artwork, with the title in a frosted panel. Apps with pages of their own (Clausy and Sunturn) are
+// left out. There's no light or dark toggle here: the page simply follows the visitor's setting from elsewhere.
+export function getStaticPaths() {
+	return apps.filter((a) => a.slug && !a.ownPage).map((a) => ({ params: { app: a.slug }, props: { app: a } }));
+}
+
+const { app } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<Layout title={`${app.name} · Shane Porter`} description={`${app.name}: ${app.tagline} ${app.about ?? ''}`.trim()}>
+	<SiteHeader themeToggle={false} />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: app.name }]} />
+
+	<main class="page app-page" id="content" tabindex="-1">
+		<div class="hero" style={app.heroTint && `--tint-a: ${app.heroTint[0]}; --tint-b: ${app.heroTint[1]}`}>
+			<img
+				src={`${app.hero}-1000.webp`}
+				srcset={`${app.hero}-1000.webp 1000w, ${app.hero}-2000.webp 2000w`}
+				sizes="(max-width: 1080px) 100vw, 1000px"
+				width="1000"
+				height="562"
+				alt=""
+				fetchpriority="high"
+			/>
+			<div class="hero-panel">
+				<p class="eyebrow">{app.heroEyebrow ?? app.status}</p>
+				<h1>{app.name}</h1>
+				<p class="lede">{app.about ?? app.tagline}</p>
+			</div>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div>
+			<span>© {year} Shane Porter.</span>
+			<nav aria-label="Elsewhere">
+				<a href="/">Home</a>
+				<a href="/accessibility">Accessibility</a>
+			</nav>
+		</div>
+	</footer>
+</Layout>

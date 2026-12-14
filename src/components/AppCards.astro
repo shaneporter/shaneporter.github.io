@@ -11,7 +11,8 @@ import { apps, appHref } from '../data/site';
 			<Tag class="app" href={href}>
 				{/* The app's artwork: decorative here, since the card's text names the app. */}
 				<img src={`${a.hero}-1000.webp`} alt="" loading="lazy" />
-				<span class="name"><strong>{a.name}</strong><span class:list={['state', { live: a.status === 'Live' }]}>{a.status}</span></span>
+				{/* Only an app that isn't out yet says so: the others need no label. */}
+				<span class="name"><strong>{a.name}</strong>{a.status !== 'Live' && <span class="state">{a.status}</span>}</span>
 				<span class="tagline">{a.tagline}</span>
 				{a.tags && <ul class="app-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>}
 			</Tag>

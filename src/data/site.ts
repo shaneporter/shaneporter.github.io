@@ -2,6 +2,7 @@
 // structured data are all built from this file, so they never drift apart.
 
 import type { PixelIconName } from './pixel-icons';
+import { sunturn } from './sunturn';
 
 export const person = {
 	name: 'Shane Porter',
@@ -169,10 +170,10 @@ export const apps: {
 	{
 		name: 'Sunturn',
 		tagline: 'Daylight, sunrise and sunset for iPhone and Apple Watch.',
-		status: 'Coming soon',
+		status: 'Live',
 		tags: ['Swift', 'SwiftUI', 'RealityKit', 'watchOS'],
-		summary:
-			'daylight, sunrise and sunset for iPhone and Apple Watch, through the day and the year, compared across places. Status: coming soon to the App Store',
+		summary: `daylight, sunrise and sunset for iPhone and Apple Watch, through the day and the year, compared across places. Status: on the App Store in ${sunturn.availableIn}`,
+		url: sunturn.appStoreUrl ?? undefined,
 		slug: 'sunturn',
 		// Its pages are src/pages/apps/sunturn/, with copy in src/data/sunturn.ts; the hero here is for the home card.
 		ownPage: true,

@@ -62,7 +62,7 @@ export const variants: { prompt: string; chip: string; order: SectionKey[] }[] =
 // after the intro, when the wig briefly goes on the portrait.
 export const buildLabels: Record<SectionKey | 'wig', string> = {
 	intro: 'Reading about Shane',
-	work: 'Finding recent work, keeping client names private',
+	work: 'Finding recent work',
 	agents: 'Checking what he has been learning',
 	apps: 'Opening the apps folder',
 	eras: 'Tracing how the work has changed',

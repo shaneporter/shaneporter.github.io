@@ -85,17 +85,17 @@ export function initHome() {
 			if (typed < prompt.length) return after(TYPE_MS, type);
 			caret.hidden = true;
 			root.classList.replace('is-typing', 'is-building');
-			statusText.textContent = 'Thinking…';
+			statusText.textContent = 'Thinking';
 			// Each section shows a skeleton, then its content. Straight after the intro (with the
 			// portrait) comes one extra step: the wig goes on, then comes off as the build carries on.
 			const steps: (() => number)[] = [];
 			order.forEach((key) => {
 				const el = sections.find((s) => s.dataset.key === key)!;
-				const say = () => (statusText.textContent = `${config.labels[key]}…`);
+				const say = () => (statusText.textContent = config.labels[key]);
 				steps.push(() => (wig(false), showSection(el, 'skeleton', true), say(), STEP_MS));
 				steps.push(() => (showSection(el, 'shown', true), say(), STEP_MS));
 				if (key === 'intro' && config.labels.wig && portrait) {
-					steps.push(() => (wig(true), (statusText.textContent = `${config.labels.wig}…`), WIG_MS));
+					steps.push(() => (wig(true), (statusText.textContent = config.labels.wig), WIG_MS));
 				}
 			});
 			let step = 0;

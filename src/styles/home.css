@@ -114,7 +114,6 @@ h2.section-title:focus { outline: none; }
 .app .name { padding: 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
 .app strong { font-size: 18px; }
 .app .state { font-size: 13px; font-weight: 600; color: var(--muted); }
-.app .state.live { color: var(--live); }
 .app .tagline { padding: 0 8px; font-size: 15px; color: var(--body); }
 .app-tags { list-style: none; margin: auto 0 0; padding: 4px 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .app-tags li { font-size: 12px; padding: 4px 8px; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); }

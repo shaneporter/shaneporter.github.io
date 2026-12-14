@@ -9,11 +9,12 @@ export const sunturn = {
 	description:
 		'Sunturn is a daylight companion for iPhone and Apple Watch. See sunrise, sunset and daylight for any place, follow the seasons and compare places around the world. Calculated on your device, with no account, ads or tracking.',
 	/**
-	 * The App Store link. Leave it null until Sunturn is live: the page then says "Coming soon to the App Store".
-	 * Once it's set, the hero shows a download link. Use the URL from App Store Connect, e.g.
-	 * https://apps.apple.com/app/sunturn/id0000000000 (a placeholder: never publish an invented id).
+	 * The App Store link. With it set, the hero shows a download link; null would bring back "Coming soon to the App Store".
+	 * It has no country in it, so the App Store opens each visitor's own storefront.
 	 */
-	appStoreUrl: null as string | null,
+	appStoreUrl: 'https://apps.apple.com/app/sunturn/id6834482064' as string | null,
+	/** Where Sunturn is on sale, shown beside the download link. Update it as more countries are added. */
+	availableIn: 'the UK, US and Canada',
 	/** When the privacy policy last changed. Update it whenever the policy's wording changes. */
 	privacyUpdated: '11 December 2026',
 	icon: '/images/sunturn/icon',

@@ -1,0 +1,125 @@
+---
+// Hushpip's support page: the App Store Support URL. Laid out differently from Sunturn's: the common questions
+// beside the contact form, which sits in a ceramic card. The answers follow the app as built.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/hushpip/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/hushpip/Footer.astro';
+import { hushpip } from '../../../data/hushpip';
+import { formspreeId } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/hushpip.css';
+---
+
+<Layout
+	title="Hushpip Support"
+	description="Get help with Hushpip, the calm tile-sorting game for iPhone: send a question, feedback or a problem report, and find answers to common questions."
+	ogImage={hushpip.ogImage}
+	ogImageAlt={hushpip.ogImageAlt}
+	htmlClass="hushpip"
+	analytics={false}
+>
+	<Header current="support" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: hushpip.name, href: '/apps/hushpip' }, { label: 'Support' }]} />
+
+	<main class="hp hp-support" id="content" tabindex="-1">
+		<header class="hp-page-head">
+			<p class="hp-kicker">Hushpip</p>
+			<h1>Support</h1>
+			<p class="hp-lede">Questions, feedback or a problem with Hushpip? I'd love to hear from you.</p>
+		</header>
+
+		<div class="hp-support-grid">
+			<section class="hp-card" aria-labelledby="contact-title">
+				<h2 id="contact-title">Get in touch</h2>
+				<p>
+					When reporting a problem, please include your iPhone model, iOS version and Hushpip version, where possible.
+				</p>
+
+				<form class="hp-form" action={`https://formspree.io/f/${formspreeId}`} method="POST">
+					<input type="hidden" name="_subject" value="Hushpip support" />
+					<input type="hidden" name="app" value="Hushpip" />
+					<label class="honeypot" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+					<div class="hp-form-row">
+						<label>Name<input type="text" name="name" autocomplete="name" required /></label>
+						<label>Email<input type="email" name="email" autocomplete="email" required /></label>
+					</div>
+					<label>
+						<span>iPhone, iOS and Hushpip version <span class="hp-optional">(optional)</span></span>
+						<input type="text" name="device" placeholder="e.g. iPhone 16, iOS 26.1, Hushpip 1.0" />
+					</label>
+					<label>Message<textarea name="message" rows="6" required></textarea></label>
+					<p class="hp-form-error" role="alert" hidden></p>
+					<button type="submit" class="hp-button">Send message</button>
+				</form>
+				<p class="hp-sent" tabindex="-1" hidden>
+					<strong>Thanks, your message is on its way.</strong> I read every message myself, and I'll reply by email.
+				</p>
+				<p class="hp-small">
+					The form is part of this website, and your message reaches me through Formspree. See the
+					<a href="/apps/hushpip/privacy#contacting-me">privacy policy</a>.
+				</p>
+			</section>
+
+			<section aria-labelledby="faq-title">
+				<h2 id="faq-title">Common questions</h2>
+				<dl class="hp-faq">
+					<div>
+						<dt>How do I restore the Themes &amp; Tunes Expansion Pack?</dt>
+						<dd>
+							Make sure you're signed in with the Apple Account you bought it with, then open Hushpip's Settings and
+							choose Restore Purchase.
+						</dd>
+					</div>
+					<div>
+						<dt>Will my progress follow me to a new iPhone?</dt>
+						<dd>
+							If you're signed in to iCloud with the same Apple Account, your Keepsakes, completion stats and Daily
+							Challenge history come with you. Your settings stay on each device.
+						</dd>
+					</div>
+					<div>
+						<dt>Can I run out of time or lives?</dt>
+						<dd>No. Hushpip has no timers and no lives, so you can take each board at your own pace.</dd>
+					</div>
+					<div>
+						<dt>Does Hushpip have ads?</dt>
+						<dd>No. Hushpip has no advertising.</dd>
+					</div>
+				</dl>
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+
+	<script>
+		// Send the support form in the background, so nobody leaves for Formspree's page. Without JavaScript it
+		// still posts the ordinary way.
+		const form = document.querySelector<HTMLFormElement>('.hp-form');
+		const sent = document.querySelector<HTMLElement>('.hp-sent');
+		const error = document.querySelector<HTMLElement>('.hp-form-error');
+		const send = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+		form?.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!send || !sent || !error) return;
+			send.disabled = true;
+			send.textContent = 'Sending…';
+			error.hidden = true;
+			try {
+				const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+				if (!res.ok) throw new Error(`Formspree replied ${res.status}`);
+				form.reset();
+				form.hidden = true;
+				sent.hidden = false;
+				sent.focus();
+			} catch {
+				error.textContent = "Sorry, your message didn't send. Please try again in a moment.";
+				error.hidden = false;
+			} finally {
+				send.disabled = false;
+				send.textContent = 'Send message';
+			}
+		});
+	</script>
+</Layout>

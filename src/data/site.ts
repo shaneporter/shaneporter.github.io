@@ -184,13 +184,11 @@ export const apps: {
 		tagline: 'Tile sorting with no ads, lives or hurry.',
 		status: 'Coming soon',
 		tags: ['React Native'],
-		summary: 'calm tile-sorting game, no ads or lives. Status: in development',
+		summary: 'calm tile-sorting game for iPhone, with no timers, lives or ads. Status: coming soon to the App Store',
 		slug: 'hushpip',
+		// Its page is src/pages/apps/hushpip/, with copy in src/data/hushpip.ts; the hero here is for the home card.
+		ownPage: true,
 		hero: '/images/hushpip-hero',
-		heroEyebrow: 'Coming soon to the App Store',
-		heroTint: ['#4F6247', '#7A5233'],
-		about:
-			'Hushpip is a calm tile-sorting game. No ads, no lives and no timers: sort the tiles at your own pace, and take a breather with a guided breathing exercise whenever you like.',
 	},
 ];
 

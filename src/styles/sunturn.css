@@ -1,15 +1,19 @@
-/* Sunturn's pages: /apps/sunturn and /apps/sunturn/privacy. Always dark, in the app's own colours: deep navy and
-   near-black, with amber and solar gold used sparingly. The site's header, footer, skip links and statement
-   styles carry over; html.sunturn retunes their colour roles. */
+/* Sunturn's pages: /apps/sunturn, its support page and its privacy policy, in the app's own colours. Dark is
+   Sunturn's look: deep navy and near-black, with amber and solar gold used sparingly. The pages also follow the
+   visitor's light or dark setting (the header's toggle): light is a pale daylight sky with white cards, navy ink
+   and the app's accessible light-mode ambers (SunturnTokens: #9A3412 text, #B43E09 buttons). The screenshots and
+   artwork stay as they are. Browsers without light-dark() keep the dark look. The site's header, footer, skip
+   links and statement styles carry over; html.sunturn retunes their colour roles. */
 
-html.sunturn,
-html.sunturn[data-theme] {
-	color-scheme: dark;
+html.sunturn {
 	--st-night: #000511; /* the hero artwork's background */
 	--st-navy: #070C19;
 	--st-panel: #0E1527;
-	--st-amber: #F5A524;
-	--st-gold: #FFCB6B;
+	--st-amber: #F5A524; /* markers and rules */
+	--st-gold: #FFCB6B; /* accent text: kickers, links, the current page */
+	--st-header: var(--st-night);
+	--st-button-hover: #FFD88C;
+	--st-icon-edge: rgba(255, 255, 255, .08);
 	--bg: var(--st-navy);
 	--fg: #EEF1F6;
 	--body: #C4CAD7;
@@ -22,11 +26,36 @@ html.sunturn[data-theme] {
 	--btn-fg: #140D00;
 	--focus: var(--st-gold);
 	--error: #F2958A;
+	color-scheme: dark;
+}
+@supports (color: light-dark(#000, #fff)) {
+	html.sunturn {
+		color-scheme: light dark;
+		--st-amber: light-dark(#EA580C, #F5A524);
+		--st-gold: light-dark(#9A3412, #FFCB6B);
+		--st-header: light-dark(#FFFFFF, var(--st-night));
+		--st-button-hover: light-dark(#962F06, #FFD88C);
+		--st-icon-edge: light-dark(rgba(7, 12, 25, .10), rgba(255, 255, 255, .08));
+		--bg: light-dark(#F4F6FA, var(--st-navy));
+		--fg: light-dark(#0E1527, #EEF1F6);
+		--body: light-dark(#384152, #C4CAD7);
+		--muted: light-dark(#596377, #98A2B6);
+		--line: light-dark(#DDE2EC, #1C2438);
+		--line-strong: light-dark(#B9C1D0, #2F3A52);
+		--surface: light-dark(#FFFFFF, var(--st-panel));
+		--footer: var(--st-night);
+		--btn: light-dark(#B43E09, var(--st-gold));
+		--btn-fg: light-dark(#FFFFFF, #140D00);
+		--focus: light-dark(#B43E09, var(--st-gold));
+		--error: light-dark(#A12B1F, #F2958A);
+	}
+	html.sunturn[data-theme='light'] { color-scheme: light; }
+	html.sunturn[data-theme='dark'] { color-scheme: dark; }
 }
 html.sunturn body { background: var(--bg); }
 
-/* Header: the site's navigation, then Sunturn's own pages, with the current one in gold. */
-.sunturn .site-header { background: var(--st-night); }
+/* Header: the site's navigation, then Sunturn's own pages, with the current one in the accent. */
+.sunturn .site-header { background: var(--st-header); }
 .sunturn .product-nav a[aria-current='page'] { color: var(--st-gold); }
 
 /* Moving around Sunturn. In-page links (the skip link, for one) scroll smoothly, landing below the pinned
@@ -56,7 +85,7 @@ html.sunturn body { background: var(--bg); }
 }
 @media (max-width: 640px) { .st-hero { padding: 16px 20px 0; } .st-hero-art { border-radius: 18px; } }
 .st-id { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-.st-id img { flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.st-id img { flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--st-icon-edge); }
 .st-id h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
 .st-id p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
 .st-headline { margin: 0 0 16px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; color: var(--fg); }
@@ -100,7 +129,7 @@ html.sunturn body { background: var(--bg); }
 
 /* Buttons and links in copy */
 .st-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: none; border-radius: 999px; background: var(--btn); color: var(--btn-fg); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
-.st-button:hover { background: #FFD88C; }
+.st-button:hover { background: var(--st-button-hover); }
 .st-button:disabled { cursor: progress; }
 
 /* Support */
@@ -110,8 +139,8 @@ html.sunturn body { background: var(--bg); }
 .st-form label:not(.honeypot) { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--fg); }
 .st-optional { font-weight: 400; color: var(--muted); }
 .st-form label > span:first-child { display: block; }
-.st-form input, .st-form textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--st-panel); color: var(--fg); }
-.st-form input::placeholder { color: #7C869B; }
+.st-form input, .st-form textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--fg); }
+.st-form input::placeholder { color: var(--muted); opacity: .85; }
 .st-form textarea { resize: vertical; }
 .st-form .st-button { align-self: flex-start; }
 .st-policy .st-form-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--error); }
@@ -131,10 +160,10 @@ html.sunturn body { background: var(--bg); }
 .st-closing img { border-radius: 22.5%; }
 @media (max-width: 640px) { .st-closing { padding: 88px 20px; } }
 
-/* Footer */
-.st-footer { color: var(--muted); border-top: 1px solid var(--line); }
-.st-footer a { color: var(--body); }
-.st-footer a:hover { color: var(--fg); }
+/* Footer: night navy in both light and dark, so its text keeps the dark look's colours. */
+.st-footer { color: #98A2B6; border-top: 1px solid var(--line); }
+.st-footer a { color: #C4CAD7; }
+.st-footer a:hover { color: #EEF1F6; }
 
 /* Privacy policy: the site's statement styles, retuned */
 .st-policy { padding-top: 32px; }

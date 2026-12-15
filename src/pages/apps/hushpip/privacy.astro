@@ -1,0 +1,151 @@
+---
+// Hushpip's privacy policy: the App Store Privacy Policy URL. It describes the app as built (its storage, iCloud
+// sync, RevenueCat for the Expansion Pack, and sharing); keep it in step with the app, its privacy manifest and its
+// App Privacy answers in App Store Connect.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/hushpip/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/hushpip/Footer.astro';
+import { hushpip } from '../../../data/hushpip';
+import '../../../styles/home.css';
+import '../../../styles/hushpip.css';
+---
+
+<Layout
+	title="Hushpip Privacy Policy"
+	description="How Hushpip handles your information: your game on your device, optional iCloud sync, no account, no advertising or tracking, and RevenueCat for the Expansion Pack purchase."
+	ogImage={hushpip.ogImage}
+	ogImageAlt={hushpip.ogImageAlt}
+	htmlClass="hushpip"
+	analytics={false}
+>
+	<Header current="privacy" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: hushpip.name, href: '/apps/hushpip' }, { label: 'Privacy' }]} />
+
+	<main class="hp hp-policy" id="content" tabindex="-1">
+		<header class="hp-page-head">
+			<p class="hp-kicker">Hushpip</p>
+			<h1>Privacy policy</h1>
+			<p class="hp-updated">Last updated {hushpip.privacyUpdated}</p>
+			<p class="hp-lede">
+				Hushpip keeps your game on your device. There's no account to create, and Hushpip has no advertising and no
+				tracking.
+			</p>
+		</header>
+
+		<p>
+			This policy explains what Hushpip does with information on your iPhone, and which services it relies on. It also
+			explains what happens to anything you send through the support form on this website, which is separate from the
+			app. Hushpip is made by me, Shane Porter, an independent developer.
+		</p>
+
+		<section class="hp-summary" aria-labelledby="summary-title">
+			<h2 id="summary-title">The short version</h2>
+			<ul>
+				<li>Your progress, Keepsakes and settings are stored on your iPhone.</li>
+				<li>
+					If you use iCloud, your Keepsakes, completion stats and Daily Challenge history are also kept in your iCloud
+					account, so they follow you to your other devices.
+				</li>
+				<li>Hushpip has no server of its own, and no user accounts.</li>
+				<li>Hushpip has no advertising and no tracking, and doesn't record how you play.</li>
+				<li>
+					The Themes &amp; Tunes Expansion Pack is bought through the App Store. Hushpip uses RevenueCat to confirm the
+					purchase, and RevenueCat gives me reports on purchases.
+				</li>
+				<li>Sharing your Daily Challenge result is always your choice.</li>
+				<li>
+					If you contact me through the support form on this website, your message is delivered to me by Formspree.
+				</li>
+				<li>Hushpip's pages on this website don't use analytics.</li>
+			</ul>
+		</section>
+
+		<h2>What happens on your device</h2>
+		<p>
+			Every puzzle, the Daily Challenge and Breathe with Pip run on your iPhone. Hushpip stores your progress there:
+			the boards you've completed, your moves, your Keepsakes, your Daily Challenge progress and streak, and your
+			settings, such as music and appearance. Deleting Hushpip removes what it has stored on your iPhone.
+		</p>
+		<p>
+			Processing information on your device isn't the same as collecting it: none of this is sent to me, and I can't
+			see it.
+		</p>
+
+		<h2>iCloud</h2>
+		<p>
+			If you're signed in to iCloud, Hushpip also keeps your Keepsakes, completion stats (boards completed and moves)
+			and recent Daily Challenge history in iCloud key-value storage, which is part of your iCloud account. That's how
+			they survive a reinstall and follow you to other devices signed in with the same Apple Account.
+		</p>
+		<p>
+			So that progress from several devices adds up correctly, Hushpip gives each installation a random identifier
+			of its own. It's made up by the app, not taken from your device or your Apple Account.
+		</p>
+		<p>
+			Your settings, any board you're part-way through and the Expansion Pack aren't kept in iCloud. iCloud is handled
+			by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>, and I can't see what's
+			stored there. Hushpip works fully without iCloud.
+		</p>
+
+		<h2>The Themes &amp; Tunes Expansion Pack</h2>
+		<p>
+			The Expansion Pack is an optional in-app purchase, made through the App Store. Apple handles the payment: I don't
+			receive your payment details.
+		</p>
+		<p>
+			Hushpip uses RevenueCat, a service for managing in-app purchases, to show the Expansion Pack, and to confirm
+			whether it has been bought or restored so it can unlock it. To do this, RevenueCat receives your App Store
+			purchase information for Hushpip (the App Store receipt), an anonymous identifier it creates for the app, and
+			technical details such as your device type and iOS version. Hushpip doesn't give RevenueCat your name or contact
+			details, and doesn't link this information to you.
+		</p>
+		<p>
+			RevenueCat also uses this purchase information to give me reports, such as how many people have bought the
+			Expansion Pack. It isn't used for advertising or to track you. RevenueCat handles this information under
+			<a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.
+		</p>
+		<p>
+			You can review purchases in your Apple Account settings, and restore the Expansion Pack from Hushpip's Settings,
+			with Restore Purchase.
+		</p>
+
+		<h2>Sharing and ratings</h2>
+		<p>
+			When you finish a Daily Challenge, you can share your result. Hushpip prepares a short text summary of your board
+			and streak, and the share sheet sends it to the app or person you choose. Hushpip doesn't send it anywhere itself.
+		</p>
+		<p>
+			Hushpip may occasionally use Apple's standard prompt to ask whether you'd like to rate it. Ratings and reviews
+			are handled by Apple.
+		</p>
+
+		<h2 id="contacting-me">Contacting me</h2>
+		<p>
+			The <a href="/apps/hushpip/support">support form</a> is part of this website, not the Hushpip app. The app doesn't
+			send me anything: I only receive what you choose to send through the form.
+		</p>
+		<p>
+			When you send a message, the form passes what you enter to Formspree, a form-handling service, which processes it
+			on my behalf and delivers it to me by email. That's your name, email address and message, and your iPhone, iOS
+			and Hushpip version if you add them. Formspree handles this information under
+			<a href="https://formspree.io/legal/privacy-policy/">Formspree's privacy policy</a>. I use what you send to reply
+			to you and to help with your enquiry.
+		</p>
+		<p>Hushpip's pages on this website, including the support form, don't use analytics.</p>
+
+		<h2>Changes to this policy</h2>
+		<p>
+			If Hushpip changes in a way that affects your privacy, I'll update this policy and the date at the top of this
+			page.
+		</p>
+
+		<h2>Questions</h2>
+		<p>
+			If you have a question about this policy or about your privacy in Hushpip, please get in touch through the
+			<a href="/apps/hushpip/support">Hushpip support page</a>.
+		</p>
+	</main>
+
+	<Footer />
+</Layout>

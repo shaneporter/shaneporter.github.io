@@ -1,0 +1,153 @@
+---
+// Hushpip's page, and its App Store Marketing URL, in its own colours (hushpip.css). Support (the Support URL) and
+// Privacy are pages of their own. Unlike Sunturn's pages, it follows the visitor's light or dark
+// setting, as Hushpip itself does, and it's laid out differently: a centred hero with Pip on the title tray, the
+// features in alternating rows, and the customisation in a ceramic panel. Copy and screenshots: src/data/hushpip.ts.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/hushpip/Header.astro';
+import Footer from '../../../components/hushpip/Footer.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Pip from '../../../components/hushpip/Pip.astro';
+import { hushpip, promises, features, yours, type Screen } from '../../../data/hushpip';
+import { person } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/hushpip.css';
+
+const pageUrl = new URL('/apps/hushpip/', Astro.site).toString();
+const appData = {
+	'@context': 'https://schema.org',
+	'@type': 'MobileApplication',
+	name: hushpip.name,
+	description: hushpip.description,
+	url: pageUrl,
+	image: new URL(hushpip.ogImage, Astro.site).toString(),
+	operatingSystem: 'iOS',
+	applicationCategory: 'GameApplication',
+	author: { '@type': 'Person', name: person.name, url: person.url },
+	...(hushpip.appStoreUrl && { downloadUrl: hushpip.appStoreUrl, sameAs: [hushpip.appStoreUrl] }),
+};
+// The title tray spells the name in tiles, as on Hushpip's home screen, leaving one empty space to slide into.
+const trayLetters = ['H', 'U', 'S', 'H', 'P', 'I', 'P'];
+const shot = (s: Screen, sizes: string) => ({
+	src: `/images/hushpip/${s.file}-400.webp`,
+	srcset: `/images/hushpip/${s.file}-400.webp 400w, /images/hushpip/${s.file}-800.webp 800w`,
+	sizes,
+	width: 400,
+	height: 684,
+	alt: s.alt,
+});
+---
+
+<Layout
+	title={`${hushpip.name}: a calm tile-sorting game for iPhone`}
+	description={hushpip.description}
+	keywords="Hushpip, puzzle game, tile sorting, sliding puzzle, calm game, relaxing game, daily challenge, breathing exercise, iPhone"
+	ogImage={hushpip.ogImage}
+	ogImageAlt={hushpip.ogImageAlt}
+	htmlClass="hushpip"
+	analytics={false}
+>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(appData)} />
+
+	<Header current="product" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: hushpip.name }]} />
+
+	<main id="content" tabindex="-1" class="hp">
+		<section class="hp-hero" aria-labelledby="hp-title">
+			<!-- Pip on the title tray. Tapping it makes Pip smile; it's a small pleasure, not a control the page needs. -->
+			<button type="button" class="hp-stage" aria-pressed="false" aria-label="Make Pip smile">
+				<Pip id="hero" size={112} class="hp-stage-pip" />
+				<span class="hp-tray" aria-hidden="true">
+					{trayLetters.map((l) => <span class="hp-tile">{l}</span>)}
+					<span class="hp-groove"></span>
+				</span>
+			</button>
+			<h1 id="hp-title"><span class="hp-hidden">{hushpip.name}: </span>{hushpip.headline}</h1>
+			<p class="hp-intro">{hushpip.intro}</p>
+			<div class="hp-availability">
+				{
+					hushpip.appStoreUrl ? (
+						<a class="hp-store" href={hushpip.appStoreUrl}>
+							Download on the App Store
+						</a>
+					) : (
+						<p class="hp-soon">Coming soon to the App Store</p>
+					)
+				}
+				<p class="hp-platforms">For iPhone{hushpip.appStoreUrl && hushpip.availableIn && `. Available in ${hushpip.availableIn}.`}</p>
+			</div>
+			<ul class="hp-promises" aria-label="Hushpip has">
+				{promises.map((p) => <li>{p}</li>)}
+			</ul>
+		</section>
+
+		<img
+			class="hp-banner"
+			src={`${hushpip.hero}-1000.webp`}
+			srcset={`${hushpip.hero}-1000.webp 1000w, ${hushpip.hero}-2000.webp 2000w`}
+			sizes="(max-width: 1080px) 100vw, 1000px"
+			width="1000"
+			height="562"
+			alt={hushpip.heroAlt}
+			fetchpriority="high"
+		/>
+
+		<div class="hp-features">
+			{
+				features.map((f) => (
+					<section class="hp-feature" id={f.id} aria-labelledby={`${f.id}-title`}>
+						<div class="hp-feature-copy">
+							<p class="hp-kicker">{f.kicker}</p>
+							<h2 id={`${f.id}-title`}>{f.title}</h2>
+							<p>{f.text}</p>
+						</div>
+						<img class="hp-shot" {...shot(f.screen, '(max-width: 760px) 78vw, 340px')} loading="lazy" decoding="async" />
+					</section>
+				))
+			}
+		</div>
+
+		<section class="hp-yours" id="yours" aria-labelledby="yours-title">
+			<div class="hp-yours-copy">
+				<p class="hp-kicker">Themes, tunes and settings</p>
+				<h2 id="yours-title">Make it your own</h2>
+				<p>
+					Adjust music volume, sound effects and haptics, and choose your appearance and play settings. Switch to Dark
+					mode for evening play, or let Hushpip match your device.
+				</p>
+				<p class="hp-pack">
+					<strong>Themes &amp; Tunes Expansion Pack.</strong> Add 7 tile themes, each with its own melody. Nature &amp;
+					Botanicals and its soundtrack are included free.
+				</p>
+			</div>
+			<div class="hp-gallery" role="region" aria-label="Screenshots: tile themes, settings and Dark mode" tabindex="0">
+				<ul>
+					{
+						yours.map((s) => (
+							<li>
+								<img {...shot(s, '(max-width: 640px) 68vw, 280px')} loading="lazy" decoding="async" />
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<p class="hp-closing">
+			<Pip id="closing" size={72} />
+			A quiet space to sort and settle.
+		</p>
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	// Tapping Pip on the title tray makes Pip smile (and the tiles settle, motion allowing); tapping again, back.
+	const stage = document.querySelector<HTMLButtonElement>('.hp-stage');
+	stage?.addEventListener('click', () => {
+		const happy = stage.getAttribute('aria-pressed') !== 'true';
+		stage.setAttribute('aria-pressed', String(happy));
+		stage.classList.toggle('is-happy', happy);
+	});
+</script>

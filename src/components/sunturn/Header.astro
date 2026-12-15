@@ -1,6 +1,6 @@
 ---
-// The header on Sunturn's pages: the site's header (the "sp" mark, Home and Apps), then a row for Sunturn's
-// pages. The pages are always dark, so the header leaves out the light or dark toggle.
+// The header on Sunturn's pages: the site's header (the "sp" mark, Home, Apps and the light or dark toggle), then
+// a row for Sunturn's pages. Dark is Sunturn's look; the toggle switches the pages, not the app's screenshots.
 import SiteHeader from '../SiteHeader.astro';
 import ProductNav from '../ProductNav.astro';
 import { sunturn } from '../../data/sunturn';
@@ -12,7 +12,7 @@ interface Props {
 const { current } = Astro.props;
 ---
 
-<SiteHeader themeToggle={false}>
+<SiteHeader>
 	<ProductNav
 		name={sunturn.name}
 		icon={sunturn.icon}

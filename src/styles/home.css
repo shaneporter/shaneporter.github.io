@@ -45,7 +45,7 @@ h2.section-title.has-lede { margin-bottom: 6px; }
 .is-typing .status { visibility: hidden; }
 .skip { flex: none; white-space: nowrap; font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 14px; border: none; background: transparent; color: var(--fg); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
-.sections { display: flex; flex-direction: column; margin-top: 48px; }
+.sections { display: flex; flex-direction: column; margin-top: 24px; }
 
 /* Intro */
 .intro { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; padding: 8px 0 56px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }

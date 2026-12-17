@@ -29,7 +29,7 @@ export const hushpip = {
 export const promises = ['No timers', 'No lives', 'No ads'];
 
 export interface Screen {
-	/** Served as /images/hushpip/{file}-400.webp and -800.webp: the App Store screenshot, cropped below its caption. */
+	/** Served as /images/hushpip/{file}-400.webp and -800.webp (400x816 and 800x1633): the framed App Store screen, on a transparent background. */
 	file: string;
 	alt: string;
 }
@@ -43,7 +43,7 @@ export const features: { id: string; kicker: string; title: string; text: string
 		text: 'Try the Daily Challenge and build a streak. Share your result when you settle the board.',
 		screen: {
 			file: 'daily',
-			alt: "Hushpip's Daily Challenge on iPhone: Pip above a board of tents, pretzels, sunflowers, owls and clouds, with the sort order shown above it.",
+			alt: "Hushpip's Daily Challenge on iPhone: Pip above a board of rainbows, owls, dolphins, clouds and balls of yarn, with the sort order shown above it.",
 		},
 	},
 	{
@@ -53,7 +53,7 @@ export const features: { id: string; kicker: string; title: string; text: string
 		text: 'Move tiles into the open space to group matching symbols. Choose a board size and shape in Free Play.',
 		screen: {
 			file: 'free-play',
-			alt: 'A Free Play board on iPhone: blossoms, sunflowers, tulips, fir trees and sprouts being sorted into rows, with one open space. Pip says "You\'re doing great!"',
+			alt: 'A Free Play board on iPhone: blossoms, sunflowers, tulips, fir trees and sprouts being sorted into rows, with one open space. Pip says "Take your time."',
 		},
 	},
 	{
@@ -82,14 +82,14 @@ export const features: { id: string; kicker: string; title: string; text: string
 export const yours: Screen[] = [
 	{
 		file: 'themes',
-		alt: 'Two iPhones showing boards in other tile themes, with snowflakes, rainbows and waves on one and sea creatures on the other.',
+		alt: 'A Free Play board in a sea-creature tile theme on iPhone: shells, crabs, octopuses, shrimp, coral, dolphins, jellyfish and fish on a honeycomb board.',
 	},
 	{
 		file: 'settings',
-		alt: "Hushpip's settings on iPhone: completions and moves, tile themes with the Themes & Tunes expansion pack, and music and haptics controls.",
+		alt: "Hushpip's settings on iPhone: arrangements and moves, Keepsakes, tile themes with the Themes & Tunes Expansion Pack, and music and haptics controls.",
 	},
 	{
 		file: 'night',
-		alt: 'A Daily Challenge board in Dark mode on iPhone: Pip above charcoal tiles of clouds, tents, pretzels, sunflowers and owls.',
+		alt: 'A Daily Challenge board in Dark mode on iPhone: Pip above charcoal tiles of rainbows, owls, dolphins, clouds and balls of yarn.',
 	},
 ];

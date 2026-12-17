@@ -1,5 +1,5 @@
 ---
-// Clausy's page here: an introduction to the app, in Clausy's own light look, pointing visitors to the live app.
+// Clausy's page here: an introduction to the app, in Clausy's own look (light or dark, following the visitor's setting), pointing visitors to the live app.
 // Support, privacy and the legal pages live on Clausy's own website, so there's only this one page.
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -46,11 +46,10 @@ const stack = [
 	ogImage={ogImage}
 	ogImageAlt={ogImageAlt}
 	htmlClass="clausy"
-	themeColor="#fffdf7"
 >
 	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(appData)} />
 
-	<SiteHeader themeToggle={false} />
+	<SiteHeader />
 	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: clausy.name }]} />
 
 	<main class="page cl-page" id="content" tabindex="-1">

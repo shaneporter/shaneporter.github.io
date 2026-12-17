@@ -15,7 +15,7 @@ export const hushpip = {
 	/** Where Hushpip is on sale, shown beside the download link once there is one. */
 	availableIn: null as string | null,
 	/** When the privacy policy last changed. Update it whenever the policy's wording changes. */
-	privacyUpdated: '15 December 2026',
+	privacyUpdated: '17 December 2026',
 	icon: '/images/hushpip/icon',
 	/** The artwork (also the app card's), served at -1000.webp and -2000.webp. */
 	hero: '/images/hushpip-hero',

@@ -1,16 +1,19 @@
-/* Clausy's page: /apps/clausy. Always light, in Clausy's own colours, taken from its design tokens (the app's
-   globals.css): cream paper, evergreen ink, a muted brick red for the call to action, and the festive
-   diagonal ribbon from its header and footer. The type is the site's own, as on every product page; only the
-   wordmark keeps Clausy's italic Georgia. The site's header, breadcrumbs and footer carry over; html.clausy
-   retunes their colour roles, whatever the visitor's light or dark setting elsewhere. */
+/* Clausy's page: /apps/clausy, in Clausy's own colours, taken from its design tokens (the app's globals.css):
+   cream paper, evergreen ink, a muted brick red for the call to action, and the festive diagonal ribbon from its
+   header and footer. It follows the visitor's light or dark setting (the header's toggle), like the rest of the
+   site; dark uses Clausy's own dark theme (deep green paper, sage ink, and a lighter brick for links, since brick
+   text is too dark on it). Browsers without light-dark() get light. The type is the site's own, as on every
+   product page; only the wordmark keeps Clausy's italic Georgia. The site's header, breadcrumbs and footer carry
+   over; html.clausy retunes their colour roles. */
 
-html.clausy,
-html.clausy[data-theme] {
+html.clausy {
 	color-scheme: light;
 	--cl-cream: #FCF7EC;
-	--cl-ivory: #FFFDF7;
+	--cl-ivory: #FFFDF7; /* the header and cards */
 	--cl-forest: #183E33;
-	--cl-brick: #97453B;
+	--cl-ink: var(--cl-forest); /* headings and lead text */
+	--cl-brick: #97453B; /* the button, in both modes */
+	--cl-link: var(--cl-brick); /* brick as text: links and the wordmark's full stop */
 	--cl-muted: #5E6C60;
 	--cl-gold: #F4CE76;
 	--cl-ribbon: repeating-linear-gradient(135deg, #97453B 0 10px, #426B52 10px 20px, #C9A35D 20px 30px);
@@ -27,6 +30,24 @@ html.clausy[data-theme] {
 	--btn-fg: #fff;
 	--focus: #B47A16;
 }
+@supports (color: light-dark(#000, #fff)) {
+	html.clausy {
+		color-scheme: light dark;
+		--cl-ivory: light-dark(#FFFDF7, #2B3229);
+		--cl-ink: light-dark(#183E33, #E2ECDD);
+		--cl-link: light-dark(#97453B, #D68A7D);
+		--bg: light-dark(#FCF7EC, #222820);
+		--fg: light-dark(#183E33, #E2ECDD);
+		--body: light-dark(#3E5047, #C9D3C4);
+		--muted: light-dark(#5E6C60, #B9C4B5);
+		--line: light-dark(#DCDCCC, #495244);
+		--line-strong: light-dark(#909080, #7E8B77);
+		--footer: light-dark(#183E33, #141A12);
+		--focus: light-dark(#B47A16, #E8B860);
+	}
+	html.clausy[data-theme='light'] { color-scheme: light; }
+	html.clausy[data-theme='dark'] { color-scheme: dark; }
+}
 html.clausy body { background: var(--bg); }
 
 /* Header: on Clausy's ivory, with its ribbon along the bottom edge in place of the hairline. */
@@ -37,17 +58,17 @@ html.clausy body { background: var(--bg); }
 .cl-page:focus { outline: none; }
 .cl-page h2 { margin: 0; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -0.3px; color: var(--fg); }
 .cl-page p { margin: 0; }
-.cl-page a:not(.cl-button) { color: var(--cl-brick); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cl-page a:not(.cl-button) { color: var(--cl-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* The wordmark: italic bold Georgia with a brick full stop, as on Clausy itself. */
-.cl-wordmark { margin: 0; font-family: var(--cl-wordmark-font); font-style: italic; font-weight: 700; font-size: 35px; line-height: 1; letter-spacing: -1.7px; color: var(--cl-forest); }
-.cl-dot { color: var(--cl-brick); }
+.cl-wordmark { margin: 0; font-family: var(--cl-wordmark-font); font-style: italic; font-weight: 700; font-size: 35px; line-height: 1; letter-spacing: -1.7px; color: var(--cl-ink); }
+.cl-dot { color: var(--cl-link); }
 
 /* Hero: the name and a short introduction beside the artwork, which takes the larger share. */
 .cl-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px 64px; align-items: center; padding: 32px 0 88px; }
 .cl-hero-copy { display: flex; flex-direction: column; gap: 16px; }
-.cl-hero h1 { margin: 0 0 4px; font-size: clamp(40px, 5.5vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.5px; color: var(--cl-forest); }
-.cl-intro { font-size: 20px; line-height: 1.5; color: var(--cl-forest); }
+.cl-hero h1 { margin: 0 0 4px; font-size: clamp(40px, 5.5vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.5px; color: var(--cl-ink); }
+.cl-intro { font-size: 20px; line-height: 1.5; color: var(--cl-ink); }
 .cl-hero-copy > p:not([class]) { max-width: 480px; font-size: 17px; line-height: 1.65; color: var(--body); }
 .cl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 12px; }
 .cl-art { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 50%; border-radius: 28px; display: block; }
@@ -61,9 +82,9 @@ html.clausy body { background: var(--bg); }
 .cl-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 64px; padding: 32px 0 72px; border-top: 1px solid var(--line); }
 .cl-prose { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
 .cl-prose p { font-size: 17px; line-height: 1.65; color: var(--body); }
-.cl-prose .cl-lead { font-size: 19px; line-height: 1.55; color: var(--cl-forest); }
+.cl-prose .cl-lead { font-size: 19px; line-height: 1.55; color: var(--cl-ink); }
 
-.cl-prose .cl-result { font-weight: 600; color: var(--cl-forest); }
+.cl-prose .cl-result { font-weight: 600; color: var(--cl-ink); }
 
 /* The last row ends the page, so it needs no space of its own below. */
 .cl-row:last-child { padding-bottom: 0; }

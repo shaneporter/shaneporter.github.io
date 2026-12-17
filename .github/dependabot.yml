@@ -1,0 +1,12 @@
+# Keeps the GitHub Actions in the workflows up to date. Patch and minor updates are merged automatically once their
+# checks pass (see workflows/dependabot-auto-merge.yml); major updates wait for review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'

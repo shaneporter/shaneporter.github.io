@@ -1,0 +1,103 @@
+---
+// Accessibility in Hushpip: how the app works with VoiceOver, Voice Control and iOS's display and motion settings.
+// It describes the app as built (Hushpip 1.0); keep it in step with the app, and don't add claims it can't back up.
+// Settings are named in words ("in Settings, under Board") rather than with "›", which VoiceOver reads aloud.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/hushpip/Header.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { hushpip } from '../../../data/hushpip';
+import '../../../styles/home.css';
+import '../../../styles/hushpip.css';
+---
+
+<Layout
+	title="Accessibility in Hushpip"
+	description="How Hushpip works with VoiceOver, Voice Control, Larger Text, Dark mode and Reduce Motion: a calm, untimed sliding-tile puzzle for iPhone."
+	ogImage={hushpip.ogImage}
+	ogImageAlt={hushpip.ogImageAlt}
+	htmlClass="hushpip"
+	analytics={false}
+>
+	<Header current="accessibility" />
+	<Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: hushpip.name, href: '/apps/hushpip' }, { label: 'Accessibility' }]} />
+
+	<main class="hp hp-policy hp-a11y" id="content" tabindex="-1">
+		<header class="hp-page-head">
+			<p class="hp-kicker">Hushpip</p>
+			<h1>Accessibility in Hushpip</h1>
+			<p class="hp-lede">
+				Hushpip is a calm, untimed sliding-tile puzzle for iPhone. It's been designed and tested to work with VoiceOver
+				and Voice Control, and to respect your iPhone's display and motion settings.
+			</p>
+		</header>
+
+		<p>
+			There are no timers, no scores against other people and no failure states, so there's never any pressure to rush.
+		</p>
+
+		<h2>VoiceOver</h2>
+		<ul role="list">
+			<li>
+				Every button, setting and screen element has a clear spoken name. Selectors say whether they're expanded and
+				which option is selected.
+			</li>
+			<li>
+				Tiles are read by name and position, such as "Sunflower, row 2, column 3". Tiles beside the empty space say
+				which way they'll slide, such as "Slides left into the empty space". Double-tap to slide.
+			</li>
+			<li>
+				The empty space offers VoiceOver actions: swipe up or down to hear each tile that can slide in, so you can play
+				from one place.
+			</li>
+			<li>Moves, gathered groups ("All sunflowers gathered") and a finished puzzle are announced.</li>
+			<li>Breathe with Pip announces each breathing phase as it starts.</li>
+			<li>
+				Focus starts in a sensible place on each screen and stays inside sheets and cards. The two-finger scrub closes
+				them.
+			</li>
+		</ul>
+
+		<h2>Voice Control</h2>
+		<ul role="list">
+			<li>
+				Controls are named with the words you see, so you can say "Tap Free Play", "Tap Settings" or "Tap Close".
+			</li>
+			<li>
+				Slide Buttons add round arrow buttons beside Pip, so you can play a whole puzzle by voice: "Tap Slide up", "Tap
+				Slide down", "Tap Slide left" and "Tap Slide right", and on honeycomb boards also "Tap Slide up left" and so
+				on. They're off to start with: turn them on in Settings, under Board. You can use them by touch too.
+			</li>
+			<li>"Show numbers" works everywhere, as usual.</li>
+		</ul>
+
+		<h2>Seeing the screen</h2>
+		<ul role="list">
+			<li>Larger Text: text grows with your iPhone's text size up to 200%, and layouts adjust to fit.</li>
+			<li>Dark mode: Hushpip follows your iPhone, or you can choose Light or Dark in Settings, under Appearance.</li>
+			<li>
+				You don't need to tell colours apart to play: tiles are distinct emoji, and completed groups are marked with a
+				check.
+			</li>
+			<li>Buttons and text are designed to meet WCAG AA contrast.</li>
+		</ul>
+
+		<h2>Motion and sensory settings</h2>
+		<ul role="list">
+			<li>Reduce Motion: Pip and the title stay still, and Breathe with Pip's rings fade rather than grow.</li>
+			<li>You can turn off Animated Background in Settings.</li>
+			<li>You can turn off Gentle Haptics, and turn off Music or adjust its volume.</li>
+			<li>You never need sound to play: music and sound effects are only there for ambience.</li>
+		</ul>
+
+		<h2>Feedback</h2>
+		<p>
+			If something doesn't work well with the way you use your iPhone, I'd like to hear about it. Please get in touch
+			through the <a href="/apps/hushpip/support">Hushpip support page</a>.
+		</p>
+
+		<p class="hp-a11y-footnote">Hushpip 1.0 · iPhone · Last reviewed December 2026.</p>
+	</main>
+
+	<SiteFooter class="hp-footer" />
+</Layout>

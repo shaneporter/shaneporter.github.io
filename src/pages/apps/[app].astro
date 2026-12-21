@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { apps } from '../../data/site';
 import '../../styles/home.css';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 // One small page for each app that has a slug, at /apps/{slug}, so the app cards have somewhere to link (Hushpip,
 // for now): the artwork, with the title in a frosted panel. Apps with pages of their own (Clausy and Sunturn) are
@@ -13,7 +14,6 @@ export function getStaticPaths() {
 }
 
 const { app } = Astro.props;
-const year = new Date().getFullYear();
 ---
 
 <Layout title={`${app.name} · Shane Porter`} description={`${app.name}: ${app.tagline} ${app.about ?? ''}`.trim()}>
@@ -39,13 +39,5 @@ const year = new Date().getFullYear();
 		</div>
 	</main>
 
-	<footer class="site-footer">
-		<div>
-			<span>© {year} Shane Porter.</span>
-			<nav aria-label="Elsewhere">
-				<a href="/">Home</a>
-				<a href="/accessibility">Accessibility</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter />
 </Layout>

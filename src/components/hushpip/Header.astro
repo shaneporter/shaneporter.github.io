@@ -1,13 +1,14 @@
 ---
 // The header on Hushpip's pages: the site's header (the "sp" mark, Home, Apps and the light or dark toggle, since
-// Hushpip's pages follow the visitor's setting), then a row for Hushpip's own pages.
+// Hushpip's pages follow the visitor's setting), then a row for Hushpip's own pages. Hushpip's icon and name
+// link to its overview, so Support, Privacy and Accessibility fit beside it on a phone.
 import SiteHeader from '../SiteHeader.astro';
 import ProductNav from '../ProductNav.astro';
 import { hushpip } from '../../data/hushpip';
 
 interface Props {
 	/** Which Hushpip page this is, so its own link is marked as current. */
-	current: 'product' | 'support' | 'privacy';
+	current: 'product' | 'support' | 'privacy' | 'accessibility';
 }
 const { current } = Astro.props;
 ---
@@ -16,10 +17,11 @@ const { current } = Astro.props;
 	<ProductNav
 		name={hushpip.name}
 		icon={hushpip.icon}
+		home={{ href: '/apps/hushpip', current: current === 'product' }}
 		links={[
-			{ label: 'Overview', href: '/apps/hushpip', current: current === 'product' },
 			{ label: 'Support', href: '/apps/hushpip/support', current: current === 'support' },
 			{ label: 'Privacy', href: '/apps/hushpip/privacy', current: current === 'privacy' },
+			{ label: 'Accessibility', href: '/apps/hushpip/accessibility', current: current === 'accessibility' },
 		]}
 	/>
 </SiteHeader>

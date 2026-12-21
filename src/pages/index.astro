@@ -14,7 +14,6 @@ import {
 	future,
 	experience,
 	formspreeId,
-	links,
 	person,
 	projects,
 	variants,
@@ -22,6 +21,7 @@ import {
 } from '../data/site';
 import '../styles/home.css';
 import '../styles/project-headers.css';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const first = variants[0];
 const order = (key: SectionKey) => first.order.indexOf(key);
@@ -37,7 +37,6 @@ const skeletonHeight: Record<SectionKey, number> = {
 	contact: 160,
 };
 
-const year = new Date().getFullYear();
 const config = { variants, labels: buildLabels };
 
 // The employer's name in the subline links out to their site.
@@ -303,18 +302,7 @@ const headlineParts = person.headline.split(
 	</main>
 	</div>
 
-	<footer class="site-footer">
-		<div>
-			<span>© {year} Shane Porter.</span>
-			<nav aria-label="Elsewhere">
-				<a href={links.github} target="_blank" rel="noopener">GitHub</a>
-				<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-				<a href={links.credly} target="_blank" rel="noopener">Credly</a>
-				<a href="/llms.txt">llms.txt</a>
-				<a href="/accessibility">Accessibility</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter />
 
 	<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
 		<div class="dialog-head">

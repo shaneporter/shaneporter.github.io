@@ -4,7 +4,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/hushpip/Header.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import Footer from '../../../components/hushpip/Footer.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
 import { hushpip } from '../../../data/hushpip';
 import { formspreeId } from '../../../data/site';
 import '../../../styles/home.css';
@@ -100,7 +100,7 @@ import '../../../styles/hushpip.css';
 		</div>
 	</main>
 
-	<Footer />
+	<SiteFooter class="hp-footer" />
 
 	<script>
 		// Send the support form in the background, so nobody leaves for Formspree's page. Without JavaScript it

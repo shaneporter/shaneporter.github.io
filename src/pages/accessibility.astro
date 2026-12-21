@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { links } from '../data/site';
 import '../styles/home.css';
+import SiteFooter from '../components/SiteFooter.astro';
 
-const year = new Date().getFullYear();
 ---
 
 <Layout
@@ -67,14 +67,5 @@ const year = new Date().getFullYear();
 		</p>
 	</main>
 
-	<footer class="site-footer">
-		<div>
-			<span>© {year} Shane Porter.</span>
-			<nav aria-label="Elsewhere">
-				<a href="/">Home</a>
-				<a href={links.github} target="_blank" rel="noopener">GitHub</a>
-				<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter />
 </Layout>

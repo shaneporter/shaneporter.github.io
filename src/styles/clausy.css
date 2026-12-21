@@ -107,7 +107,7 @@ html.clausy body { background: var(--bg); }
 .cl-footer a { color: var(--cl-cream); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .cl-footer a:hover { color: #fff; }
 .cl-footer :focus-visible { outline-color: var(--cl-gold); }
-.cl-footer-start { display: flex; align-items: baseline; gap: 16px; }
+.cl-footer .site-footer-start { display: flex; align-items: baseline; gap: 16px; }
 .cl-wordmark-small { font-size: 24px; letter-spacing: -1px; color: var(--cl-cream); }
 .cl-footer .cl-dot { color: var(--cl-gold); }
 

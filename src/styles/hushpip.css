@@ -169,7 +169,7 @@ html.hushpip body { background: var(--bg); }
 .hp-support-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px 56px; max-width: 1000px; margin: 40px auto 0; }
 @media (max-width: 860px) { .hp-support-grid { grid-template-columns: minmax(0, 1fr); } }
 .hp-support h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--fg); }
-.hp-support p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--body); }
+.hp-support-grid p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--body); }
 .hp-card { padding: 32px; border: 1.5px solid var(--line); border-radius: 28px; background: var(--surface); }
 @media (max-width: 640px) { .hp-card { padding: 24px 20px; border-radius: 22px; } }
 .hp-form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
@@ -206,3 +206,9 @@ html.hushpip body { background: var(--bg); }
 .hp-summary li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.6; color: var(--body); }
 .hp-summary li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 9px; height: 9px; border-radius: 3px; background: var(--hp-sage); }
 @media (max-width: 640px) { .hp-summary { padding: 22px 20px; border-radius: 20px; } }
+
+/* Accessibility: the privacy page's reading column, each section a list marked with small sage tiles. */
+.hp-a11y ul { margin: 0 auto; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.hp-a11y li { position: relative; padding-left: 24px; font-size: 16.5px; line-height: 1.7; color: var(--body); }
+.hp-a11y li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 3px; background: var(--hp-sage); }
+.hp-a11y .hp-a11y-footnote { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }

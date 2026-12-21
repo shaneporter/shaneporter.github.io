@@ -5,8 +5,8 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import AppCards from '../../components/AppCards.astro';
 import { apps } from '../../data/site';
 import '../../styles/home.css';
+import SiteFooter from '../../components/SiteFooter.astro';
 
-const year = new Date().getFullYear();
 const names = apps.map((a) => a.name);
 const list = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
@@ -138,13 +138,5 @@ const compare = [
 		</div>
 	</main>
 
-	<footer class="site-footer">
-		<div>
-			<span>© {year} Shane Porter.</span>
-			<nav aria-label="Elsewhere">
-				<a href="/">Home</a>
-				<a href="/accessibility">Accessibility</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter />
 </Layout>

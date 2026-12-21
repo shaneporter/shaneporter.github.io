@@ -29,6 +29,7 @@ export function buildLlmsTxt(updated: Date = new Date()): string {
 		`- Sunturn privacy policy: ${person.url}/apps/sunturn/privacy`,
 		`- Hushpip support: ${person.url}/apps/hushpip/support`,
 		`- Hushpip privacy policy: ${person.url}/apps/hushpip/privacy`,
+		`- Accessibility in Hushpip: ${person.url}/apps/hushpip/accessibility`,
 		`- Accessibility: ${person.url}/accessibility`,
 		'',
 		'## Experience',

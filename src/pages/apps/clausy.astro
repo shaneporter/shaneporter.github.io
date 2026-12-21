@@ -7,11 +7,11 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { apps, person } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/clausy.css';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 const clausy = apps.find((a) => a.name === 'Clausy')!;
 const live = clausy.url!; // https://clausy.co.uk
 const art = clausy.hero;
-const year = new Date().getFullYear();
 const ogImage = '/images/clausy/og.jpg';
 const artAlt = "Clausy's Santa waving and holding a wrapped present, in a snowy village at sunset, with a sledge, presents and twinkling lights";
 const ogImageAlt = artAlt;
@@ -124,19 +124,7 @@ const stack = [
 		</section>
 	</main>
 
-	<footer class="site-footer cl-footer">
-		<div>
-			<span class="cl-footer-start">
-				<span class="cl-wordmark cl-wordmark-small" aria-hidden="true">clausy<span class="cl-dot">.</span></span>
-				<span>© {year} Shane Porter.</span>
-			</span>
-			<nav aria-label="Clausy and elsewhere">
-				<a href={live}>clausy.co.uk</a>
-				<a href={`${live}/privacy`}>Clausy privacy</a>
-				<a href={`${live}/contact`}>Contact</a>
-				<a href="/">shaneporter.dev</a>
-				<a href="/accessibility">Accessibility</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter class="cl-footer">
+		<span slot="start" class="cl-wordmark cl-wordmark-small" aria-hidden="true">clausy<span class="cl-dot">.</span></span>
+	</SiteFooter>
 </Layout>

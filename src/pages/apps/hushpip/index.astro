@@ -5,7 +5,7 @@
 // features in alternating rows, and the customisation in a ceramic panel. Copy and screenshots: src/data/hushpip.ts.
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/hushpip/Header.astro';
-import Footer from '../../../components/hushpip/Footer.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Pip from '../../../components/hushpip/Pip.astro';
 import { hushpip, promises, features, yours, type Screen } from '../../../data/hushpip';
@@ -139,7 +139,7 @@ const shot = (s: Screen, sizes: string) => ({
 		</p>
 	</main>
 
-	<Footer />
+	<SiteFooter class="hp-footer" />
 </Layout>
 
 <script>

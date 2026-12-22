@@ -217,7 +217,13 @@ export const eras: { start: number; end: number | 'now'; title: string; icon: Pi
 		title: 'Data analytics and visualisation', icon: 'chart',
 		text: 'Never planned, but it kept finding me: RCloud dashboards for AT&T, then D3 dashboards for a global electronics maker.',
 	},
-	{ start: 2019, end: 'now', title: 'Cloud', icon: 'cloud', text: 'Microservices and modernisation on AWS and Google Cloud.' },
+	{ start: 2019, end: 'now', title: 'Cloud', icon: 'cloud', text: 'Modernisation on AWS and Google Cloud.' },
+	{
+		start: 2019,
+		end: 'now',
+		title: 'Microservices', icon: 'services',
+		text: 'Breaking big systems into small services: Node on AWS Lambda, then a global booking platform.',
+	},
 	{ start: 2020, end: 'now', title: 'Mobile apps', icon: 'smartphone', text: 'Apps for brands people carry in their pockets.' },
 	{ start: 2025, end: 'now', title: 'Agentic delivery', icon: 'robot', text: 'Building with AI agents, and helping teams do the same.', now: true },
 ];

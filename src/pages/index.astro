@@ -53,6 +53,8 @@ const nowX = eraX(eras.length - 1) + step;
 const futureX = nowX + 150;
 const canvasW = futureX + 240;
 const side = (i: number) => (i % 2 === 0 ? 'above' : 'below');
+// "Now" sits on the other side of the line from the latest era, so it never runs into that era's label.
+const nowSide = side(prehistory.length + eras.length - 1) === 'above' ? 'below' : 'above';
 
 // The agents card links its certification to Credly.
 const genAiCert = certifications.find((c) => c.name === 'Generative AI Leader');
@@ -189,7 +191,7 @@ const headlineParts = person.headline.split(
 					<div class="timeline-scroll" id="timeline-scroll" tabindex="0" role="region" aria-label="Timeline, from the dinosaurs to Judgment Day. Scrolls sideways.">
 						<div class="timeline" style={`--w: ${canvasW}px; --break: ${breakX}px; --now: ${nowX}px; --future: ${futureX}px`}>
 							<span class="line-break" aria-hidden="true"></span>
-							<span class="line-end finish" aria-hidden="true">Now</span>
+							<span class:list={['line-end', 'finish', nowSide]} aria-hidden="true">Now</span>
 							<ol>
 								{prehistory.map((e, i) => (
 									<li class:list={['joke', side(i)]} style={`--x: ${i * step}px`}>

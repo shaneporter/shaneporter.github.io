@@ -168,6 +168,7 @@ h2.section-title:focus { outline: none; }
 	.timeline .line-break { display: block; position: absolute; top: 50%; left: var(--break); width: 22px; height: 20px; margin: -10px 0 0 -11px;
 		background: linear-gradient(105deg, transparent 0 30%, var(--fg) 30% 38%, transparent 38% 62%, var(--fg) 62% 70%, transparent 70%); }
 	.timeline .line-end { display: block; position: absolute; top: calc(50% + 10px); left: var(--now); transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--fg); }
+	.timeline .line-end.above { top: auto; bottom: calc(50% + 10px); }
 	.timeline ol { border: none; margin: 0; padding: 0; display: block; }
 	.timeline li { position: absolute; left: calc(var(--x) + 8px); top: 50%; width: 0; height: 0; }
 	.timeline .dot { left: -6px; top: -6px; }

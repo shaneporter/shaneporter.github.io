@@ -15,7 +15,7 @@ export const hushpip = {
 	/** Where Hushpip is on sale, shown beside the download link once there is one. */
 	availableIn: null as string | null,
 	/** When the privacy policy last changed. Update it whenever the policy's wording changes. */
-	privacyUpdated: '17 December 2026',
+	privacyUpdated: '27 December 2026',
 	icon: '/images/hushpip/icon',
 	/** The artwork (also the app card's), served at -1000.webp and -2000.webp. */
 	hero: '/images/hushpip-hero',
@@ -43,7 +43,7 @@ export const features: { id: string; kicker: string; title: string; text: string
 		text: 'Try the Daily Challenge and build a streak. Share your result when you settle the board.',
 		screen: {
 			file: 'daily',
-			alt: "Hushpip's Daily Challenge on iPhone: Pip above a board of rainbows, owls, dolphins, clouds and balls of yarn, with the sort order shown above it.",
+			alt: 'Hushpip\'s Daily Challenge on iPhone: Pip above a board of compasses, hedgehogs, maple leaves, accordions and guitars, with the sort order shown above it. Pip says "Enjoy the calm."',
 		},
 	},
 	{
@@ -53,7 +53,7 @@ export const features: { id: string; kicker: string; title: string; text: string
 		text: 'Move tiles into the open space to group matching symbols. Choose a board size and shape in Free Play.',
 		screen: {
 			file: 'free-play',
-			alt: 'A Free Play board on iPhone: blossoms, sunflowers, tulips, fir trees and sprouts being sorted into rows, with one open space. Pip says "Take your time."',
+			alt: 'A Free Play board on iPhone: blossoms, sunflowers, tulips, four-leaf clovers and hibiscus being sorted into rows, with one open space. Pip says "A fresh start."',
 		},
 	},
 	{
@@ -73,7 +73,7 @@ export const features: { id: string; kicker: string; title: string; text: string
 		text: 'Every completed board adds its emojis to your collection. Explore your discoveries by theme.',
 		screen: {
 			file: 'keepsakes',
-			alt: 'The Keepsakes collection on iPhone: 107 of 217 collected, with Nature & Botanicals tiles shown by theme.',
+			alt: 'The Keepsakes collection on iPhone: 107 of 217 collected, with the Garden & Grove tiles showing.',
 		},
 	},
 ];
@@ -82,14 +82,14 @@ export const features: { id: string; kicker: string; title: string; text: string
 export const yours: Screen[] = [
 	{
 		file: 'themes',
-		alt: 'A Free Play board in a sea-creature tile theme on iPhone: shells, crabs, octopuses, shrimp, coral, dolphins, jellyfish and fish on a honeycomb board.',
+		alt: 'A Free Play board in the Ocean & Shore theme on iPhone: shells, crabs, coral, jellyfish, shrimp, bubbles, whales and octopuses on a honeycomb board.',
 	},
 	{
 		file: 'settings',
-		alt: "Hushpip's settings on iPhone: arrangements and moves, Keepsakes, tile themes with the Themes & Tunes Expansion Pack, and music and haptics controls.",
+		alt: "Hushpip's settings on iPhone: arrangements and moves, Keepsakes, tile themes, and music and haptics controls.",
 	},
 	{
 		file: 'night',
-		alt: 'A Daily Challenge board in Dark mode on iPhone: Pip above charcoal tiles of rainbows, owls, dolphins, clouds and balls of yarn.',
+		alt: 'A Daily Challenge board in Dark mode on iPhone: Pip above charcoal tiles of compasses, hedgehogs, maple leaves, accordions and guitars.',
 	},
 ];

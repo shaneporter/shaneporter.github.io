@@ -1,6 +1,6 @@
 ---
 // Hushpip's privacy policy: the App Store Privacy Policy URL. It describes the app as built (its storage, iCloud
-// sync, RevenueCat for the Expansion Pack, and sharing); keep it in step with the app, its privacy manifest and its
+// sync, StoreKit for the Expansion Pack, and sharing); keep it in step with the app, its privacy manifest and its
 // App Privacy answers in App Store Connect.
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/hushpip/Header.astro';
@@ -13,7 +13,7 @@ import '../../../styles/hushpip.css';
 
 <Layout
 	title="Hushpip Privacy Policy"
-	description="How Hushpip handles your information: your game on your device, optional iCloud sync, no account, no advertising or tracking, and RevenueCat for the Expansion Pack purchase."
+	description="How Hushpip handles your information: your game on your device, optional iCloud sync, no account, no advertising or tracking, and the Expansion Pack bought through the App Store."
 	ogImage={hushpip.ogImage}
 	ogImageAlt={hushpip.ogImageAlt}
 	htmlClass="hushpip"
@@ -49,12 +49,12 @@ import '../../../styles/hushpip.css';
 				<li>Hushpip has no server of its own, and no user accounts.</li>
 				<li>Hushpip has no advertising and no tracking, and doesn't record how you play.</li>
 				<li>
-					Apart from counting Expansion Pack sales, Hushpip has no analytics or crash reporting. It doesn't use your
-					location, camera, microphone or contacts.
+					Hushpip has no analytics or crash reporting of its own. It doesn't use your location, camera, microphone or
+					contacts.
 				</li>
 				<li>
-					The Themes &amp; Tunes Expansion Pack is bought through the App Store. Hushpip uses RevenueCat to confirm the
-					purchase, and RevenueCat gives me reports on purchases.
+					The Themes &amp; Tunes Expansion Pack is bought through the App Store. Hushpip checks the purchase with Apple, on
+					your iPhone.
 				</li>
 				<li>Sharing your Daily Challenge result is always your choice.</li>
 			</ul>
@@ -93,16 +93,9 @@ import '../../../styles/hushpip.css';
 			receive your payment details.
 		</p>
 		<p>
-			Hushpip uses RevenueCat, a service for managing in-app purchases, to show the Expansion Pack, and to confirm
-			whether it has been bought or restored so it can unlock it. To do this, RevenueCat receives your App Store
-			purchase information for Hushpip (the App Store receipt), an anonymous identifier it creates for the app, and
-			technical details such as your device type and iOS version. Hushpip doesn't give RevenueCat your name or contact
-			details, and doesn't link this information to you.
-		</p>
-		<p>
-			RevenueCat also uses this purchase information to give me reports, such as how many people have bought the
-			Expansion Pack. It isn't used for advertising or to track you. RevenueCat handles this information under
-			<a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.
+			Hushpip uses Apple's StoreKit to show the Expansion Pack, and to check whether it has been bought or restored so
+			it can unlock it. Hushpip doesn't send your purchase information to me or to anyone else. Apple gives me sales
+			reports, such as how many people have bought the Expansion Pack, which don't identify you.
 		</p>
 		<p>
 			You can review purchases in your Apple Account settings, and restore the Expansion Pack from Hushpip's Settings,

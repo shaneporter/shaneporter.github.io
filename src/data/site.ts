@@ -183,7 +183,7 @@ export const apps: {
 		name: 'Hushpip',
 		tagline: 'Tile sorting with no ads, lives or hurry.',
 		status: 'Coming soon',
-		tags: ['React Native'],
+		tags: ['Swift', 'SwiftUI'],
 		summary: 'calm tile-sorting game for iPhone, with no timers, lives or ads. Status: coming soon to the App Store',
 		slug: 'hushpip',
 		// Its page is src/pages/apps/hushpip/, with copy in src/data/hushpip.ts; the hero here is for the home card.
